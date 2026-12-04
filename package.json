@@ -1,26 +1,45 @@
 {
-  "name": "developer-ai-stack",
-  "version": "0.1.0",
-  "private": true,
-  "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "lint": "eslint"
-  },
-  "dependencies": {
-    "next": "16.5.0",
-    "react": "19.3.1",
-    "react-dom": "19.3.1"
-  },
-  "devDependencies": {
-    "@tailwindcss/turbopack": "4.3.3",
-    "@types/node": "^20",
-    "@types/react": "^19",
-    "@types/react-dom": "^19",
-    "eslint": "^10",
-    "eslint-config-next": "16.5.0",
-    "tailwindcss": "4.3.3",
-    "typescript": "^5"
-  }
+    "name": "developer-ai-stack",
+    "version": "0.1.0",
+    "private": true,
+    "scripts": {
+        "dev": "convex dev --start \"next dev\"",
+        "dev:web": "next dev",
+        "dev:backend": "convex dev",
+        "build": "next build",
+        "build:vercel": "convex deploy --cmd \"npm run build\"",
+        "start": "next start",
+        "lint": "eslint",
+        "typecheck": "next typegen && tsc --noEmit && tsc -p convex --noEmit",
+        "seed": "convex run seed:run",
+        "verify:catalog": "tsx scripts/verify-catalog.mts",
+        "test:e2e": "playwright test"
+    },
+    "dependencies": {
+        "@convex-dev/auth": "^2.1.0",
+        "convex": "^1.51.1",
+        "lucide-react": "^1.87.0",
+        "next": "16.5.0",
+        "react": "19.3.1",
+        "react-dom": "19.3.1"
+    },
+    "devDependencies": {
+        "@playwright/test": "^1.65.2",
+        "@tailwindcss/turbopack": "4.3.3",
+        "@types/node": "^20",
+        "@types/react": "^19",
+        "@types/react-dom": "^19",
+        "eslint": "^10",
+        "eslint-config-next": "16.5.0",
+        "tailwindcss": "4.3.3",
+        "tsx": "^4.23.15",
+        "typescript": "^5"
+    },
+    "allowScripts": {
+        "esbuild@0.27.0": true,
+        "esbuild@0.28.2": true
+    },
+    "overrides": {
+        "ws": "^8.23.1"
+    }
 }

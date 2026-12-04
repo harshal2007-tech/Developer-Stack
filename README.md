@@ -1,36 +1,66 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Developer AI Stack
 
-## Getting Started
+**Everything You Need to Build Smarter.** A curated, verified discovery platform for the tools, platforms and AI agents behind every layer of a modern app:
 
-First, run the development server:
+Discover → Choose → Build → Test → Secure → Deploy → Monitor → Maintain.
+
+## Features
+
+- **13 categories, 133 verified tools.** Every category has at least 11 tools, and each tool can be listed in several relevant categories.
+- **Category pages and tool detail pages.** Detail pages include overview, features, use cases, advantages, limitations, alternatives, related tools and official links.
+- **Search and filters.** Full-text search across names, descriptions, tags, features and use cases. Filters cover pricing, open source, beginner friendly, AI powered and recently added, with three sort orders. Filter state lives in the URL so results are shareable.
+- **Build My Tech Stack.** Recommended stacks for 7 app types, with the reason for each pick, alternatives and compatibility notes.
+- **Accounts.** Username/password sign-in (Convex Auth, refresh token in an httpOnly cookie), bookmarks, recently viewed history (can be turned off), profile, and theme and privacy settings.
+- **Admin dashboard.** Add, edit, delete, publish and feature tools, verify links, upload logos and manage categories. Admin rights are checked on the server in every Convex function.
+- **SEO.** Per-page metadata, Open Graph, JSON-LD, sitemap and robots.
+- **Security.** CSP, HSTS, frame and referrer policies, https-only outbound links, and server-side input validation.
+
+## Stack
+
+| Layer | Choice |
+| --- | --- |
+| Frontend | Next.js 16 (App Router, Cache Components), React 19, TypeScript, Tailwind CSS 4 |
+| Backend / database | Convex (queries, mutations, file storage) |
+| Auth | Convex Auth 2 (username + password) |
+| Design | OpenPencil (`design/developer-ai-stack.op`, exports in `design/exports/`) |
+| Testing | Playwright (desktop + mobile projects) |
+| Hosting | Vercel (frontend) + Convex Cloud (backend) |
+
+Catalog content lives in `convex/data/*.ts` and is loaded with `npm run seed`. Public pages read it through cached server functions (`src/lib/catalog.ts`). Admin edits invalidate that cache through `src/app/admin/actions.ts`.
+
+## Local development
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npx convex dev            # first run: log in or choose a local deployment; writes .env.local
+npm run seed              # loads categories and tools
+npx convex env set ADMIN_USERNAMES "your-username"
+npm run dev               # Convex + Next.js together
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000 and create an account with the username you set as admin to reach `/admin`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Quality checks
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run typecheck
+npm run lint
+npm run verify:catalog    # schema checks + live check of every official/docs/GitHub link
+npm run test:e2e          # Playwright; set E2E_ADMIN_PASSWORD to include the admin flow
+npm run build
+```
 
-## Learn More
+## Deploying
 
-To learn more about Next.js, take a look at the following resources:
+1. Create a production deployment in the Convex dashboard and generate a **production deploy key**.
+2. In Vercel, set `CONVEX_DEPLOY_KEY` (Production) and `NEXT_PUBLIC_SITE_URL`, and set the build command to `npm run build:vercel`. This deploys Convex functions and then builds Next.js with the correct `NEXT_PUBLIC_CONVEX_URL`.
+3. Configure the production Convex deployment once:
+   ```bash
+   npx convex run seed:run --prod
+   npx convex env set ADMIN_USERNAMES "your-username" --prod
+   ```
+   No auth key setup is needed: Convex Auth 2 signs tokens with the deployment's built-in key.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Content accuracy
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Descriptions are original summaries written from official sites and documentation. "Open source" is shown only for OSI-approved licenses. Pricing labels describe the model (Free, Freemium, Paid), not prices. Popularity is never invented: "Popular tools" are editor's picks and community rankings use real bookmark counts.
