@@ -1,0 +1,140 @@
+import { expect, test } from "@playwright/test";
+
+test.describe("public discovery", () => {
+  test("homepage shows hero, categories and tool sections", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("Build Better.");
+    await expect(page.getByText("Discover the tools, platforms and AI agents")).toBeVisible();
+    await expect(page.getByPlaceholder("Search developer tools, AI agents, platforms...")).toBeVisible();
+    await expect(page.getByRole("link", { name: /Explore tools/i }).first()).toHaveAttribute("href", "/explore");
+    await expect(page.getByRole("link", { name: /Build my tech stack/i }).first()).toHaveAttribute("href", "/stack-builder");
+    for (const name of ["Frontend", "Backend", "Security", "AI Agents", "Maintenance & Updates"]) {
+      await expect(page.getByRole("heading", { name, exact: true })).toBeVisible();
+    }
+    await expect(page.getByRole("heading", { name: "Popular tools" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Recommended for beginners" })).toBeVisible();
+  });
+
+  test("hero search goes to explore with the query", async ({ page }) => {
+    await page.goto("/");
+    await page.locator("#hero-search").fill("postgres");
+    await page.locator("#hero-search").press("Enter");
+    await page.waitForURL(/\/explore\?q=postgres/);
+    await expect(page.getByRole("heading", { name: "PostgreSQL" })).toBeVisible();
+  });
+
+  test("every category page lists at least 10 tools", async ({ page }) => {
+    const slugs = [
+      "frontend", "backend", "ui-ux-design", "testing-qa", "security", "deployment", "database",
+      "authentication", "api-integration", "ai-agents", "ai-chatbots", "monitoring", "maintenance",
+    ];
+    for (const slug of slugs) {
+      await page.goto(`/category/${slug}`);
+      const count = await page.getByTestId("tool-card").count();
+      expect(count, `${slug} tool count`).toBeGreaterThanOrEqual(10);
+    }
+  });
+
+  test("category search and filters narrow results", async ({ page }) => {
+    await page.goto("/category/backend");
+    const total = await page.getByTestId("tool-card").count();
+    await page.getByTestId("tool-search").fill("postgres");
+    await expect(page.getByTestId("result-count")).toContainText("matching");
+    const searched = await page.getByTestId("tool-card").count();
+    expect(searched).toBeGreaterThan(0);
+    expect(searched).toBeLessThan(total);
+    await expect(page.getByRole("heading", { name: "Supabase" })).toBeVisible();
+    await expect(page).toHaveURL(/q=postgres/);
+
+    await page.getByTestId("tool-search").fill("");
+    await page.getByRole("checkbox", { name: "Open source" }).check();
+    await expect(page).toHaveURL(/filters=open-source/);
+    const openSource = await page.getByTestId("tool-card").count();
+    expect(openSource).toBeLessThan(total);
+    await expect(page.getByRole("heading", { name: "Firebase" })).toHaveCount(0);
+  });
+
+  test("explore shows an empty state and can reset", async ({ page }) => {
+    await page.goto("/explore?q=zzzz-not-a-real-tool");
+    await expect(page.getByText("No tools match")).toBeVisible();
+    await page.getByRole("button", { name: "Reset search" }).click();
+    await expect.poll(() => page.getByTestId("tool-card").count()).toBeGreaterThan(10);
+  });
+
+  test("explore sorting A–Z orders cards alphabetically", async ({ page }) => {
+    await page.goto("/explore?sort=az");
+    const names = await page.getByTestId("tool-card").locator("h3").allTextContents();
+    const sorted = [...names].sort((a, b) => a.localeCompare(b));
+    expect(names.slice(0, 10)).toEqual(sorted.slice(0, 10));
+  });
+
+  test("tool detail page has safe official links and content", async ({ page }) => {
+    await page.goto("/tools/supabase");
+    await expect(page.getByRole("heading", { level: 1, name: "Supabase" })).toBeVisible();
+    const visit = page.getByTestId("visit-official");
+    await expect(visit).toHaveAttribute("href", "https://supabase.com/");
+    await expect(visit).toHaveAttribute("target", "_blank");
+    await expect(visit).toHaveAttribute("rel", /noopener/);
+    await expect(page.getByRole("heading", { name: "Main features" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Advantages" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Limitations" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Alternatives to Supabase" })).toBeVisible();
+    await expect(page.getByRole("link", { name: /Documentation/ })).toHaveAttribute("href", /supabase\.com\/docs/);
+  });
+
+  test("tool card buttons open the official site and detail page", async ({ page, context }) => {
+    await page.goto("/category/deployment");
+    const card = page.getByTestId("tool-card").filter({ hasText: "Vercel" }).first();
+    const [popup] = await Promise.all([context.waitForEvent("page"), card.getByRole("link", { name: /Visit/ }).click()]);
+    await expect.poll(() => popup.url()).toContain("vercel.com");
+    await popup.close();
+    await card.getByRole("link", { name: "Learn more" }).click();
+    await expect(page).toHaveURL(/\/tools\/vercel$/);
+  });
+
+  test("unknown tool shows the 404 page", async ({ page }) => {
+    await page.goto("/tools/definitely-not-a-tool");
+    await expect(page.getByRole("heading", { name: "Not found" })).toBeVisible();
+  });
+
+  test("stack builder recommends a tool for every layer", async ({ page }) => {
+    await page.goto("/stack-builder");
+    await page.getByTestId("stack-option-saas").click();
+    await expect(page).toHaveURL(/type=saas/);
+    await expect(page.getByRole("heading", { name: "SaaS application" })).toBeVisible();
+    expect(await page.getByTestId("stack-layer").count()).toBeGreaterThanOrEqual(8);
+    await expect(page.getByTestId("stack-layer").filter({ hasText: "Payments" })).toContainText("Stripe");
+    await expect(page.getByText("Compatibility notes")).toBeVisible();
+
+    await page.getByTestId("stack-option-ai-chatbot").click();
+    await expect(page.getByRole("heading", { name: "AI chatbot or assistant" })).toBeVisible();
+  });
+
+  test("header categories menu navigates", async ({ page }) => {
+    await page.goto("/");
+    await page.getByRole("button", { name: "Categories" }).click();
+    await page.getByRole("link", { name: /Authentication/ }).first().click();
+    await expect(page).toHaveURL(/\/category\/authentication$/);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Authentication");
+  });
+
+  test("sitemap and robots are served", async ({ request }) => {
+    const sitemap = await request.get("/sitemap.xml");
+    expect(sitemap.ok()).toBeTruthy();
+    const xml = await sitemap.text();
+    expect(xml).toContain("/tools/supabase");
+    expect(xml).toContain("/category/backend");
+    const robots = await (await request.get("/robots.txt")).text();
+    expect(robots).toContain("Disallow: /admin");
+    expect(robots).toContain("Sitemap:");
+  });
+
+  test("security headers are set", async ({ request }) => {
+    const res = await request.get("/");
+    const headers = res.headers();
+    expect(headers["content-security-policy"]).toContain("frame-ancestors 'none'");
+    expect(headers["x-content-type-options"]).toBe("nosniff");
+    expect(headers["x-frame-options"]).toBe("DENY");
+    expect(headers["x-powered-by"]).toBeUndefined();
+  });
+});
