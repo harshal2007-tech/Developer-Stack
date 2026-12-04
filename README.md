@@ -52,14 +52,20 @@ npm run build
 
 ## Deploying
 
-1. Create a production deployment in the Convex dashboard and generate a **production deploy key**.
-2. In Vercel, set `CONVEX_DEPLOY_KEY` (Production) and `NEXT_PUBLIC_SITE_URL`, and set the build command to `npm run build:vercel`. This deploys Convex functions and then builds Next.js with the correct `NEXT_PUBLIC_CONVEX_URL`.
-3. Configure the production Convex deployment once:
-   ```bash
-   npx convex run seed:run --prod
-   npx convex env set ADMIN_USERNAMES "your-username" --prod
-   ```
-   No auth key setup is needed: Convex Auth 2 signs tokens with the deployment's built-in key.
+Production runs on **Vercel** (`developer-ai-stack`, team Hask) with the **Convex** production deployment `fearless-curlew-82`.
+
+- **Backend changes** (anything in `convex/`): `npx convex deploy`.
+- **Frontend**: Vercel builds with the default `npm run build`. `NEXT_PUBLIC_CONVEX_URL` and `NEXT_PUBLIC_SITE_URL` are set in the Vercel project. Deploy with `vercel deploy --prod`, or push to `main` once the GitHub repository is connected to the Vercel project.
+- **One-time production setup** (already done):
+  ```bash
+  npx convex run seed:run --prod
+  npx convex env set ADMIN_USERNAMES "your-username" --prod
+  ```
+  No auth key setup is needed: Convex Auth 2 signs tokens with the deployment's built-in key.
+
+To have Vercel deploy Convex too, add a Convex production deploy key as `CONVEX_DEPLOY_KEY` and set the build command to `npm run build:vercel`.
+
+On networks with broken IPv6, Node-based CLIs can time out. Run `set NODE_OPTIONS=--dns-result-order=ipv4first` first.
 
 ## Content accuracy
 

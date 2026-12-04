@@ -1,0 +1,11 @@
+.env*
+!.env.example
+.convex-tmp
+.convex
+.playwright-mcp
+playwright-report
+test-results
+design
+tests
+node_modules
+.next
