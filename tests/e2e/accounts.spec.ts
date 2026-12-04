@@ -28,15 +28,22 @@ test.describe("accounts, bookmarks and admin", () => {
     await signUp(page, user.username, user.password);
     await expect(page.getByText("Account created")).toBeVisible();
 
-    // Bookmark from a detail page and from a card.
+    // Bookmark from a detail page and from a card (after the session has loaded).
     await page.goto("/tools/playwright");
+    await expect(page.getByTestId("user-menu")).toBeVisible();
     await page.getByRole("button", { name: "Bookmark Playwright" }).first().click();
     await expect(page.getByRole("button", { name: "Remove Playwright from bookmarks" }).first()).toBeVisible();
-    await page.goto("/category/database");
+    // In-app navigation keeps the Convex socket open so the write is delivered.
+    await page.getByRole("button", { name: "Categories" }).click();
+    await page.getByRole("link", { name: /^Database/ }).first().click();
+    await expect(page).toHaveURL(/\/category\/database$/);
+    await expect(page.getByTestId("user-menu")).toBeVisible();
     await page.getByRole("button", { name: "Bookmark Neon", exact: true }).click();
     await expect(page.getByRole("button", { name: "Remove Neon from bookmarks" })).toBeVisible();
 
-    await page.goto("/bookmarks");
+    // Navigate in-app (a full reload could drop the in-flight mutation's socket).
+    await page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Bookmarks" }).click();
+    await expect(page).toHaveURL(/\/bookmarks$/);
     await expect(page.getByTestId("bookmark-count")).toHaveText("2 saved tools");
     await expect(page.getByRole("heading", { name: "Playwright" })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Neon" })).toBeVisible();
@@ -107,7 +114,8 @@ test.describe("accounts, bookmarks and admin", () => {
 
     await page.locator("#status").selectOption("published");
     await page.getByRole("button", { name: "Save tool" }).click();
-    await page.waitForURL(/\/admin\/tools\/[a-z0-9]+$/);
+    // Wait for the editor to move from /admin/tools/new to the saved tool's id.
+    await page.waitForURL((url) => /\/admin\/tools\/[a-z0-9]+$/.test(url.pathname) && !url.pathname.endsWith("/new"));
 
     // Published tool appears publicly.
     await page.goto(`/tools/${slug}`);
