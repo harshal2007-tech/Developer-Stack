@@ -19,7 +19,7 @@ export function BookmarkButton({
   variant?: "icon" | "full";
   className?: string;
 }) {
-  const { isAuthenticated } = useConvexAuth();
+  const { isAuthenticated, isLoading } = useConvexAuth();
   const router = useRouter();
   const pathname = usePathname();
   const ids = useQuery(api.library.myBookmarkIds, isAuthenticated ? {} : "skip");
@@ -38,6 +38,8 @@ export function BookmarkButton({
   const label = saved ? `Remove ${toolName} from bookmarks` : `Bookmark ${toolName}`;
 
   async function onClick() {
+    // While the session is still being restored, don't treat the user as signed out.
+    if (isLoading) return;
     if (!isAuthenticated) {
       router.push(`/signin?next=${encodeURIComponent(pathname)}`);
       return;
@@ -59,6 +61,7 @@ export function BookmarkButton({
         onClick={onClick}
         aria-pressed={saved}
         aria-label={label}
+        aria-busy={isLoading}
         className={cn("btn btn-outline", saved && "border-terminal text-terminal", className)}
       >
         <Icon size={15} aria-hidden="true" />
@@ -73,6 +76,7 @@ export function BookmarkButton({
       onClick={onClick}
       aria-pressed={saved}
       aria-label={label}
+      aria-busy={isLoading}
       title={label}
       className={cn(
         "flex h-9 w-9 shrink-0 items-center justify-center rounded bg-[#0b0b10] text-[#f5f4f8] transition hover:scale-105",

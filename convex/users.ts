@@ -1,7 +1,7 @@
 import { ConvexError, v } from "convex/values";
 import { components } from "./_generated/api";
 import { internalMutation, mutation, query } from "./_generated/server";
-import { currentUser, isAdminDoc, requireUserId } from "./lib/access";
+import { currentUser, isAdminUser, requireUserId, usernameOf } from "./lib/access";
 import { themeValidator } from "./schema";
 
 // Username + password is the only configured sign-in method.
@@ -44,15 +44,16 @@ export const me = query({
   handler: async (ctx) => {
     const user = await currentUser(ctx);
     if (user === null) return null;
+    const username = await usernameOf(ctx, user);
     return {
       id: user._id,
-      username: user.username ?? null,
-      displayName: user.displayName ?? user.username ?? "Developer",
+      username,
+      displayName: user.displayName ?? username ?? "Developer",
       bio: user.bio ?? "",
       theme: user.theme ?? "dark",
       trackRecentlyViewed: user.trackRecentlyViewed ?? true,
       productUpdates: user.productUpdates ?? false,
-      isAdmin: isAdminDoc(user),
+      isAdmin: await isAdminUser(ctx, user),
       memberSince: user._creationTime,
     };
   },
