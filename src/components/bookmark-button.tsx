@@ -1,0 +1,87 @@
+"use client";
+
+import { useConvexAuth, useMutation, useQuery } from "convex/react";
+import { Bookmark, BookmarkCheck } from "lucide-react";
+import { usePathname, useRouter } from "next/navigation";
+import { useState } from "react";
+import { api } from "../../convex/_generated/api";
+import type { Id } from "../../convex/_generated/dataModel";
+import { cn } from "@/lib/utils";
+
+export function BookmarkButton({
+  toolId,
+  toolName,
+  variant = "icon",
+  className,
+}: {
+  toolId: string;
+  toolName: string;
+  variant?: "icon" | "full";
+  className?: string;
+}) {
+  const { isAuthenticated } = useConvexAuth();
+  const router = useRouter();
+  const pathname = usePathname();
+  const ids = useQuery(api.library.myBookmarkIds, isAuthenticated ? {} : "skip");
+  const toggle = useMutation(api.library.toggleBookmark).withOptimisticUpdate((store, { toolId }) => {
+    const current = store.getQuery(api.library.myBookmarkIds, {});
+    if (current === undefined) return;
+    store.setQuery(
+      api.library.myBookmarkIds,
+      {},
+      current.includes(toolId) ? current.filter((id) => id !== toolId) : [...current, toolId],
+    );
+  });
+  const [error, setError] = useState(false);
+
+  const saved = ids?.includes(toolId as Id<"tools">) ?? false;
+  const label = saved ? `Remove ${toolName} from bookmarks` : `Bookmark ${toolName}`;
+
+  async function onClick() {
+    if (!isAuthenticated) {
+      router.push(`/signin?next=${encodeURIComponent(pathname)}`);
+      return;
+    }
+    setError(false);
+    try {
+      await toggle({ toolId: toolId as Id<"tools"> });
+    } catch {
+      setError(true);
+    }
+  }
+
+  const Icon = saved ? BookmarkCheck : Bookmark;
+
+  if (variant === "full") {
+    return (
+      <button
+        type="button"
+        onClick={onClick}
+        aria-pressed={saved}
+        aria-label={label}
+        className={cn("btn btn-outline", saved && "border-terminal text-terminal", className)}
+      >
+        <Icon size={15} aria-hidden="true" />
+        {error ? "Try again" : saved ? "Bookmarked" : "Bookmark"}
+      </button>
+    );
+  }
+
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-pressed={saved}
+      aria-label={label}
+      title={label}
+      className={cn(
+        "flex h-9 w-9 shrink-0 items-center justify-center rounded bg-[#0b0b10] text-[#f5f4f8] transition hover:scale-105",
+        saved && "text-[#3df5a6]",
+        error && "ring-2 ring-coral",
+        className,
+      )}
+    >
+      <Icon size={16} aria-hidden="true" />
+    </button>
+  );
+}
