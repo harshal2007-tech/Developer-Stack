@@ -17,8 +17,8 @@ export async function GET() {
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0">
   <channel>
-    <title>${escape(SITE.name)} — Release Feed</title>
-    <link>${escape(`${SITE.url}/releases`)}</link>
+    <title>${escape(SITE.name)} — Open Source Releases</title>
+    <link>${escape(`${SITE.url}/open-source`)}</link>
     <description>Latest GitHub releases across the open-source tools in the catalog.</description>
     <language>en</language>
 ${items

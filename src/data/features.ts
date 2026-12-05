@@ -141,14 +141,6 @@ export const FEATURES: Feature[] = [
     keywords: ["launch", "checklist", "production", "go live"],
   },
   {
-    href: "/releases",
-    title: "Release Feed",
-    description: "The latest releases across the open-source projects in the catalog, straight from GitHub.",
-    icon: "rss",
-    group: "operate",
-    keywords: ["changelog", "new version", "updates"],
-  },
-  {
     href: "/open-source",
     title: "Open Source Explorer",
     description: "Browse open-source projects with live GitHub stars, activity, releases and license data.",

@@ -37,7 +37,11 @@ export default async function OpenSourcePage() {
           ·{" "}
           <Link href="/contribute" className="underline underline-offset-2 hover:text-text">
             Find something to contribute to
-          </Link>
+          </Link>{" "}
+          ·{" "}
+          <a href="/releases/rss.xml" className="underline underline-offset-2 hover:text-text">
+            Releases RSS
+          </a>
         </p>
       </div>
     </div>
