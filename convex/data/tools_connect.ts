@@ -466,7 +466,7 @@ export const CONNECT_TOOLS: ToolSeed[] = [
   {
     slug: "claude-code",
     name: "Claude Code",
-    tagline: "Anthropic's agentic coding tool for your terminal and IDE.",
+    tagline: "Anthropic's agentic coding tool for terminals.",
     description:
       "Claude Code is an AI coding agent from Anthropic that works directly in your codebase from the terminal, IDE extensions or the web. It can read files, run commands, make multi-file edits, write tests and create commits under your control.",
     officialUrl: "https://www.claude.com/product/claude-code",
@@ -489,7 +489,7 @@ export const CONNECT_TOOLS: ToolSeed[] = [
   {
     slug: "cursor",
     name: "Grok Build (Cursor)",
-    tagline: "The AI coding agent and editor formerly called Cursor.",
+    tagline: "AI coding editor formerly called Cursor.",
     description:
       "Cursor, now renamed Grok Build after becoming part of SpaceX, is an AI-first code editor built on VS Code. It combines predictive tab completion, codebase-aware chat and agents that can plan and apply multi-file changes, plus cloud agents, a CLI and GitHub code review.",
     officialUrl: "https://cursor.com",
@@ -553,7 +553,7 @@ export const CONNECT_TOOLS: ToolSeed[] = [
   {
     slug: "openai-codex",
     name: "OpenAI Codex",
-    tagline: "OpenAI's coding agent for the cloud, CLI and IDE.",
+    tagline: "OpenAI's coding agent for cloud and CLI.",
     description:
       "Codex is OpenAI's software engineering agent. It can work on tasks in a cloud sandbox and propose pull requests, or run locally through the open-source Codex CLI and IDE extension, and it is included with ChatGPT plans.",
     officialUrl: "https://openai.com/codex/",
@@ -684,7 +684,7 @@ export const CONNECT_TOOLS: ToolSeed[] = [
   {
     slug: "replit-agent",
     name: "Replit Agent",
-    tagline: "Build and deploy apps from a prompt in Replit.",
+    tagline: "Build and deploy apps from prompts.",
     description:
       "Replit Agent creates full applications from natural-language descriptions inside Replit's cloud workspace — setting up the project, writing code, configuring a database and deploying it, so you can go from idea to live URL in one place.",
     officialUrl: "https://replit.com/ai",
@@ -808,7 +808,7 @@ export const CONNECT_TOOLS: ToolSeed[] = [
     bestFor: "Enterprise assistants needing control and on-prem hosting",
     features: ["Flows for business logic", "LLM-based understanding", "On-prem deployment", "Testing tools"],
     useCases: ["Banking and telecom assistants", "Regulated industries", "Voice bots"],
-    pros: ["Full control over data", "Predictable behaviour", "Open-source core"],
+    pros: ["Full control over data", "Predictable behavior", "Open-source core"],
     cons: ["Steeper learning curve", "Advanced features are commercial"],
     alternatives: ["voiceflow", "botpress"],
     tags: ["chatbot", "nlu", "enterprise"],
@@ -881,7 +881,7 @@ export const CONNECT_TOOLS: ToolSeed[] = [
   {
     slug: "chatbase",
     name: "Chatbase",
-    tagline: "Train an AI support agent on your own content.",
+    tagline: "AI support agents trained on your content.",
     description:
       "Chatbase lets you create an AI agent trained on your documents, websites and help articles, then embed it on your site or connect it to channels like WhatsApp and Slack, with actions for tasks such as lead capture.",
     officialUrl: "https://www.chatbase.co",

@@ -5,10 +5,11 @@ import { CATALOG_VERIFIED_AT, CATEGORIES, TOOLS } from "./data";
 /**
  * Loads the curated catalog.
  *
- *   npx convex run seed:run                       # insert anything missing
- *   npx convex run seed:run '{"overwrite": true}' # also refresh existing rows
+ *   npx convex run seed:run                        # insert anything missing
+ *   npx convex run seed:run '{"overwrite": true}'  # also refresh curated rows
  *
- * Without `overwrite`, existing tools are left alone so admin edits survive.
+ * `overwrite` never touches tools an admin has edited (editedByAdminAt is set),
+ * so admin corrections survive catalog refreshes. Nothing is ever deleted.
  */
 export const run = internalMutation({
   args: { overwrite: v.optional(v.boolean()) },
@@ -18,6 +19,7 @@ export const run = internalMutation({
     let categoriesInserted = 0;
     let toolsInserted = 0;
     let toolsUpdated = 0;
+    let toolsSkippedAdminEdited = 0;
 
     for (const category of CATEGORIES) {
       const existing = await ctx.db
@@ -46,14 +48,19 @@ export const run = internalMutation({
         updatedAt: now,
       };
       if (existing === null) {
-        await ctx.db.insert("tools", { ...data, createdAt: verifiedAt });
+        await ctx.db.insert("tools", { ...data, createdAt: now });
         toolsInserted++;
       } else if (overwrite) {
+        if (existing.editedByAdminAt) {
+          toolsSkippedAdminEdited++;
+          continue;
+        }
+        // Keep the original creation date and any uploaded logo.
         await ctx.db.patch(existing._id, data);
         toolsUpdated++;
       }
     }
 
-    return { categoriesInserted, toolsInserted, toolsUpdated, totalTools: TOOLS.length };
+    return { categoriesInserted, toolsInserted, toolsUpdated, toolsSkippedAdminEdited, totalTools: TOOLS.length };
   },
 });

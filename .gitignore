@@ -56,3 +56,6 @@ design/ref-*.png
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local API caches (GitHub snapshots, link-check results)
+.cache/

@@ -1,13 +1,23 @@
 import { ConvexError, v } from "convex/values";
+import { internal } from "./_generated/api";
 import type { Doc, Id } from "./_generated/dataModel";
 import { mutation, query, type MutationCtx } from "./_generated/server";
 import { requireAdmin } from "./lib/access";
-import { pricingValidator, toolStatusValidator, verificationValidator } from "./schema";
+import {
+  hostingValidator,
+  licenseTypeValidator,
+  pricingModelValidator,
+  pricingValidator,
+  toolKindValidator,
+  toolStatusValidator,
+  verificationValidator,
+} from "./schema";
 
 // Every function in this module calls requireAdmin first. Authorization is
 // enforced here on the server; the admin UI is only a convenience.
 
 const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const REPO_RE = /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/;
 const MAX_LIST = 30;
 
 function invalid(message: string): never {
@@ -81,6 +91,9 @@ export const listTools = query({
       name: t.name,
       categories: t.categories,
       pricing: t.pricing,
+      pricingModel: t.pricingModel ?? null,
+      licenseType: t.licenseType ?? null,
+      repo: t.repo ?? null,
       status: t.status,
       featured: t.featured,
       verificationStatus: t.verificationStatus,
@@ -125,7 +138,31 @@ const toolInput = {
   tags: v.array(v.string()),
   featured: v.boolean(),
   status: toolStatusValidator,
+  // Pricing and license are separate; the legacy `pricing` / `openSource`
+  // fields are derived from these when they are provided.
+  pricingModel: v.optional(pricingModelValidator),
+  pricingNote: v.optional(v.string()),
+  pricingUrl: v.optional(v.string()),
+  licenseType: v.optional(licenseTypeValidator),
+  license: v.optional(v.string()),
+  licenseNote: v.optional(v.string()),
+  repo: v.optional(v.string()),
+  kind: v.optional(toolKindValidator),
+  hosting: v.optional(hostingValidator),
+  statusNote: v.optional(v.string()),
 };
+
+function legacyPricing(model: Doc<"tools">["pricingModel"]) {
+  if (model === "free_forever") return "free" as const;
+  if (model === "free_tier" || model === "freemium") return "freemium" as const;
+  return "paid" as const;
+}
+
+function optionalText(value: string | undefined, field: string, max: number) {
+  const text = value?.trim() ?? "";
+  if (text.length > max) invalid(`${field} must be ${max} characters or fewer.`);
+  return text.length ? text : undefined;
+}
 
 export const saveTool = mutation({
   args: { id: v.optional(v.id("tools")), tool: v.object(toolInput) },
@@ -146,6 +183,9 @@ export const saveTool = mutation({
     await requireCategories(ctx, categories);
     const alternatives = cleanList(tool.alternatives, "Alternatives", 8, 60).filter((s) => s !== slug);
 
+    const repo = tool.repo?.trim() || undefined;
+    if (repo && (!REPO_RE.test(repo) || repo.length > 100)) invalid("Repository must look like owner/name.");
+
     const now = Date.now();
     const data = {
       slug,
@@ -156,8 +196,18 @@ export const saveTool = mutation({
       docsUrl: cleanUrl(tool.docsUrl, "Documentation URL"),
       githubUrl: cleanUrl(tool.githubUrl, "GitHub URL"),
       categories,
-      pricing: tool.pricing,
-      openSource: tool.openSource,
+      pricing: tool.pricingModel ? legacyPricing(tool.pricingModel) : tool.pricing,
+      openSource: tool.licenseType ? tool.licenseType === "open_source" : tool.openSource,
+      pricingModel: tool.pricingModel,
+      pricingNote: optionalText(tool.pricingNote, "Pricing note", 200),
+      pricingUrl: cleanUrl(tool.pricingUrl, "Pricing URL"),
+      licenseType: tool.licenseType,
+      license: optionalText(tool.license, "License", 80),
+      licenseNote: optionalText(tool.licenseNote, "License note", 300),
+      repo,
+      kind: tool.kind,
+      hosting: tool.hosting,
+      statusNote: optionalText(tool.statusNote, "Status note", 300),
       beginnerFriendly: tool.beginnerFriendly,
       aiPowered: tool.aiPowered,
       bestFor: cleanText(tool.bestFor, "Best for", 140),
@@ -170,6 +220,8 @@ export const saveTool = mutation({
       featured: tool.featured,
       status: tool.status,
       updatedAt: now,
+      // Catalog refreshes (seed:run with overwrite) skip admin-edited tools.
+      editedByAdminAt: now,
     };
 
     if (id) {
@@ -218,7 +270,7 @@ export const setFlags = mutation({
   handler: async (ctx, { id, ...flags }) => {
     await requireAdmin(ctx);
     const now = Date.now();
-    const patch: Partial<Doc<"tools">> = { ...flags, updatedAt: now };
+    const patch: Partial<Doc<"tools">> = { ...flags, updatedAt: now, editedByAdminAt: now };
     if (flags.verificationStatus === "verified") patch.lastVerifiedAt = now;
     await ctx.db.patch(id, patch);
   },
@@ -277,7 +329,7 @@ export const saveCategory = mutation({
     await requireAdmin(ctx);
     const slug = category.slug.trim().toLowerCase();
     if (!SLUG_RE.test(slug) || slug.length > 40) invalid("Invalid category slug.");
-    if (!/^#[0-9a-fA-F]{6}$/.test(category.accent)) invalid("Accent must be a hex colour like #8B6CFF.");
+    if (!/^#[0-9a-fA-F]{6}$/.test(category.accent)) invalid("Accent must be a hex color like #8B6CFF.");
     if (!/^[a-z0-9-]{1,40}$/.test(category.icon)) invalid("Icon must be a lucide icon name.");
     const clash = await ctx.db
       .query("categories")
@@ -321,6 +373,15 @@ export const listCategories = query({
   handler: async (ctx) => {
     await requireAdmin(ctx);
     return await ctx.db.query("categories").withIndex("by_order").collect();
+  },
+});
+
+/** Queues an immediate GitHub statistics refresh (same job as the hourly cron). */
+export const requestRepoRefresh = mutation({
+  args: {},
+  handler: async (ctx) => {
+    await requireAdmin(ctx);
+    await ctx.scheduler.runAfter(0, internal.repos.refresh, {});
   },
 });
 

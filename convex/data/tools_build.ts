@@ -143,7 +143,7 @@ export const BUILD_TOOLS: ToolSeed[] = [
     name: "Tailwind CSS",
     tagline: "Utility-first CSS for building designs in your markup.",
     description:
-      "Tailwind CSS provides low-level utility classes — spacing, colour, layout, typography — that you compose directly in HTML or JSX. It generates only the CSS you actually use, and its design tokens keep spacing and colour consistent, which makes it popular for both hand-written UIs and AI-generated code.",
+      "Tailwind CSS provides low-level utility classes — spacing, color, layout, typography — that you compose directly in HTML or JSX. It generates only the CSS you actually use, and its design tokens keep spacing and color consistent, which makes it popular for both hand-written UIs and AI-generated code.",
     officialUrl: "https://tailwindcss.com",
     docsUrl: "https://tailwindcss.com/docs",
     githubUrl: "https://github.com/tailwindlabs/tailwindcss",
@@ -155,7 +155,7 @@ export const BUILD_TOOLS: ToolSeed[] = [
     bestFor: "Styling UIs quickly with a consistent design system",
     features: ["Utility classes for every CSS property", "Theme tokens via CSS variables", "Responsive and state variants", "Tiny production output"],
     useCases: ["Styling React/Next.js apps", "Rapid prototyping", "Design systems"],
-    pros: ["Very fast to iterate", "Consistent spacing and colour", "Works with any framework"],
+    pros: ["Very fast to iterate", "Consistent spacing and color", "Works with any framework"],
     cons: ["Long class lists can hurt readability", "Requires learning the utility vocabulary"],
     alternatives: ["shadcn-ui"],
     tags: ["css", "styling", "design-system"],
@@ -166,7 +166,7 @@ export const BUILD_TOOLS: ToolSeed[] = [
     name: "shadcn/ui",
     tagline: "Accessible components you copy into your codebase.",
     description:
-      "shadcn/ui is a collection of well-designed, accessible React components built on Radix primitives and Tailwind CSS. Instead of installing a package, a CLI copies the component source into your project, so you own and can customise every line.",
+      "shadcn/ui is a collection of well-designed, accessible React components built on Radix primitives and Tailwind CSS. Instead of installing a package, a CLI copies the component source into your project, so you own and can customize every line.",
     officialUrl: "https://ui.shadcn.com",
     docsUrl: "https://ui.shadcn.com/docs",
     githubUrl: "https://github.com/shadcn-ui/ui",
@@ -186,7 +186,7 @@ export const BUILD_TOOLS: ToolSeed[] = [
   {
     slug: "webflow",
     name: "Webflow",
-    tagline: "Visual website builder with a real CMS and hosting.",
+    tagline: "Visual site builder with CMS and hosting.",
     description:
       "Webflow lets you design responsive websites visually while it generates clean HTML and CSS behind the scenes. It includes a CMS for dynamic content, hosting and interactions, so designers and marketers can ship production sites without hand-writing code.",
     officialUrl: "https://webflow.com",
@@ -207,7 +207,7 @@ export const BUILD_TOOLS: ToolSeed[] = [
   {
     slug: "lovable",
     name: "Lovable",
-    tagline: "Describe an app in chat and get a working full-stack build.",
+    tagline: "Chat your way to full-stack apps.",
     description:
       "Lovable is an AI app builder that turns natural-language prompts into working web applications. It generates React and Tailwind frontends, can connect a backend for data and auth, and lets you keep iterating in chat or export the code to GitHub.",
     officialUrl: "https://lovable.dev",
@@ -228,7 +228,7 @@ export const BUILD_TOOLS: ToolSeed[] = [
   {
     slug: "bolt",
     name: "Bolt",
-    tagline: "Prompt, run and deploy full-stack apps in the browser.",
+    tagline: "Prompt, run and deploy apps in-browser.",
     description:
       "Bolt by StackBlitz is an AI development environment that generates full-stack web apps from prompts and runs them in the browser using WebContainers. You can edit the code, install packages and deploy without setting up a local environment.",
     officialUrl: "https://bolt.new",
@@ -361,7 +361,7 @@ export const BUILD_TOOLS: ToolSeed[] = [
   {
     slug: "railway",
     name: "Railway",
-    tagline: "Deploy apps, databases and workers from a repo in minutes.",
+    tagline: "Deploy apps and databases from a repo.",
     description:
       "Railway is an infrastructure platform that deploys services from a GitHub repo or Docker image and provisions databases like Postgres, MySQL, Redis and MongoDB alongside them. Usage is billed per second for the CPU and memory you actually use, and a visual canvas shows how your services connect.",
     officialUrl: "https://railway.com",
@@ -406,7 +406,7 @@ export const BUILD_TOOLS: ToolSeed[] = [
   {
     slug: "directus",
     name: "Directus",
-    tagline: "Data platform and headless CMS for any SQL database.",
+    tagline: "Headless CMS for any SQL database.",
     description:
       "Directus wraps any SQL database with instant REST and GraphQL APIs plus a no-code admin app for managing content and data. It is popular as a headless CMS and as a back-office for internal data, and it can be self-hosted or used through Directus Cloud.",
     officialUrl: "https://directus.com",
@@ -428,7 +428,7 @@ export const BUILD_TOOLS: ToolSeed[] = [
   {
     slug: "xano",
     name: "Xano",
-    tagline: "No-code backend with a scalable database and API builder.",
+    tagline: "No-code backend with database and APIs.",
     description:
       "Xano lets you design a database, build API endpoints visually and add business logic without writing server code. It is often paired with no-code frontends such as Webflow, FlutterFlow or Bubble to give them a production-grade backend.",
     officialUrl: "https://www.xano.com",
@@ -516,7 +516,7 @@ export const BUILD_TOOLS: ToolSeed[] = [
   {
     slug: "v0",
     name: "v0",
-    tagline: "Vercel's AI agent for generating UI and full-stack apps.",
+    tagline: "Vercel's AI agent for UI and apps.",
     description:
       "v0 by Vercel generates React interfaces and full-stack Next.js apps from text prompts, screenshots or Figma files. It uses Tailwind CSS and shadcn/ui, so the output is code you can drop into a real project, and it can deploy straight to Vercel.",
     officialUrl: "https://v0.app",
@@ -538,7 +538,7 @@ export const BUILD_TOOLS: ToolSeed[] = [
   {
     slug: "google-stitch",
     name: "Google Stitch",
-    tagline: "AI-generated UI designs and front-end code from Google Labs.",
+    tagline: "AI UI designs and code from Google.",
     description:
       "Stitch is a Google Labs experiment that generates app and web interface designs from text prompts or images, powered by Gemini models. You can iterate on layouts and themes, then export to Figma or copy the generated front-end code.",
     officialUrl: "https://stitch.google.com",

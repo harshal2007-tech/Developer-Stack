@@ -5,14 +5,18 @@
  *   - every official / docs / GitHub URL responds and doesn't redirect to an
  *     unrelated domain
  *
- * Run: npx tsx scripts/verify-catalog.mts [--offline]
+ * Run: npx tsx scripts/verify-catalog.mts [--offline] [--only-new]
+ *   --only-new  only check links of tools added in the catalog expansion
+ * Results are also written to .cache/link-check.json.
  */
 import { spawnSync } from "node:child_process";
-import { CATEGORIES, TOOLS } from "../convex/data/index.ts";
+import { mkdirSync, writeFileSync } from "node:fs";
+import { ADDED_SLUGS, CATEGORIES, TOOLS } from "../convex/data/index.ts";
 import { STACKS } from "../src/data/stacks.ts";
 
 const MIN_PER_CATEGORY = 10;
 const offline = process.argv.includes("--offline");
+const onlyNew = process.argv.includes("--only-new");
 
 const problems: string[] = [];
 const warnings: string[] = [];
@@ -33,10 +37,14 @@ for (const tool of TOOLS) {
     if (!slugs.has(alt)) problems.push(`${tool.slug}: unknown alternative "${alt}"`);
     if (alt === tool.slug) problems.push(`${tool.slug}: lists itself as an alternative`);
   }
-  for (const url of [tool.officialUrl, tool.docsUrl, tool.githubUrl]) {
+  for (const url of [tool.officialUrl, tool.docsUrl, tool.githubUrl, tool.pricingUrl]) {
     if (url && !url.startsWith("https://")) problems.push(`${tool.slug}: non-https url ${url}`);
   }
   if (tool.description.length < 120) warnings.push(`${tool.slug}: short description`);
+  if (tool.tagline.split(/\s+/).length > 8) warnings.push(`${tool.slug}: tagline longer than 8 words`);
+  if (tool.githubUrl && tool.repo && tool.githubUrl !== `https://github.com/${tool.repo}`) {
+    warnings.push(`${tool.slug}: githubUrl and repo differ (${tool.githubUrl} vs ${tool.repo})`);
+  }
 }
 
 for (const stack of STACKS) {
@@ -96,19 +104,30 @@ function curlCheck(url: string, original: Error): { status: number; finalUrl: st
 
 async function runLinks() {
   const jobs: { slug: string; kind: string; url: string }[] = [];
+  const added = new Set(ADDED_SLUGS);
   for (const t of TOOLS) {
+    if (onlyNew && !added.has(t.slug)) continue;
     jobs.push({ slug: t.slug, kind: "official", url: t.officialUrl });
-    if (t.docsUrl) jobs.push({ slug: t.slug, kind: "docs", url: t.docsUrl });
-    if (t.githubUrl) jobs.push({ slug: t.slug, kind: "github", url: t.githubUrl });
+    if (t.docsUrl && t.docsUrl !== t.officialUrl) jobs.push({ slug: t.slug, kind: "docs", url: t.docsUrl });
+    if (t.pricingUrl) jobs.push({ slug: t.slug, kind: "pricing", url: t.pricingUrl });
+    // Repositories are verified through the GitHub API by scripts/github-sync.mts;
+    // only org-level GitHub links are fetched here.
+    if (t.githubUrl && !t.repo) jobs.push({ slug: t.slug, kind: "github", url: t.githubUrl });
+  }
+  // The same discovery page is listed by many tools; check each once.
+  for (const url of new Set(TOOLS.map((t) => t.discoveryUrl).filter((u): u is string => Boolean(u)))) {
+    jobs.push({ slug: "discovery", kind: "source", url });
   }
   console.log(`\nChecking ${jobs.length} links...`);
   const failures: string[] = [];
   const redirects: string[] = [];
+  const results: { slug: string; kind: string; url: string; status: number | null; finalUrl: string | null }[] = [];
   const queue = [...jobs];
   const worker = async () => {
     for (let job = queue.shift(); job; job = queue.shift()) {
       try {
         const { status, finalUrl } = await check(job.url);
+        results.push({ ...job, status, finalUrl });
         // Bot-protection walls (403/429/503 from CDNs) still prove the host is live.
         if (status >= 400 && ![401, 403, 429, 503].includes(status)) {
           failures.push(`${job.slug} [${job.kind}] ${status} ${job.url}`);
@@ -119,11 +138,14 @@ async function runLinks() {
         const to = registrable(new URL(finalUrl).host);
         if (from !== to) redirects.push(`${job.slug} [${job.kind}] ${job.url} → ${finalUrl}`);
       } catch (err) {
+        results.push({ ...job, status: null, finalUrl: null });
         failures.push(`${job.slug} [${job.kind}] ERROR ${(err as Error).message} ${job.url}`);
       }
     }
   };
   await Promise.all(Array.from({ length: 12 }, worker));
+  mkdirSync(".cache", { recursive: true });
+  writeFileSync(".cache/link-check.json", JSON.stringify({ checkedAt: new Date().toISOString(), results }, null, 1));
   if (redirects.length) {
     console.log("\nCross-domain redirects (review):");
     redirects.sort().forEach((r) => console.log("  " + r));

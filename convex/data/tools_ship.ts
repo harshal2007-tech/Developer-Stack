@@ -117,7 +117,7 @@ export const SHIP_TOOLS: ToolSeed[] = [
   {
     slug: "browserstack",
     name: "BrowserStack",
-    tagline: "Test on thousands of real browsers and devices in the cloud.",
+    tagline: "Test on real browsers and devices.",
     description:
       "BrowserStack provides cloud access to real desktop browsers and mobile devices for manual and automated testing. You can run Playwright, Selenium, Cypress and Appium suites on its grid and debug with video, logs and screenshots.",
     officialUrl: "https://www.browserstack.com",
@@ -224,7 +224,7 @@ export const SHIP_TOOLS: ToolSeed[] = [
   {
     slug: "snyk",
     name: "Snyk",
-    tagline: "Find and fix vulnerabilities in code, dependencies and containers.",
+    tagline: "Find and fix vulnerabilities across your stack.",
     description:
       "Snyk scans your source code, open-source dependencies, container images and infrastructure-as-code for known vulnerabilities and misconfigurations. It integrates with IDEs, Git and CI, and can open pull requests that upgrade vulnerable packages.",
     officialUrl: "https://snyk.io",
@@ -311,7 +311,7 @@ export const SHIP_TOOLS: ToolSeed[] = [
   {
     slug: "github-advanced-security",
     name: "GitHub Advanced Security",
-    tagline: "Code scanning, secret scanning and dependency review on GitHub.",
+    tagline: "Code, secret and dependency scanning on GitHub.",
     description:
       "GitHub Advanced Security adds CodeQL code scanning, secret scanning with push protection, and dependency review to GitHub repositories. Many features are free for public repositories, and Copilot Autofix can suggest fixes for alerts.",
     officialUrl: "https://github.com/security/advanced-security",
@@ -334,7 +334,7 @@ export const SHIP_TOOLS: ToolSeed[] = [
     name: "Socket",
     tagline: "Supply-chain security for open-source dependencies.",
     description:
-      "Socket analyzes the behaviour of open-source packages — install scripts, network access, obfuscated code, typosquats — to catch malicious or risky dependencies before they're merged, rather than only matching known CVEs.",
+      "Socket analyzes the behavior of open-source packages — install scripts, network access, obfuscated code, typosquats — to catch malicious or risky dependencies before they're merged, rather than only matching known CVEs.",
     officialUrl: "https://socket.dev",
     docsUrl: "https://docs.socket.dev",
     categories: ["security"],
@@ -441,7 +441,7 @@ export const SHIP_TOOLS: ToolSeed[] = [
   {
     slug: "vercel",
     name: "Vercel",
-    tagline: "The frontend cloud for deploying web apps with previews.",
+    tagline: "Frontend cloud with instant preview deployments.",
     description:
       "Vercel deploys frontend frameworks like Next.js, SvelteKit and Astro from Git with automatic preview URLs for every pull request. It runs functions close to users, serves static assets from a global CDN and adds analytics, firewall and AI SDK tooling.",
     officialUrl: "https://vercel.com",
@@ -605,7 +605,7 @@ export const SHIP_TOOLS: ToolSeed[] = [
     bestFor: "Organizations invested in the Microsoft ecosystem",
     features: ["App Service and Functions", "Container Apps and AKS", "Azure SQL and Cosmos DB", "Azure AI services"],
     useCases: [".NET applications", "Enterprise workloads", "Hybrid cloud"],
-    pros: ["Strong enterprise integration", "Broad service catalogue", "Free account credits"],
+    pros: ["Strong enterprise integration", "Broad service catalog", "Free account credits"],
     cons: ["Complex pricing", "Steep learning curve"],
     alternatives: ["aws", "google-cloud"],
     tags: ["cloud", "microsoft", "enterprise"],

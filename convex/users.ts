@@ -14,8 +14,9 @@ export const createUser = internalMutation({
   args: { method: vMethod },
   returns: v.id("users"),
   handler: async (ctx) => {
+    // No stored theme: new users follow the site default (light) until they
+    // choose one in Settings.
     return await ctx.db.insert("users", {
-      theme: "dark",
       trackRecentlyViewed: true,
       productUpdates: false,
     });
@@ -50,7 +51,7 @@ export const me = query({
       username,
       displayName: user.displayName ?? username ?? "Developer",
       bio: user.bio ?? "",
-      theme: user.theme ?? "dark",
+      theme: user.theme ?? "light",
       trackRecentlyViewed: user.trackRecentlyViewed ?? true,
       productUpdates: user.productUpdates ?? false,
       isAdmin: await isAdminUser(ctx, user),

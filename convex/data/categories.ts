@@ -154,4 +154,59 @@ export const CATEGORIES: CategorySeed[] = [
     accent: "#A3E635",
     order: 13,
   },
+  {
+    slug: "ai-models",
+    name: "AI Models & Inference",
+    shortName: "AI Models",
+    description: "Open-weight models, model APIs and local inference engines.",
+    intro:
+      "Open-weight model families, hosted model APIs and the engines that run them — locally or in production. Licenses differ: some weights are OSI-licensed, others carry usage restrictions.",
+    icon: "brain-circuit",
+    accent: "#E879F9",
+    order: 14,
+  },
+  {
+    slug: "mcp-servers",
+    name: "MCP Servers",
+    shortName: "MCP",
+    description: "Model Context Protocol servers, SDKs and tooling.",
+    intro:
+      "The Model Context Protocol ecosystem: official reference servers, vendor MCP servers for databases, browsers and clouds, SDKs for building your own, and tools for testing them.",
+    icon: "cable",
+    accent: "#2DD4BF",
+    order: 15,
+  },
+  {
+    slug: "ai-cli",
+    name: "AI CLI & Terminal Agents",
+    shortName: "AI CLI",
+    description: "Coding agents and LLM tools that live in the terminal.",
+    intro:
+      "Command-line coding agents and LLM utilities — from agents that edit your repository to small tools that pipe shell output through a model.",
+    icon: "terminal",
+    accent: "#94A3B8",
+    order: 16,
+  },
+  {
+    slug: "developer-tools",
+    name: "Developer Tools",
+    shortName: "Dev Tools",
+    description: "Editors, Git hosting, package managers and docs tooling.",
+    intro:
+      "The everyday toolkit: code editors, Git and code hosting, package managers, monorepo build systems, terminals and documentation site generators.",
+    icon: "wrench",
+    accent: "#22D3EE",
+    order: 17,
+  },
+  {
+    slug: "learning",
+    name: "Learning & Resources",
+    shortName: "Learning",
+    description: "Free courses, docs, roadmaps and student benefits.",
+    intro:
+      "Free, reputable places to learn: official documentation, open curricula, university courses, roadmaps, practice platforms and student developer benefits.",
+    icon: "graduation-cap",
+    accent: "#FDBA74",
+    order: 18,
+  },
 ];

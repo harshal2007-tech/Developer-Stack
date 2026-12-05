@@ -29,7 +29,7 @@ export const OPERATE_TOOLS: ToolSeed[] = [
   {
     slug: "posthog",
     name: "PostHog",
-    tagline: "Product analytics, session replay, flags and experiments in one.",
+    tagline: "Product analytics, replay, flags and experiments.",
     description:
       "PostHog is an all-in-one product platform with analytics, session replay, feature flags, A/B testing, surveys and a data warehouse. Its core is open source, and the cloud version has a large monthly free tier.",
     officialUrl: "https://posthog.com",
@@ -42,7 +42,7 @@ export const OPERATE_TOOLS: ToolSeed[] = [
     aiPowered: true,
     bestFor: "Startups wanting analytics, flags and replay together",
     features: ["Product analytics and funnels", "Session replay", "Feature flags and experiments", "Surveys and data warehouse"],
-    useCases: ["Understanding user behaviour", "Rolling out features safely", "A/B testing"],
+    useCases: ["Understanding user behavior", "Rolling out features safely", "A/B testing"],
     pros: ["Many tools in one", "Generous free tier", "Open-source core"],
     cons: ["Broad feature set takes time to learn"],
     alternatives: ["logrocket", "sentry"],

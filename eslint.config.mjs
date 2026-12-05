@@ -12,6 +12,12 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Generated output and local caches.
+    "convex/_generated/**",
+    "playwright-report/**",
+    "test-results/**",
+    ".cache/**",
+    ".playwright-mcp/**",
   ]),
 ]);
 
