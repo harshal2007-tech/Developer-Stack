@@ -18,6 +18,11 @@ export type StackRecipe = {
   notes: string[];
 };
 
+/** Each recipe as a flat list of its tools, for tools that start from a stack. */
+export function stackPresets() {
+  return STACKS.map((s) => ({ id: s.id, name: s.name, tools: [...new Set(s.layers.map((l) => l.tool))] }));
+}
+
 export const STACKS: StackRecipe[] = [
   {
     id: "saas",
