@@ -192,8 +192,10 @@ function PaletteDialog({ onClose }: { onClose: () => void }) {
     }));
 
     const terms = query.toLowerCase().split(/\s+/).filter(Boolean);
+    // Keep the empty state quiet: features and pages only appear once there is
+    // something to match, so the palette never looks like a second sitemap.
     if (!terms.length) {
-      return [...features.slice(0, 8), ...pages.slice(0, 4), ...actions];
+      return actions;
     }
 
     const match = <T,>(rows: T[], fields: (row: T) => [string, number][], limit: number) =>

@@ -57,7 +57,7 @@ export function FeaturePage({
         {children}
         {related.length ? (
           <aside className="mt-20 border-t border-line pt-8" aria-label="Related tools">
-            <p className="label" style={{ color: accent }}>
+            <p className="label accent-text" style={{ ["--accent" as string]: accent }}>
               Related tools
             </p>
             <ul className={wide ? "mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4" : "mt-4 grid gap-3 sm:grid-cols-2"}>

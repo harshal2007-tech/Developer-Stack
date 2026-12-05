@@ -7,7 +7,7 @@ import { STACKS } from "@/data/stacks";
 import { getAllTools, getCategories, type ToolCardData } from "@/lib/catalog";
 
 const NEXT_STEPS = [
-  { href: "/compatibility", label: "Check compatibility", icon: Puzzle },
+  { href: "/compare?mode=compatibility", label: "Check compatibility", icon: Puzzle },
   { href: "/cost", label: "Estimate costs", icon: Calculator },
   { href: "/visualize", label: "See the architecture", icon: Network },
   { href: "/blueprint", label: "Export a blueprint", icon: FileCode },
@@ -45,9 +45,9 @@ export default async function HomePage() {
             <h1 className="mt-6 font-display text-5xl font-bold leading-[1.02] tracking-tight sm:text-6xl xl:text-7xl">
               Build smarter.
               <br />
-              <span className="text-terminal">Choose better.</span>
+              Choose better.
               <br />
-              <span className="text-amber">Ship faster.</span>
+              Ship faster.
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">
               Discover technologies, compare your options, design your stack and build with confidence — with verified pricing, licenses and live
@@ -165,11 +165,9 @@ export default async function HomePage() {
                     <Link
                       href={`/stack-builder?type=${s.id}`}
                       className="group flex h-full flex-col gap-1 rounded-lg border border-line bg-surface-2 p-4 transition hover:-translate-y-0.5 hover:bg-surface"
-                      style={{ borderLeftColor: accent, borderLeftWidth: 3 }}
+                      style={{ borderLeftColor: accent, borderLeftWidth: 3, ["--accent" as string]: accent }}
                     >
-                      <span className="font-semibold" style={{ color: accent }}>
-                        {s.name}
-                      </span>
+                      <span className="accent-text font-semibold">{s.name}</span>
                       <span className="label text-[0.625rem] text-muted">{s.layers.length} layers</span>
                     </Link>
                   </li>

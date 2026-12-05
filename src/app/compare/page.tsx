@@ -1,13 +1,15 @@
-import { ArrowUpRight, Check, Minus } from "lucide-react";
+import { ArrowUpRight, Check, Minus, Puzzle } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense, type ReactNode } from "react";
 import { FeaturePage } from "@/components/feature-page";
+import { CompatibilityChecker } from "@/components/intel/compatibility-checker";
 import { UrlToolPicker } from "@/components/intel/url-tool-picker";
 import { ToolLogo } from "@/components/tool-logo";
 import { integrationBetween } from "@/data/integrations";
 import { FAMILY_LABEL, licensesIn } from "@/data/licenses";
 import { pricingFor } from "@/data/pricing";
+import { stackPresets } from "@/data/stacks";
 import { getSlimTools, getTool, type ToolDetail } from "@/lib/catalog";
 import { HEALTH_LABEL, HEALTH_TONE, repoHealth } from "@/lib/intel/health";
 import { RelativeTime } from "@/lib/use-now";
@@ -43,11 +45,67 @@ const POPULAR: { label: string; tools: string[] }[] = [
 
 export default function ComparePage({ searchParams }: PageProps<"/compare">) {
   return (
-    <FeaturePage href="/compare">
-      <Suspense fallback={<p className="label text-muted">Loading comparison…</p>}>
-        <Comparison searchParams={searchParams} />
+    <FeaturePage
+      href="/compare"
+      intro="Put tools side by side on pricing, license, hosting, GitHub activity and trade-offs — then check which integrations are officially documented."
+    >
+      <Suspense fallback={<p className="label text-muted">Loading…</p>}>
+        <CompareViews searchParams={searchParams} />
       </Suspense>
     </FeaturePage>
+  );
+}
+
+async function CompareViews({ searchParams }: { searchParams: PageProps<"/compare">["searchParams"] }) {
+  const params = await searchParams;
+  const mode = params.mode === "compatibility" ? "compatibility" : "compare";
+  const raw = typeof params.tools === "string" ? params.tools : "";
+  const slugs = [...new Set(raw.split(",").map((s) => s.trim()).filter(Boolean))].slice(0, MAX);
+
+  return (
+    <div className="space-y-6">
+      <CompareTabs mode={mode} slugs={slugs} />
+      {mode === "compatibility" ? (
+        <Suspense fallback={<p className="label text-muted">Loading compatibility…</p>}>
+          <CompatibilityView />
+        </Suspense>
+      ) : (
+        <Suspense fallback={<p className="label text-muted">Loading comparison…</p>}>
+          <Comparison searchParams={searchParams} />
+        </Suspense>
+      )}
+    </div>
+  );
+}
+
+async function CompatibilityView() {
+  const tools = await getSlimTools();
+  return <CompatibilityChecker tools={tools} presets={stackPresets()} />;
+}
+
+function CompareTabs({ mode, slugs }: { mode: "compare" | "compatibility"; slugs: string[] }) {
+  const qs = slugs.length ? `&tools=${slugs.join(",")}` : "";
+  const base = "inline-flex h-9 items-center gap-1.5 rounded-full border px-4 text-sm font-semibold transition";
+  return (
+    <nav aria-label="Compare view" className="flex flex-wrap gap-2">
+      <Link
+        href={`/compare${slugs.length ? `?tools=${slugs.join(",")}` : ""}`}
+        aria-current={mode === "compare" ? "page" : undefined}
+        className={cn(base, mode === "compare" ? "border-sky bg-sky/15 text-sky" : "border-line bg-surface text-muted hover:border-line-strong hover:text-text")}
+      >
+        Side by side
+      </Link>
+      <Link
+        href={`/compare?mode=compatibility${qs}`}
+        aria-current={mode === "compatibility" ? "page" : undefined}
+        className={cn(
+          base,
+          mode === "compatibility" ? "border-sky bg-sky/15 text-sky" : "border-line bg-surface text-muted hover:border-line-strong hover:text-text",
+        )}
+      >
+        <Puzzle size={14} aria-hidden="true" /> Compatibility
+      </Link>
+    </nav>
   );
 }
 
@@ -261,7 +319,10 @@ function CompareTable({ tools }: { tools: ToolDetail[] }) {
           ) : (
             <p className="mt-2 text-sm text-muted">No officially documented integrations between these tools — they are usually alternatives to each other.</p>
           )}
-          <Link href={`/compatibility?tools=${tools.map((t) => t.slug).join(",")}`} className="label mt-4 inline-block text-[0.625rem] text-muted hover:text-text">
+          <Link
+            href={`/compare?mode=compatibility&tools=${tools.map((t) => t.slug).join(",")}`}
+            className="label mt-4 inline-block text-[0.625rem] text-muted hover:text-text"
+          >
             Full compatibility check →
           </Link>
         </section>

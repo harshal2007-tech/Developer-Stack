@@ -22,6 +22,7 @@
   --amber: #f5b544;
   --coral: #f87171;
   --sky: #7cc4f5;
+  --violet: #a78bfa;
   --cta: #f1f3f5;
   --cta-ink: #0c0d0f;
   --ring: #7cc4f5;
@@ -52,6 +53,7 @@
   --amber: #b45309;
   --coral: #d93036;
   --sky: #0369a1;
+  --violet: #6d28d9;
   --cta: #0f1115;
   --cta-ink: #ffffff;
   --ring: #2563eb;
@@ -82,6 +84,7 @@
   --color-amber: var(--amber);
   --color-coral: var(--coral);
   --color-sky: var(--sky);
+  --color-violet: var(--violet);
   --color-cta: var(--cta);
   --color-cta-ink: var(--cta-ink);
   --color-ok: var(--ok);

@@ -120,7 +120,7 @@ export default async function TrustPage() {
 
         <Section id="evidence" title="Evidence behind the intelligence tools">
           <ul className="space-y-2 text-muted">
-            <Evidence href="/compatibility" label="Compatibility Checker">
+            <Evidence href="/compare?mode=compatibility" label="Compare & Compatibility">
               {INTEGRATIONS.length} integrations, each confirmed on the vendor&apos;s own documentation. Pairs without a guide are &ldquo;no documented
               integration&rdquo;, never &ldquo;incompatible&rdquo;.
             </Evidence>

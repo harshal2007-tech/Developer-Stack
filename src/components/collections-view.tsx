@@ -92,7 +92,7 @@ export function CollectionsView({ tools }: { tools: Record<string, SlimTool> }) 
                   <div className="mt-auto flex flex-wrap gap-2 border-t border-line pt-3 text-sm">
                     <Link href={`/blueprint${qs}`} className="underline underline-offset-2">Blueprint</Link>
                     <Link href={`/cost${qs}`} className="underline underline-offset-2">Costs</Link>
-                    <Link href={`/compatibility${qs}`} className="underline underline-offset-2">Compatibility</Link>
+                    <Link href={`/compare?mode=compatibility${qs}`} className="underline underline-offset-2">Compatibility</Link>
                     <Link href={`/visualize${qs}`} className="underline underline-offset-2">Diagram</Link>
                     <Link href={`/health${qs}`} className="underline underline-offset-2">Health</Link>
                   </div>
@@ -230,7 +230,7 @@ function CollectionCard({ collection, onStatus }: { collection: CollectionRow; o
             <Link href={`/compare?tools=${collection.tools.slice(0, 4).map((t) => t.slug).join(",")}`} className="underline underline-offset-2">
               Compare {collection.tools.length > 4 ? "first 4" : "them"}
             </Link>
-            <Link href={`/compatibility${qs}`} className="underline underline-offset-2">Compatibility</Link>
+            <Link href={`/compare?mode=compatibility${qs}`} className="underline underline-offset-2">Compatibility</Link>
             <Link href={`/licenses${qs}`} className="underline underline-offset-2">Licenses</Link>
             <Link href={`/health${qs}`} className="underline underline-offset-2">Health</Link>
           </div>

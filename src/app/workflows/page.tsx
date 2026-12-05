@@ -41,14 +41,11 @@ export default async function WorkflowsPage() {
               <Link
                 href={`/workflows/${w.id}`}
                 className="panel group flex h-full flex-col gap-4 p-6 transition hover:-translate-y-0.5 hover:shadow-[var(--shadow-md)]"
-                style={{ borderTopColor: accent, borderTopWidth: 3 }}
+                style={{ borderTopColor: accent, borderTopWidth: 3, ["--accent" as string]: accent }}
                 data-testid="workflow-card"
               >
                 <div className="flex items-center justify-between gap-3">
-                  <span
-                    className="label rounded-full border px-2.5 py-1 text-[0.625rem]"
-                    style={{ color: accent, borderColor: `${accent}55`, background: `${accent}12` }}
-                  >
+                  <span className="label rounded-full px-2.5 py-1 text-[0.625rem] font-bold text-[#0b0b10]" style={{ background: accent }}>
                     {w.level}
                   </span>
                   <SavedWorkflowBadge id={w.id} />
@@ -68,7 +65,7 @@ export default async function WorkflowsPage() {
                     ) : null;
                   })}
                 </ul>
-                <span className="label mt-auto flex items-center gap-1.5 text-[0.625rem]" style={{ color: accent }}>
+                <span className="label accent-text mt-auto flex items-center gap-1.5 text-[0.625rem]">
                   {w.steps.length} steps <ArrowRight size={12} aria-hidden="true" className="transition group-hover:translate-x-0.5" />
                 </span>
               </Link>

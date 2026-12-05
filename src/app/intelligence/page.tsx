@@ -23,7 +23,7 @@ export default function IntelligencePage() {
         accent="#7cc4f5"
         stats={[
           { label: "Tools", value: String(FEATURES.length) },
-          { label: "Workflows", value: String(FEATURE_GROUPS.length) },
+          { label: "Groups", value: String(FEATURE_GROUPS.length) },
           { label: "Sources", value: "Official docs" },
         ]}
       />
@@ -33,11 +33,11 @@ export default function IntelligencePage() {
           {FEATURE_GROUPS.map((g, index) => {
             const accent = FEATURE_GROUP_ACCENT[g.id];
             return (
-              <section key={g.id} aria-labelledby={`group-${g.id}`}>
+              <section key={g.id} aria-labelledby={`group-${g.id}`} style={{ ["--accent" as string]: accent }}>
                 <div className="flex items-start gap-4">
                   <span
-                    className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border font-mono text-sm font-bold"
-                    style={{ color: accent, borderColor: `${accent}55`, background: `${accent}12` }}
+                    className="accent-text flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border font-mono text-sm font-bold"
+                    style={{ borderColor: `${accent}55`, background: `${accent}12` }}
                     aria-hidden="true"
                   >
                     {String(index + 1).padStart(2, "0")}
@@ -48,9 +48,7 @@ export default function IntelligencePage() {
                     </h2>
                     <p className="mt-1 text-muted">{g.blurb}</p>
                   </div>
-                  <span className="label mt-2 hidden text-[0.625rem] text-muted sm:block" style={{ color: accent }}>
-                    {featuresIn(g.id).length} tools
-                  </span>
+                  <span className="label accent-text mt-2 hidden text-[0.625rem] sm:block">{featuresIn(g.id).length} tools</span>
                 </div>
 
                 <div className="mt-5 h-px w-full" style={{ background: `linear-gradient(90deg, ${accent}66, transparent 70%)` }} aria-hidden="true" />
@@ -64,8 +62,8 @@ export default function IntelligencePage() {
                         style={{ borderTopColor: accent, borderTopWidth: 2 }}
                       >
                         <span
-                          className="flex h-11 w-11 items-center justify-center rounded-lg border"
-                          style={{ color: accent, borderColor: `${accent}44`, background: `${accent}12` }}
+                          className="accent-text flex h-11 w-11 items-center justify-center rounded-lg border"
+                          style={{ borderColor: `${accent}44`, background: `${accent}12` }}
                         >
                           <FeatureIcon name={f.icon} size={20} />
                         </span>
@@ -75,15 +73,12 @@ export default function IntelligencePage() {
                             <ArrowUpRight
                               size={16}
                               aria-hidden="true"
-                              className="shrink-0 text-muted transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                              style={{ color: accent }}
+                              className="accent-text shrink-0 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
                             />
                           </span>
                           <span className="mt-2 block text-[0.9375rem] leading-relaxed text-muted">{f.description}</span>
                         </span>
-                        <span className="label mt-auto text-[0.625rem]" style={{ color: accent }}>
-                          Open →
-                        </span>
+                        <span className="label accent-text mt-auto text-[0.625rem]">Open →</span>
                       </Link>
                     </li>
                   ))}

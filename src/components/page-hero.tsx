@@ -64,25 +64,21 @@ export function PageHero({
         <div className="mt-5 flex flex-col gap-5 sm:flex-row sm:items-start sm:gap-6">
           {icon ? (
             <span
-              className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl border"
-              style={{ color: accent, borderColor: `${accent}55`, background: `${accent}14` }}
+              className="accent-text flex h-14 w-14 shrink-0 items-center justify-center rounded-xl border"
+              style={{ borderColor: `${accent}55`, background: `${accent}14` }}
               aria-hidden="true"
             >
               {icon}
             </span>
           ) : null}
           <div className="min-w-0">
-            {eyebrow ? (
-              <p className="label" style={{ color: accent }}>
-                {eyebrow}
-              </p>
-            ) : null}
+            {eyebrow ? <p className="label accent-text">{eyebrow}</p> : null}
             <h1 className="mt-2 font-display text-4xl font-bold tracking-tight sm:text-6xl">
               {title}
               {accentWord ? (
                 <>
                   {" "}
-                  <span style={{ color: accent }}>{accentWord}</span>
+                  <span className="accent-text">{accentWord}</span>
                 </>
               ) : null}
             </h1>
@@ -99,9 +95,7 @@ export function PageHero({
                 style={{ borderColor: `${accent}44`, background: `${accent}0d` }}
               >
                 <dt className="label text-[0.625rem] text-muted">{s.label}</dt>
-                <dd className="font-display text-sm font-bold" style={{ color: accent }}>
-                  {s.value}
-                </dd>
+                <dd className="accent-text font-display text-sm font-bold">{s.value}</dd>
               </div>
             ))}
           </dl>

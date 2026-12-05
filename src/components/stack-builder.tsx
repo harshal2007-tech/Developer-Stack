@@ -195,7 +195,7 @@ function StackResult({ stack, layers, hasConstraints }: { stack: StackRecipe; la
           <li
             key={layer.role}
             className="panel grid gap-5 border-l-[3px] p-5 md:grid-cols-[180px_1fr_auto] md:items-center"
-            style={{ borderLeftColor: layer.tool.accent, borderTopColor: layer.tool.accent, borderTopWidth: 1 }}
+            style={{ borderLeftColor: layer.tool.accent, borderTopColor: layer.tool.accent, borderTopWidth: 1, ["--accent" as string]: layer.tool.accent }}
             data-testid="stack-layer"
           >
             <div>
@@ -212,7 +212,7 @@ function StackResult({ stack, layers, hasConstraints }: { stack: StackRecipe; la
               <ToolLogo name={layer.tool.name} logoUrl={layer.tool.logoUrl} accent={layer.tool.accent} />
               <div className="min-w-0">
                 <p className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                  <Link href={`/tools/${layer.tool.slug}`} className="font-display text-xl font-bold hover:underline" style={{ color: layer.tool.accent }}>
+                  <Link href={`/tools/${layer.tool.slug}`} className="accent-text font-display text-xl font-bold hover:underline">
                     {layer.tool.name}
                   </Link>
                   <span className="label rounded border border-line px-1.5 py-0.5 text-[0.625rem] text-muted">{PRICING_MODEL_LABEL[layer.tool.pricingModel]}</span>
@@ -264,7 +264,7 @@ function StackResult({ stack, layers, hasConstraints }: { stack: StackRecipe; la
             <li>
               {documented.length} officially documented {documented.length === 1 ? "integration" : "integrations"} between these tools
               {unexplained.length ? `; ${unexplained.length} overlapping ${unexplained.length === 1 ? "role" : "roles"} to review` : ""}.{" "}
-              <Link href={`/compatibility${qs}`} className="font-semibold underline underline-offset-2">
+              <Link href={`/compare?mode=compatibility${qs}`} className="font-semibold underline underline-offset-2">
                 See the evidence
               </Link>
             </li>

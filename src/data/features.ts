@@ -85,20 +85,12 @@ export const FEATURES: Feature[] = [
     keywords: ["pricing", "budget", "estimate", "monthly"],
   },
   {
-    href: "/build-vs-buy",
-    title: "Build vs Buy Advisor",
-    description: "Weigh building a capability yourself against a managed service or a self-hosted open-source project.",
-    icon: "hammer",
-    group: "plan",
-    keywords: ["make or buy", "self-host", "decision"],
-  },
-  {
     href: "/compare",
-    title: "Comparison Lab",
-    description: "Put up to four tools side by side: pricing, license, hosting, GitHub activity and trade-offs.",
+    title: "Compare & Compatibility",
+    description: "Put up to four tools side by side, then check which integrations are officially documented and where roles overlap.",
     icon: "columns",
     group: "evaluate",
-    keywords: ["compare", "versus", "vs", "side by side"],
+    keywords: ["compare", "versus", "vs", "side by side", "compatibility", "integration", "works with"],
   },
   {
     href: "/alternatives",
@@ -107,14 +99,6 @@ export const FEATURES: Feature[] = [
     icon: "shuffle",
     group: "evaluate",
     keywords: ["replace", "similar", "instead of"],
-  },
-  {
-    href: "/compatibility",
-    title: "Compatibility Checker",
-    description: "Check which tools in a stack have officially documented integrations, and where roles overlap.",
-    icon: "puzzle",
-    group: "evaluate",
-    keywords: ["integration", "works with", "conflict"],
   },
   {
     href: "/licenses",
@@ -203,14 +187,6 @@ export const FEATURES: Feature[] = [
     icon: "graduation-cap",
     group: "discover",
     keywords: ["learn", "course", "tutorial", "docs", "roadmap"],
-  },
-  {
-    href: "/start",
-    title: "Beginner Guide",
-    description: "New to building software? A plain-language walk-through of what a web app needs, step by step.",
-    icon: "compass",
-    group: "discover",
-    keywords: ["beginner", "getting started", "new", "first app"],
   },
   {
     href: "/collections",

@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, CreditCard, GitBranch, Gift, LayoutGrid, RotateCcw, Scale, Search, Server, SlidersHorizontal, X } from "lucide-react";
+import { Check, CreditCard, GitBranch, Gift, LayoutGrid, RotateCcw, Scale, Search, SlidersHorizontal, X } from "lucide-react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useDeferredValue, useEffect, useMemo, useState, type ReactNode } from "react";
 import type { ToolCardData } from "@/lib/catalog";
@@ -25,9 +25,7 @@ const PAGE_SIZE = 24;
 const RECENT_MS = 30 * 24 * 60 * 60 * 1000;
 const UPDATED_MS = 30 * 24 * 60 * 60 * 1000;
 
-const PRICING_ORDER: PricingModel[] = ["free_forever", "free_tier", "freemium", "free_trial", "paid", "usage_based", "unknown"];
 const LICENSE_ORDER: LicenseType[] = ["open_source", "source_available", "proprietary", "unknown"];
-const HOSTING_ORDER: Hosting[] = ["managed", "self_hosted", "both", "local", "library"];
 
 type TraitCtx = { now: number | null; commercial: Set<string>; noCard: Set<string> };
 
@@ -279,7 +277,7 @@ export function ToolExplorer({
   ];
   const hasFilters = Boolean(query || category || sort !== "relevant" || activeChips.length);
   const showHighlights = Boolean(highlights) && !hasFilters;
-  const panelFilterCount = price.size + license.size + kind.size + host.size + traits.size + (category ? 1 : 0);
+  const panelFilterCount = license.size + (category ? 1 : 0);
 
   const filterPanel = (
     <div className="space-y-6">
@@ -298,21 +296,12 @@ export function ToolExplorer({
           </select>
         </fieldset>
       ) : null}
-      <FilterGroup legend="Pricing model" icon={<CreditCard size={13} className="text-[#7cc4f5]" aria-hidden="true" />}>
-        {PRICING_ORDER.filter((p) => tools.some((t) => t.pricingModel === p)).map((p) => (
-          <FilterCheckbox key={p} label={PRICING_MODEL_LABEL[p]} checked={price.has(p)} onChange={() => toggleIn(price, p, setPrice)} />
-        ))}
-      </FilterGroup>
       <FilterGroup legend="License" icon={<Scale size={13} className="text-[#f5b544]" aria-hidden="true" />}>
         {LICENSE_ORDER.filter((l) => tools.some((t) => t.licenseType === l)).map((l) => (
           <FilterCheckbox key={l} label={LICENSE_TYPE_LABEL[l]} checked={license.has(l)} onChange={() => toggleIn(license, l, setLicense)} />
         ))}
       </FilterGroup>
-      <FilterGroup legend="Hosting" icon={<Server size={13} className="text-[#fb7185]" aria-hidden="true" />}>
-        {HOSTING_ORDER.filter((h) => tools.some((t) => t.hosting === h)).map((h) => (
-          <FilterCheckbox key={h} label={HOSTING_LABEL[h]} checked={host.has(h)} onChange={() => toggleIn(host, h, setHost)} />
-        ))}
-      </FilterGroup>
+
       {hasFilters ? (
         <button type="button" onClick={reset} className="btn btn-ghost w-full border-terminal/40 text-terminal">
           <RotateCcw size={13} aria-hidden="true" /> Clear all filters
@@ -527,11 +516,12 @@ function SegmentButton({
       style={{
         borderColor: pressed ? accent : undefined,
         boxShadow: pressed ? `inset 0 3px 0 ${accent}, var(--shadow-md)` : undefined,
+        ["--accent" as string]: accent,
       }}
     >
       <span
-        className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border"
-        style={{ color: accent, borderColor: `${accent}44`, background: `${accent}12` }}
+        className="accent-text flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border"
+        style={{ borderColor: `${accent}44`, background: `${accent}12` }}
       >
         {icon}
       </span>
@@ -539,9 +529,7 @@ function SegmentButton({
         <span className="block font-display text-base font-bold">{title}</span>
         <span className="block truncate text-xs text-muted">{hint}</span>
       </span>
-      <span className="label text-sm" style={{ color: accent }}>
-        {count}
-      </span>
+      <span className="label accent-text text-sm">{count}</span>
     </button>
   );
 }

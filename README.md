@@ -10,9 +10,11 @@ Discover → Choose → Build → Test → Secure → Deploy → Monitor → Mai
 
 - **18 categories, 400 verified tools.** Every category has at least 11 tools, and each tool can be listed in several relevant categories.
 - **Build workflows.** Step-by-step stacks for real products, with the tools, security checks and deployment steps for each stage.
+- **Compare & Compatibility.** Put up to four tools side by side on pricing, licensing, hosting, GitHub activity and trade-offs, then switch to the compatibility view to check officially documented integrations and overlapping roles.
 - **Category pages and tool detail pages.** Detail pages include overview, features, use cases, advantages, limitations, alternatives, related tools and official links.
-- **Search and filters.** Full-text search across names, descriptions, tags, features and use cases. Filters cover pricing, open source, licensing, hosting, beginner friendly, AI powered and recently updated, with shareable URL state.
+- **Search and filters.** Full-text search across names, descriptions, tags, features and use cases. Open Source / Free / Paid segments sit above the results; the sidebar keeps the two decisions that matter most — category and license — while quick chips cover beginner friendly, commercial use, self-hosting and free tiers. Every view has shareable URL state.
 - **Build My Tech Stack.** Recommended stacks for 7 app types, with the reason for each pick, alternatives and compatibility notes.
+- **Light and dark themes.** Dark is the default; the light theme keeps the same layout with contrast-aware text and accents, and the theme switch stays available in Settings and the command palette.
 - **Accounts.** Username/password sign-in (Convex Auth, refresh token in an httpOnly cookie), bookmarks, recently viewed history (can be turned off), profile, and theme and privacy settings.
 - **Admin dashboard.** Add, edit, delete, publish and feature tools, verify links, upload logos and manage categories. Admin rights are checked on the server in every Convex function.
 - **SEO.** Per-page metadata, Open Graph, JSON-LD, sitemap and robots.
@@ -25,7 +27,7 @@ Discover → Choose → Build → Test → Secure → Deploy → Monitor → Mai
 | Frontend | Next.js 16 (App Router, Cache Components), React 19, TypeScript, Tailwind CSS 4 |
 | Backend / database | Convex (queries, mutations, file storage) |
 | Auth | Convex Auth 2 (username + password) |
-| Design | OpenPencil (`design/developer-ai-stack.op`, exports in `design/exports/`); dark-first UI with per-category accent colours |
+| Design | OpenPencil (`design/developer-ai-stack.op`, exports in `design/exports/`); dark-first UI, light theme, contrast-aware category accents |
 | Testing | Playwright (desktop + mobile projects) |
 | Hosting | Vercel (frontend) + Convex Cloud (backend) |
 

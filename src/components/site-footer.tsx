@@ -15,7 +15,7 @@ const DISCOVER = [
   { href: "/trust", label: "Trust & verification" },
 ];
 
-const FEATURED = ["/stack-builder", "/compare", "/cost", "/compatibility", "/migrate", "/health", "/licenses", "/readiness"];
+const FEATURED = ["/stack-builder", "/compare", "/cost", "/migrate", "/health", "/licenses", "/readiness"];
 
 export function SiteFooter({ categories }: { categories: FooterCategory[] }) {
   const features = FEATURED.map((href) => FEATURES.find((f) => f.href === href)).filter((f) => f !== undefined);

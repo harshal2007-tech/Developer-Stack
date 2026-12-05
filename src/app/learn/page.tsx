@@ -24,9 +24,9 @@ export default async function LearnPage() {
       href="/learn"
       intro={
         <>
-          Step-by-step paths through free courses and official documentation. New to all of this? Start with the{" "}
-          <Link href="/start" className="underline underline-offset-2 hover:text-text">
-            Beginner Guide
+          Step-by-step paths through free courses and official documentation. New to all of this? Start with{" "}
+          <Link href="/explore?traits=beginner" className="underline underline-offset-2 hover:text-text">
+            beginner-friendly tools
           </Link>
           .
         </>

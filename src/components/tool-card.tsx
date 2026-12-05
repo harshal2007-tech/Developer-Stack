@@ -46,7 +46,7 @@ export function ToolCard({
       <header className="flex items-center gap-3 p-4" style={{ background: accent }}>
         <ToolLogo name={tool.name} logoUrl={tool.logoUrl} accent={accent} />
         <div className="min-w-0 flex-1">
-          <p className="label truncate text-[0.625rem] text-[#0b0b10]/70">{categoryLine}</p>
+          <p className="label truncate text-[0.625rem] text-[#0b0b10]/85">{categoryLine}</p>
           <h3 className="truncate font-display text-xl font-bold text-[#0b0b10]">
             <Link href={`/tools/${tool.slug}`} className="hover:underline">
               {tool.name}

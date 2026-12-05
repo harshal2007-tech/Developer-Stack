@@ -314,11 +314,9 @@ function RepoTableRow({ row }: { row: Row }) {
 
 function Stat({ label, value, accent }: { label: string; value: string; accent: string }) {
   return (
-    <div className="panel px-5 py-4" style={{ borderTopColor: accent, borderTopWidth: 3 }}>
+    <div className="panel px-5 py-4" style={{ borderTopColor: accent, borderTopWidth: 3, ["--accent" as string]: accent }}>
       <dt className="label text-[0.625rem] text-muted">{label}</dt>
-      <dd className="mt-1 font-display text-3xl font-bold" style={{ color: accent }}>
-        {value}
-      </dd>
+      <dd className="accent-text mt-1 font-display text-3xl font-bold">{value}</dd>
     </div>
   );
 }
