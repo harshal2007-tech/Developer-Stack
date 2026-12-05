@@ -5,6 +5,7 @@ import { useConvexAuth, useQuery } from "convex/react";
 import {
   Bookmark,
   ChevronDown,
+  FolderHeart,
   History,
   LogOut,
   Menu,
@@ -16,114 +17,122 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type ReactNode, type RefObject } from "react";
 import { api } from "../../convex/_generated/api";
+import { FEATURE_GROUPS, FEATURES, featuresIn } from "@/data/features";
 import { cn } from "@/lib/utils";
+import { CommandPalette, openCommandPalette } from "./command-palette";
+import { FeatureIcon } from "./feature-icon";
 import { CategoryIcon } from "./icons";
 
 export type NavCategory = { slug: string; name: string; icon: string; accent: string; toolCount: number };
 
-const NAV = [
-  { href: "/", label: "Dashboard" },
-  { href: "/explore", label: "Explore" },
-  { href: "/stack-builder", label: "Stack Builder" },
-  { href: "/bookmarks", label: "Bookmarks" },
-];
+const FEATURE_PATHS = FEATURES.map((f) => f.href).filter((h) => h !== "/open-source" && h !== "/collections");
+
+type Menu = "categories" | "intelligence" | null;
 
 export function SiteHeader({ categories }: { categories: NavCategory[] }) {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [catsOpen, setCatsOpen] = useState(false);
-  const catsRef = useRef<HTMLDivElement>(null);
+  const [menu, setMenu] = useState<Menu>(null);
+  const navRef = useRef<HTMLElement>(null);
 
   // Close menus on navigation (state adjusted during render, not in an effect).
   const [lastPath, setLastPath] = useState(pathname);
   if (pathname !== lastPath) {
     setLastPath(pathname);
     setMobileOpen(false);
-    setCatsOpen(false);
+    setMenu(null);
   }
 
-  useEffect(() => {
-    if (!catsOpen) return;
-    const onDown = (e: MouseEvent) => {
-      if (!catsRef.current?.contains(e.target as Node)) setCatsOpen(false);
-    };
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setCatsOpen(false);
-    document.addEventListener("mousedown", onDown);
-    document.addEventListener("keydown", onKey);
-    return () => {
-      document.removeEventListener("mousedown", onDown);
-      document.removeEventListener("keydown", onKey);
-    };
-  }, [catsOpen]);
+  useDismiss(navRef, menu !== null, () => setMenu(null));
 
-  const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
+  const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(href + "/"));
   const inCategory = pathname.startsWith("/category");
+  const inIntelligence = pathname === "/intelligence" || FEATURE_PATHS.some((h) => isActive(h));
+  const toggle = (m: Exclude<Menu, null>) => setMenu((v) => (v === m ? null : m));
 
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-ink/90 backdrop-blur">
-      <a href="#main" className="label sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:bg-terminal focus:p-2 focus:text-[#0b0b10]">
+      <a href="#main" className="label sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:bg-cta focus:p-2 focus:text-cta-ink">
         Skip to content
       </a>
       <div className="mx-auto flex h-[72px] max-w-[1440px] items-center justify-between gap-4 px-4 sm:px-8 xl:px-12">
         <Link href="/" className="flex items-center gap-2.5" aria-label="Developer AI Stack home">
-          <span className="flex h-[34px] w-[34px] items-center justify-center rounded-md bg-terminal font-mono text-sm font-bold text-[#0b0b10]">
+          <span className="flex h-[34px] w-[34px] items-center justify-center rounded-md bg-terminal font-mono text-sm font-bold text-ink">
             &gt;_
           </span>
-          <span className="font-display text-base font-bold tracking-wide sm:text-lg">
-            DEVELOPER <span className="hidden sm:inline">AI STACK</span>
-            <span className="sm:hidden">AI STACK</span>
-          </span>
+          <span className="font-display text-base font-bold tracking-wide sm:text-lg">DEVELOPER AI STACK</span>
         </Link>
 
-        <nav className="hidden items-center gap-1.5 lg:flex" aria-label="Main">
-          {NAV.slice(0, 2).map((item) => (
-            <NavLink key={item.href} href={item.href} label={item.label} active={isActive(item.href)} />
-          ))}
-          <div className="relative" ref={catsRef}>
-            <button
-              type="button"
-              onClick={() => setCatsOpen((v) => !v)}
-              aria-expanded={catsOpen}
-              aria-haspopup="true"
-              className={cn(
-                "label flex h-9 items-center gap-1.5 rounded border px-3.5",
-                inCategory ? "border-terminal bg-terminal text-[#0b0b10]" : "border-line text-text hover:border-muted",
-              )}
-            >
-              Categories <ChevronDown size={13} aria-hidden="true" className={cn("transition", catsOpen && "rotate-180")} />
-            </button>
-            {catsOpen ? (
-              <div className="panel absolute left-1/2 top-12 w-[640px] -translate-x-1/2 p-3 shadow-2xl">
-                <ul className="grid grid-cols-2 gap-1">
-                  {categories.map((c) => (
-                    <li key={c.slug}>
-                      <Link
-                        href={`/category/${c.slug}`}
-                        className="flex items-center gap-3 rounded px-3 py-2.5 hover:bg-surface-2"
-                      >
-                        <CategoryIcon name={c.icon} size={18} className="shrink-0" />
-                        <span className="flex-1 text-sm font-medium" style={{ color: undefined }}>
-                          {c.name}
-                        </span>
-                        <span className="label text-[0.625rem]" style={{ color: c.accent }}>
-                          {c.toolCount}
-                        </span>
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
+        <nav ref={navRef} className="hidden items-center gap-1.5 lg:flex" aria-label="Main">
+          <NavLink href="/explore" label="Explore" active={isActive("/explore")} />
+          <MenuButton label="Categories" open={menu === "categories"} active={inCategory} onClick={() => toggle("categories")} />
+          <NavLink href="/open-source" label="Open Source" active={isActive("/open-source")} />
+          <MenuButton label="Intelligence" open={menu === "intelligence"} active={inIntelligence} onClick={() => toggle("intelligence")} />
+          <NavLink href="/bookmarks" label="Bookmarks" active={isActive("/bookmarks")} />
+
+          {menu === "categories" ? (
+            <MegaPanel>
+              <ul className="grid grid-cols-2 gap-1 xl:grid-cols-3">
+                {categories.map((c) => (
+                  <li key={c.slug}>
+                    <Link href={`/category/${c.slug}`} className="flex items-center gap-3 rounded-md px-3 py-2.5 hover:bg-surface-2">
+                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-[#0b0b10]" style={{ background: c.accent }}>
+                        <CategoryIcon name={c.icon} size={16} />
+                      </span>
+                      <span className="flex-1 text-sm font-medium">{c.name}</span>
+                      <span className="label text-[0.625rem] text-muted">{c.toolCount}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-3 flex justify-end border-t border-line pt-3">
+                <Link href="/explore" className="label text-xs text-muted hover:text-text">
+                  Browse all tools →
+                </Link>
               </div>
-            ) : null}
-          </div>
-          {NAV.slice(2).map((item) => (
-            <NavLink key={item.href} href={item.href} label={item.label} active={isActive(item.href)} />
-          ))}
+            </MegaPanel>
+          ) : null}
+
+          {menu === "intelligence" ? (
+            <MegaPanel>
+              <div className="grid gap-6 lg:grid-cols-4">
+                {FEATURE_GROUPS.map((g) => (
+                  <div key={g.id}>
+                    <p className="label px-3 text-[0.625rem] text-muted">{g.title}</p>
+                    <ul className="mt-2 space-y-0.5">
+                      {featuresIn(g.id).map((f) => (
+                        <li key={f.href}>
+                          <Link href={f.href} className="flex items-start gap-3 rounded-md px-3 py-2 hover:bg-surface-2">
+                            <FeatureIcon name={f.icon} size={16} className="mt-0.5 shrink-0 text-muted" />
+                            <span className="text-sm font-medium leading-snug">{f.title}</span>
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+              <div className="mt-3 flex justify-end border-t border-line pt-3">
+                <Link href="/intelligence" className="label text-xs text-muted hover:text-text">
+                  What each tool does →
+                </Link>
+              </div>
+            </MegaPanel>
+          ) : null}
         </nav>
 
         <div className="flex items-center gap-2">
-          <HeaderSearch />
+          <CommandPalette />
+          <button
+            type="button"
+            onClick={openCommandPalette}
+            className="flex h-10 w-10 items-center justify-center rounded border border-line md:hidden"
+            aria-label="Search"
+          >
+            <Search size={17} aria-hidden="true" />
+          </button>
           <UserMenu />
           <button
             type="button"
@@ -143,61 +152,48 @@ export function SiteHeader({ categories }: { categories: NavCategory[] }) {
   );
 }
 
-function NavLink({ href, label, active }: { href: string; label: string; active: boolean }) {
+/** Close a menu on outside click or Escape. */
+function useDismiss(ref: RefObject<HTMLElement | null>, open: boolean, close: () => void) {
+  useEffect(() => {
+    if (!open) return;
+    const onDown = (e: MouseEvent) => {
+      if (!ref.current?.contains(e.target as Node)) close();
+    };
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && close();
+    document.addEventListener("mousedown", onDown);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onDown);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [ref, open, close]);
+}
+
+function MegaPanel({ children }: { children: ReactNode }) {
+  // Positioned against the sticky header so it spans the page width.
   return (
-    <Link
-      href={href}
-      aria-current={active ? "page" : undefined}
-      className={cn(
-        "label flex h-9 items-center rounded border px-3.5",
-        active ? "border-terminal bg-terminal text-[#0b0b10]" : "border-line text-text hover:border-muted",
-      )}
-    >
-      {label}
-    </Link>
+    <div className="absolute inset-x-0 top-full border-b border-line bg-surface shadow-[var(--shadow-md)]">
+      <div className="mx-auto max-w-[1440px] px-4 py-5 sm:px-8 xl:px-12">{children}</div>
+    </div>
   );
 }
 
-function HeaderSearch() {
-  const router = useRouter();
-  const [q, setQ] = useState("");
-  const inputRef = useRef<HTMLInputElement>(null);
+const pill = (active: boolean) =>
+  cn("label flex h-9 items-center gap-1.5 rounded border px-3.5", active ? "border-cta bg-cta text-cta-ink" : "border-line text-text hover:border-line-strong");
 
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
-        e.preventDefault();
-        inputRef.current?.focus();
-      }
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, []);
-
-  function submit(e: FormEvent) {
-    e.preventDefault();
-    router.push(q.trim() ? `/explore?q=${encodeURIComponent(q.trim())}` : "/explore");
-  }
-
+function MenuButton({ label, open, active, onClick }: { label: string; open: boolean; active: boolean; onClick: () => void }) {
   return (
-    <form onSubmit={submit} role="search" className="relative hidden md:block">
-      <label htmlFor="header-search" className="sr-only">
-        Search tools
-      </label>
-      <Search size={14} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted" aria-hidden="true" />
-      <input
-        ref={inputRef}
-        id="header-search"
-        type="search"
-        value={q}
-        onChange={(e) => setQ(e.target.value)}
-        placeholder="Search…"
-        className="h-9 w-44 rounded border border-line bg-surface pl-8 pr-12 text-sm text-text placeholder:text-muted focus:border-terminal focus:outline-none xl:w-56"
-      />
-      <kbd className="label pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 rounded border border-line px-1.5 py-0.5 text-[0.625rem] text-muted">
-        Ctrl K
-      </kbd>
-    </form>
+    <button type="button" onClick={onClick} aria-expanded={open} aria-haspopup="true" className={pill(active)}>
+      {label} <ChevronDown size={13} aria-hidden="true" className={cn("transition", open && "rotate-180")} />
+    </button>
+  );
+}
+
+function NavLink({ href, label, active }: { href: string; label: string; active: boolean }) {
+  return (
+    <Link href={href} aria-current={active ? "page" : undefined} className={pill(active)}>
+      {label}
+    </Link>
   );
 }
 
@@ -208,18 +204,7 @@ function UserMenu() {
   const router = useRouter();
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (!open) return;
-    const onDown = (e: MouseEvent) => !ref.current?.contains(e.target as Node) && setOpen(false);
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
-    document.addEventListener("mousedown", onDown);
-    document.addEventListener("keydown", onKey);
-    return () => {
-      document.removeEventListener("mousedown", onDown);
-      document.removeEventListener("keydown", onKey);
-    };
-  }, [open]);
+  useDismiss(ref, open, () => setOpen(false));
 
   if (isLoading) return <div className="h-9 w-9 animate-pulse rounded-full bg-surface-2" aria-hidden="true" />;
 
@@ -241,7 +226,7 @@ function UserMenu() {
         aria-expanded={open}
         aria-haspopup="menu"
         aria-label="Account menu"
-        className="flex h-9 w-9 items-center justify-center rounded-full bg-primary font-display text-sm font-bold text-[#0b0b10]"
+        className="flex h-9 w-9 items-center justify-center rounded-full bg-primary font-display text-sm font-bold text-ink"
         data-testid="user-menu"
       >
         {initial}
@@ -254,6 +239,7 @@ function UserMenu() {
           </div>
           <MenuItem href="/profile" icon={<User size={15} />} label="Profile" />
           <MenuItem href="/bookmarks" icon={<Bookmark size={15} />} label="My bookmarks" />
+          <MenuItem href="/collections" icon={<FolderHeart size={15} />} label="Collections & stacks" />
           <MenuItem href="/history" icon={<History size={15} />} label="Recently viewed" />
           <MenuItem href="/settings" icon={<Settings size={15} />} label="Settings" />
           {me?.isAdmin ? <MenuItem href="/admin" icon={<Shield size={15} />} label="Admin dashboard" /> : null}
@@ -276,7 +262,7 @@ function UserMenu() {
   );
 }
 
-function MenuItem({ href, icon, label }: { href: string; icon: React.ReactNode; label: string }) {
+function MenuItem({ href, icon, label }: { href: string; icon: ReactNode; label: string }) {
   return (
     <Link role="menuitem" href={href} className="flex items-center gap-3 rounded px-3 py-2 text-sm hover:bg-surface-2">
       <span aria-hidden="true" className="text-muted">
@@ -287,8 +273,15 @@ function MenuItem({ href, icon, label }: { href: string; icon: React.ReactNode; 
   );
 }
 
+const MOBILE_LINKS = [
+  { href: "/", label: "Home" },
+  { href: "/explore", label: "Explore" },
+  { href: "/open-source", label: "Open Source" },
+  { href: "/bookmarks", label: "Bookmarks" },
+];
+
 function MobileNav({ categories, isActive }: { categories: NavCategory[]; isActive: (href: string) => boolean }) {
-  const [catsOpen, setCatsOpen] = useState(false);
+  const [section, setSection] = useState<"categories" | "intelligence" | null>(null);
   const router = useRouter();
   const [q, setQ] = useState("");
   return (
@@ -307,27 +300,20 @@ function MobileNav({ categories, isActive }: { categories: NavCategory[]; isActi
         <input id="mobile-search" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search tools, agents…" className="field" />
       </form>
       <ul className="space-y-1">
-        {NAV.map((item) => (
+        {MOBILE_LINKS.map((item) => (
           <li key={item.href}>
             <Link
               href={item.href}
               aria-current={isActive(item.href) ? "page" : undefined}
-              className={cn("label block rounded px-3 py-3", isActive(item.href) ? "bg-terminal text-[#0b0b10]" : "text-text hover:bg-surface-2")}
+              className={cn("label block rounded px-3 py-3", isActive(item.href) ? "bg-cta text-cta-ink" : "text-text hover:bg-surface-2")}
             >
               {item.label}
             </Link>
           </li>
         ))}
         <li>
-          <button
-            type="button"
-            onClick={() => setCatsOpen((v) => !v)}
-            aria-expanded={catsOpen}
-            className="label flex w-full items-center justify-between rounded px-3 py-3 text-text hover:bg-surface-2"
-          >
-            Categories <ChevronDown size={14} className={cn("transition", catsOpen && "rotate-180")} aria-hidden="true" />
-          </button>
-          {catsOpen ? (
+          <SectionToggle label="Categories" open={section === "categories"} onClick={() => setSection((s) => (s === "categories" ? null : "categories"))} />
+          {section === "categories" ? (
             <ul className="ml-3 border-l border-line pl-3">
               {categories.map((c) => (
                 <li key={c.slug}>
@@ -344,11 +330,43 @@ function MobileNav({ categories, isActive }: { categories: NavCategory[]; isActi
           ) : null}
         </li>
         <li>
+          <SectionToggle
+            label="Intelligence"
+            open={section === "intelligence"}
+            onClick={() => setSection((s) => (s === "intelligence" ? null : "intelligence"))}
+          />
+          {section === "intelligence" ? (
+            <ul className="ml-3 border-l border-line pl-3">
+              {FEATURES.map((f) => (
+                <li key={f.href}>
+                  <Link href={f.href} className="flex items-center gap-3 rounded px-2 py-2.5 text-sm hover:bg-surface-2">
+                    <FeatureIcon name={f.icon} size={16} className="text-muted" />
+                    {f.title}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          ) : null}
+        </li>
+        <li>
           <Link href="/about" className="label block rounded px-3 py-3 text-text hover:bg-surface-2">
             About
           </Link>
         </li>
       </ul>
     </nav>
+  );
+}
+
+function SectionToggle({ label, open, onClick }: { label: string; open: boolean; onClick: () => void }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-expanded={open}
+      className="label flex w-full items-center justify-between rounded px-3 py-3 text-text hover:bg-surface-2"
+    >
+      {label} <ChevronDown size={14} className={cn("transition", open && "rotate-180")} aria-hidden="true" />
+    </button>
   );
 }
