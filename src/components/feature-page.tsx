@@ -12,6 +12,8 @@ export function FeaturePage({
   wide = true,
   accent: accentOverride,
   stats,
+  eyebrow = "Intelligence",
+  crumbs,
 }: {
   href: string;
   intro?: ReactNode;
@@ -20,6 +22,10 @@ export function FeaturePage({
   /** Override the group accent for a specific page. */
   accent?: string;
   stats?: { label: string; value: string }[];
+  /** Override the small label above the title. */
+  eyebrow?: string;
+  /** Override the breadcrumb trail (without the current page). */
+  crumbs?: { href: string; label: string }[];
 }) {
   const feature = FEATURES.find((f) => f.href === href);
   if (!feature) throw new Error(`Unknown feature ${href}`);
@@ -32,16 +38,18 @@ export function FeaturePage({
   return (
     <div>
       <PageHero
-        eyebrow="Intelligence"
+        eyebrow={eyebrow}
         title={title}
         accentWord={accentWord}
         intro={intro ?? feature.description}
         accent={accent}
         icon={<FeatureIcon name={feature.icon} size={24} />}
-        crumbs={[
-          { href: "/", label: "Home" },
-          { href: "/intelligence", label: "Intelligence" },
-        ]}
+        crumbs={
+          crumbs ?? [
+            { href: "/", label: "Home" },
+            { href: "/intelligence", label: "Intelligence" },
+          ]
+        }
         stats={stats}
       />
 

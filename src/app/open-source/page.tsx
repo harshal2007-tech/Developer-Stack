@@ -4,7 +4,6 @@ import Link from "next/link";
 import { OssExplorer } from "@/components/oss-explorer";
 import { PageHero } from "@/components/page-hero";
 import { getCategories, getRepositories } from "@/lib/catalog";
-import { compactNumber } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "Open Source Explorer",
@@ -15,10 +14,6 @@ export const metadata: Metadata = {
 
 export default async function OpenSourcePage() {
   const [rows, categories] = await Promise.all([getRepositories(), getCategories()]);
-  const repos = rows.filter((r) => r.repo);
-  const stars = repos.reduce((sum, r) => sum + (r.repo?.stars ?? 0), 0);
-  const unarchived = repos.filter((r) => r.repo && !r.repo.archived).length;
-  const archived = repos.filter((r) => r.repo?.archived).length;
 
   return (
     <div>
@@ -30,12 +25,6 @@ export default async function OpenSourcePage() {
         accent="#3ecf8e"
         icon={<GitBranch size={24} />}
         crumbs={[{ href: "/", label: "Home" }]}
-        stats={[
-          { label: "Repositories", value: compactNumber(repos.length) },
-          { label: "GitHub stars", value: compactNumber(stars) },
-          { label: "Not archived", value: compactNumber(unarchived) },
-          { label: "Archived", value: compactNumber(archived) },
-        ]}
       />
 
       <div className="mx-auto max-w-[1440px] px-4 py-10 sm:px-8 xl:px-12">

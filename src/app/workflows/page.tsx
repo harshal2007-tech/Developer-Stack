@@ -24,6 +24,8 @@ export default async function WorkflowsPage() {
     <FeaturePage
       href="/workflows"
       accent="#a78bfa"
+      eyebrow="Guided builds"
+      crumbs={[{ href: "/", label: "Home" }]}
       intro="Pick what you're building. Each workflow lists what you need, the tools, the order of work, official docs, security checks and how to deploy."
       stats={[
         { label: "Workflows", value: String(WORKFLOWS.length) },
