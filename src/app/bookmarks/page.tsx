@@ -1,6 +1,8 @@
+import { Bookmark } from "lucide-react";
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { BookmarksView } from "@/components/account-views";
+import { PageHero } from "@/components/page-hero";
 import { categoryMeta } from "@/components/tool-card";
 import { getCategories } from "@/lib/catalog";
 
@@ -9,13 +11,21 @@ export const metadata: Metadata = { title: "My bookmarks", robots: { index: fals
 export default async function Page() {
   const categories = categoryMeta(await getCategories());
   return (
-    <div className="mx-auto max-w-[1440px] px-4 py-12 sm:px-8 xl:px-12">
-      <p className="label text-muted">Account</p>
-      <h1 className="mt-2 font-display text-4xl font-bold sm:text-5xl">My bookmarks</h1>
-      <p className="mt-3 mb-10 text-muted">Your saved tools.</p>
-      <Suspense>
-        <BookmarksView categories={categories} />
-      </Suspense>
+    <div>
+      <PageHero
+        eyebrow="Account"
+        title="My"
+        accentWord="bookmarks"
+        intro="Every tool you saved while exploring, ready when you need it."
+        accent="#fb7185"
+        icon={<Bookmark size={24} />}
+        crumbs={[{ href: "/", label: "Home" }]}
+      />
+      <div className="mx-auto max-w-[1440px] px-4 py-10 sm:px-8 xl:px-12">
+        <Suspense>
+          <BookmarksView categories={categories} />
+        </Suspense>
+      </div>
     </div>
   );
 }

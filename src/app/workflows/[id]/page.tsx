@@ -29,26 +29,34 @@ export default async function WorkflowPage({ params }: PageProps<"/workflows/[id
   const docs = (t: SlimTool) => t.docsUrl ?? t.officialUrl;
 
   return (
-    <div className="mx-auto max-w-[1100px] px-4 py-12 sm:px-8">
-      <nav aria-label="Breadcrumb" className="label text-muted">
-        <Link href="/" className="hover:text-text">Home</Link> / <Link href="/workflows" className="hover:text-text">Workflows</Link> /{" "}
-        <span className="text-text">{w.title}</span>
-      </nav>
-      <div className="mt-4 flex flex-wrap items-start justify-between gap-4">
-        <div>
-          <span className="label rounded-full border border-line px-2.5 py-1 text-[0.625rem] text-muted">{w.level}</span>
-          <h1 className="mt-3 font-display text-4xl font-bold tracking-tight sm:text-5xl">{w.title}</h1>
-          <p className="mt-3 max-w-2xl text-lg text-muted">{w.summary}</p>
+    <div>
+      <section className="relative overflow-hidden border-b border-line">
+        <div className="absolute inset-x-0 top-0 h-1 bg-[linear-gradient(90deg,#a78bfa,#a78bfa55_45%,transparent_85%)]" aria-hidden="true" />
+        <div className="pointer-events-none absolute -right-24 -top-28 h-80 w-80 rounded-full bg-[#a78bfa] opacity-[0.12] blur-3xl" aria-hidden="true" />
+        <div className="relative mx-auto max-w-[1100px] px-4 pb-11 pt-10 sm:px-8">
+          <nav aria-label="Breadcrumb" className="label text-muted">
+            <Link href="/" className="hover:text-text">Home</Link> / <Link href="/workflows" className="hover:text-text">Workflows</Link> /{" "}
+            <span className="text-text">{w.title}</span>
+          </nav>
+          <div className="mt-4 flex flex-wrap items-start justify-between gap-4">
+            <div>
+              <span className="label rounded-full border border-[#a78bfa]/50 bg-[#a78bfa]/10 px-2.5 py-1 text-[0.625rem] text-[#a78bfa]">{w.level}</span>
+              <h1 className="mt-3 font-display text-4xl font-bold tracking-tight sm:text-5xl">{w.title}</h1>
+              <p className="mt-3 max-w-2xl text-lg text-muted">{w.summary}</p>
+            </div>
+            <div className="flex flex-wrap gap-3">
+              <SaveWorkflowButton id={w.id} title={w.title} />
+              {w.stack ? (
+                <Link href={`/stack-builder?type=${w.stack}`} className="btn btn-primary">
+                  <Layers size={15} aria-hidden="true" /> Open in Stack Builder
+                </Link>
+              ) : null}
+            </div>
+          </div>
         </div>
-        <div className="flex flex-wrap gap-3">
-          <SaveWorkflowButton id={w.id} title={w.title} />
-          {w.stack ? (
-            <Link href={`/stack-builder?type=${w.stack}`} className="btn btn-primary">
-              <Layers size={15} aria-hidden="true" /> Open in Stack Builder
-            </Link>
-          ) : null}
-        </div>
-      </div>
+      </section>
+
+      <div className="mx-auto max-w-[1100px] px-4 py-10 sm:px-8">
 
       <Section n="01" title="What you need">
         <ul className="grid gap-2 sm:grid-cols-2">
@@ -67,7 +75,7 @@ export default async function WorkflowPage({ params }: PageProps<"/workflows/[id
             if (!tool) return null;
             const alts = (t.alternatives ?? []).map((s) => bySlug.get(s)).filter((x): x is SlimTool => Boolean(x));
             return (
-              <li key={t.role} className="panel flex gap-4 p-4" style={{ ["--accent" as string]: tool.accent }}>
+              <li key={t.role} className="panel flex gap-4 p-4" style={{ ["--accent" as string]: tool.accent, borderTopColor: tool.accent, borderTopWidth: 2 }}>
                 <ToolLogo name={tool.name} logoUrl={tool.logoUrl} accent={tool.accent} size={44} />
                 <div className="min-w-0 flex-1">
                   <p className="label accent-text text-[0.625rem]">{t.role}</p>
@@ -109,7 +117,7 @@ export default async function WorkflowPage({ params }: PageProps<"/workflows/[id
             const tool = s.tool ? bySlug.get(s.tool) : undefined;
             return (
               <li key={s.title} className="panel flex gap-4 p-4">
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-line-strong font-mono text-sm">{i + 1}</span>
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#a78bfa]/50 bg-[#a78bfa]/10 font-mono text-sm text-[#a78bfa]">{i + 1}</span>
                 <div className="min-w-0">
                   <p className="font-semibold">{s.title}</p>
                   <p className="mt-0.5 text-sm text-muted">{s.detail}</p>
@@ -151,13 +159,14 @@ export default async function WorkflowPage({ params }: PageProps<"/workflows/[id
         </ol>
       </Section>
 
-      <div className="panel mt-12 flex flex-col items-start justify-between gap-4 p-6 sm:flex-row sm:items-center">
+      <div className="panel mt-12 flex flex-col items-start justify-between gap-4 border-t-2 border-t-[#a78bfa] p-6 sm:flex-row sm:items-center">
         <p className="text-sm text-muted">Built it? Check what&apos;s still missing before launch.</p>
         <Link href={`/readiness?tools=${w.tools.map((t) => t.slug).join(",")}`} className="btn btn-outline">
           <ClipboardCheck size={15} aria-hidden="true" /> Readiness check
         </Link>
       </div>
       <p className="mt-6 text-xs text-muted">Guidance only — not a security audit. Links go to each tool&apos;s official documentation.</p>
+      </div>
     </div>
   );
 }
@@ -166,7 +175,7 @@ function Section({ n, title, children }: { n: string; title: string; children: R
   return (
     <section className="mt-12">
       <h2 className="flex items-baseline gap-3 font-display text-2xl font-bold">
-        <span className="font-mono text-sm text-muted">{n}</span> {title}
+        <span className="font-mono text-sm text-[#a78bfa]">{n}</span> {title}
       </h2>
       <div className="mt-4">{children}</div>
     </section>

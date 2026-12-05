@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, CreditCard, GitBranch, Gift, Search, SlidersHorizontal, X } from "lucide-react";
+import { Check, CreditCard, GitBranch, Gift, LayoutGrid, RotateCcw, Scale, Search, Server, SlidersHorizontal, X } from "lucide-react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useDeferredValue, useEffect, useMemo, useState, type ReactNode } from "react";
 import type { ToolCardData } from "@/lib/catalog";
@@ -37,11 +37,10 @@ const TRAITS: { key: string; label: string; quick?: true; test: (t: ToolCardData
   { key: "commercial", label: "Commercial use", quick: true, test: (t, c) => c.commercial.has(t.slug) },
   { key: "self-hosted", label: "Self-hosted", quick: true, test: (t) => t.hosting === "self_hosted" || t.hosting === "both" },
   { key: "free-plan", label: "Free tier", quick: true, test: (t) => FREE_TO_START.has(t.pricingModel) },
-  { key: "no-card", label: "No credit card", quick: true, test: (t, c) => c.noCard.has(t.slug) },
+  { key: "no-card", label: "No credit card", test: (t, c) => c.noCard.has(t.slug) },
   {
     key: "updated",
     label: "Recently updated",
-    quick: true,
     test: (t, c) => c.now !== null && t.repo?.pushedAt != null && c.now - t.repo.pushedAt < UPDATED_MS,
   },
   { key: "ai", label: "AI powered", test: (t) => t.aiPowered },
@@ -209,11 +208,6 @@ export function ToolExplorer({
     };
   }, [inScope, view, oss]);
 
-  const facetKinds = useMemo(() => {
-    const present = new Set(tools.map((t) => t.kind).filter((k): k is ToolKind => k !== null));
-    return (Object.keys(KIND_LABEL) as ToolKind[]).filter((k) => present.has(k));
-  }, [tools]);
-
   const results = useMemo(() => {
     const terms = deferredQuery.toLowerCase().split(/\s+/).filter(Boolean);
     const activeTraits = TRAITS.filter((t) => traits.has(t.key));
@@ -291,7 +285,9 @@ export function ToolExplorer({
     <div className="space-y-6">
       {categoryOptions ? (
         <fieldset>
-          <legend className="label mb-3 text-muted">Category</legend>
+          <legend className="label mb-3 flex items-center gap-2 text-muted">
+            <LayoutGrid size={13} className="text-terminal" aria-hidden="true" /> Category
+          </legend>
           <select value={category} onChange={(e) => setCategory(e.target.value)} className="field" aria-label="Filter by category">
             <option value="">All categories</option>
             {categoryOptions.map((c) => (
@@ -302,36 +298,24 @@ export function ToolExplorer({
           </select>
         </fieldset>
       ) : null}
-      <FilterGroup legend="Pricing model">
+      <FilterGroup legend="Pricing model" icon={<CreditCard size={13} className="text-[#7cc4f5]" aria-hidden="true" />}>
         {PRICING_ORDER.filter((p) => tools.some((t) => t.pricingModel === p)).map((p) => (
           <FilterCheckbox key={p} label={PRICING_MODEL_LABEL[p]} checked={price.has(p)} onChange={() => toggleIn(price, p, setPrice)} />
         ))}
       </FilterGroup>
-      <FilterGroup legend="License">
+      <FilterGroup legend="License" icon={<Scale size={13} className="text-[#f5b544]" aria-hidden="true" />}>
         {LICENSE_ORDER.filter((l) => tools.some((t) => t.licenseType === l)).map((l) => (
           <FilterCheckbox key={l} label={LICENSE_TYPE_LABEL[l]} checked={license.has(l)} onChange={() => toggleIn(license, l, setLicense)} />
         ))}
       </FilterGroup>
-      {facetKinds.length > 1 ? (
-        <FilterGroup legend="Type">
-          {facetKinds.map((k) => (
-            <FilterCheckbox key={k} label={KIND_LABEL[k]} checked={kind.has(k)} onChange={() => toggleIn(kind, k, setKind)} />
-          ))}
-        </FilterGroup>
-      ) : null}
-      <FilterGroup legend="Hosting">
+      <FilterGroup legend="Hosting" icon={<Server size={13} className="text-[#fb7185]" aria-hidden="true" />}>
         {HOSTING_ORDER.filter((h) => tools.some((t) => t.hosting === h)).map((h) => (
           <FilterCheckbox key={h} label={HOSTING_LABEL[h]} checked={host.has(h)} onChange={() => toggleIn(host, h, setHost)} />
         ))}
       </FilterGroup>
-      <FilterGroup legend="More">
-        {TRAITS.filter((t) => !t.quick).map((t) => (
-          <FilterCheckbox key={t.key} label={t.label} checked={traits.has(t.key)} onChange={() => toggleIn(traits, t.key, setTraits)} />
-        ))}
-      </FilterGroup>
       {hasFilters ? (
-        <button type="button" onClick={reset} className="btn btn-ghost w-full">
-          Clear all
+        <button type="button" onClick={reset} className="btn btn-ghost w-full border-terminal/40 text-terminal">
+          <RotateCcw size={13} aria-hidden="true" /> Clear all filters
         </button>
       ) : null}
     </div>
@@ -349,6 +333,7 @@ export function ToolExplorer({
           pressed={oss}
           onClick={() => setOss((v) => !v)}
           testId="segment-oss"
+          accent="#3ecf8e"
         />
         <SegmentButton
           icon={<Gift size={18} aria-hidden="true" />}
@@ -358,6 +343,7 @@ export function ToolExplorer({
           pressed={view === "free"}
           onClick={() => setView((v) => (v === "free" ? "" : "free"))}
           testId="segment-free"
+          accent="#7cc4f5"
         />
         <SegmentButton
           icon={<CreditCard size={18} aria-hidden="true" />}
@@ -367,12 +353,9 @@ export function ToolExplorer({
           pressed={view === "paid"}
           onClick={() => setView((v) => (v === "paid" ? "" : "paid"))}
           testId="segment-paid"
+          accent="#f5b544"
         />
       </div>
-      <p className="mt-2 text-xs text-muted">
-        Open Source is the license; Free and Paid are pricing. A tool with a free tier and paid plans appears in both. Open Source + Paid finds open-core
-        tools with a hosted plan.
-      </p>
       {quickTraits.length ? (
         <ul className="mt-4 flex flex-wrap gap-2" aria-label="Quick filters" data-testid="quick-filters">
           {quickTraits.map((t) => {
@@ -386,12 +369,12 @@ export function ToolExplorer({
                   onClick={() => toggleIn(traits, t.key, setTraits)}
                   className={cn(
                     "flex h-8 items-center gap-1.5 rounded-full border px-3 text-xs font-semibold transition",
-                    on ? "border-cta bg-cta text-cta-ink" : "border-line bg-surface text-text hover:border-line-strong",
+                    on ? "border-terminal bg-terminal/15 text-terminal" : "border-line bg-surface text-text hover:border-terminal/50 hover:bg-surface-2",
                   )}
                 >
                   {on ? <Check size={12} aria-hidden="true" /> : null}
                   {t.label}
-                  <span className={cn("font-mono text-[0.625rem]", on ? "opacity-70" : "text-muted")}>{t.count}</span>
+                  <span className={cn("font-mono text-[0.625rem]", on ? "opacity-80" : "text-muted")}>{t.count}</span>
                 </button>
               </li>
             );
@@ -402,8 +385,18 @@ export function ToolExplorer({
       {showHighlights ? <div className="mt-10 space-y-12">{highlights}</div> : null}
 
       <div className="mt-8 flex flex-col gap-8 lg:flex-row lg:items-start">
-        <aside className="panel hidden w-64 shrink-0 p-5 lg:sticky lg:top-24 lg:block lg:max-h-[calc(100dvh-7rem)] lg:overflow-y-auto" aria-label="Filters">
-          <p className="label mb-5 text-text">Filters</p>
+        <aside
+          className="panel hidden w-64 shrink-0 border-t-2 border-t-terminal p-5 lg:sticky lg:top-24 lg:block lg:max-h-[calc(100dvh-7rem)] lg:overflow-y-auto"
+          aria-label="Filters"
+        >
+          <div className="mb-5 flex items-center justify-between gap-2">
+            <p className="label flex items-center gap-2 text-text">
+              <SlidersHorizontal size={13} className="text-terminal" aria-hidden="true" /> Filters
+            </p>
+            {panelFilterCount ? (
+              <span className="label rounded-full border border-terminal/40 bg-terminal/10 px-2 py-0.5 text-[0.625rem] text-terminal">{panelFilterCount}</span>
+            ) : null}
+          </div>
           {filterPanel}
         </aside>
 
@@ -442,7 +435,7 @@ export function ToolExplorer({
           </div>
 
           {showFilters ? (
-            <div id="mobile-filters" className="panel mt-3 p-5 lg:hidden">
+            <div id="mobile-filters" className="panel mt-3 border-t-2 border-t-terminal p-5 lg:hidden">
               {filterPanel}
             </div>
           ) : null}
@@ -454,7 +447,7 @@ export function ToolExplorer({
                   <button
                     type="button"
                     onClick={chip.remove}
-                    className="flex items-center gap-1.5 rounded-full border border-line-strong bg-surface-2 px-3 py-1.5 text-xs font-semibold text-text hover:border-text"
+                    className="flex items-center gap-1.5 rounded-full border border-terminal/40 bg-terminal/10 px-3 py-1.5 text-xs font-semibold text-terminal hover:border-terminal"
                   >
                     {chip.label}
                     <X size={12} aria-hidden="true" />
@@ -510,6 +503,7 @@ function SegmentButton({
   pressed,
   onClick,
   testId,
+  accent,
 }: {
   icon: ReactNode;
   title: string;
@@ -518,6 +512,7 @@ function SegmentButton({
   pressed: boolean;
   onClick: () => void;
   testId: string;
+  accent: string;
 }) {
   return (
     <button
@@ -526,31 +521,38 @@ function SegmentButton({
       aria-pressed={pressed}
       data-testid={testId}
       className={cn(
-        "flex items-center gap-3 rounded-xl border p-4 text-left transition",
-        pressed ? "border-cta bg-cta text-cta-ink shadow-[var(--shadow-md)]" : "border-line bg-surface hover:border-line-strong hover:bg-surface-2",
+        "flex items-center gap-3 rounded-xl border p-4 text-left transition hover:-translate-y-0.5",
+        pressed ? "bg-surface-2 shadow-[var(--shadow-md)]" : "border-line bg-surface hover:bg-surface-2",
       )}
+      style={{
+        borderColor: pressed ? accent : undefined,
+        boxShadow: pressed ? `inset 0 3px 0 ${accent}, var(--shadow-md)` : undefined,
+      }}
     >
       <span
-        className={cn(
-          "flex h-10 w-10 shrink-0 items-center justify-center rounded-lg",
-          pressed ? "bg-cta-ink/10" : "bg-surface-2 text-text",
-        )}
+        className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border"
+        style={{ color: accent, borderColor: `${accent}44`, background: `${accent}12` }}
       >
         {icon}
       </span>
       <span className="min-w-0 flex-1">
         <span className="block font-display text-base font-bold">{title}</span>
-        <span className={cn("block truncate text-xs", pressed ? "opacity-80" : "text-muted")}>{hint}</span>
+        <span className="block truncate text-xs text-muted">{hint}</span>
       </span>
-      <span className={cn("label text-sm", pressed ? "" : "text-muted")}>{count}</span>
+      <span className="label text-sm" style={{ color: accent }}>
+        {count}
+      </span>
     </button>
   );
 }
 
-function FilterGroup({ legend, children }: { legend: string; children: ReactNode }) {
+function FilterGroup({ legend, icon, children }: { legend: string; icon?: ReactNode; children: ReactNode }) {
   return (
     <fieldset>
-      <legend className="label mb-3 text-muted">{legend}</legend>
+      <legend className="label mb-3 flex items-center gap-2 text-muted">
+        {icon}
+        {legend}
+      </legend>
       <div className="space-y-2.5">{children}</div>
     </fieldset>
   );
@@ -558,8 +560,8 @@ function FilterGroup({ legend, children }: { legend: string; children: ReactNode
 
 function FilterCheckbox({ label, checked, onChange }: { label: string; checked: boolean; onChange: () => void }) {
   return (
-    <label className="flex cursor-pointer items-center gap-3 text-sm text-text">
-      <input type="checkbox" checked={checked} onChange={onChange} className="h-4 w-4 accent-[var(--cta)]" />
+    <label className="flex cursor-pointer items-center gap-3 rounded px-1 py-0.5 text-sm text-text transition hover:text-terminal">
+      <input type="checkbox" checked={checked} onChange={onChange} className="h-4 w-4 accent-[var(--primary)]" />
       {label}
     </label>
   );

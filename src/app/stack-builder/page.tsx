@@ -18,7 +18,13 @@ export default async function StackBuilderPage() {
   return (
     <FeaturePage
       href="/stack-builder"
+      accent="#3ecf8e"
       intro="Tell us what you're building and what matters to you. Each layer gets a proven tool with the reason it was picked; requirements like open source or self-hosting swap in a matching alternative."
+      stats={[
+        { label: "App types", value: String(STACKS.length) },
+        { label: "Layers per stack", value: `${Math.min(...STACKS.map((s) => s.layers.length))}–${Math.max(...STACKS.map((s) => s.layers.length))}` },
+        { label: "Constraint aware", value: "OSS · Self-host · Budget" },
+      ]}
     >
       <Suspense fallback={<p className="label text-muted">Loading…</p>}>
         <StackBuilder stacks={STACKS} tools={bySlug} />

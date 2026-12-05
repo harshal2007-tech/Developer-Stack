@@ -29,11 +29,14 @@ export default async function HomePage() {
   return (
     <>
       {/* ── Hero ─────────────────────────────────────────── */}
-      <section className="grid-bg border-b border-line">
-        <div className="mx-auto grid max-w-[1440px] items-center gap-14 px-4 py-16 sm:px-8 lg:grid-cols-[1fr_440px] lg:py-24 xl:px-12">
+      <section className="grid-bg relative overflow-hidden border-b border-line">
+        <div className="absolute inset-x-0 top-0 h-1 bg-[linear-gradient(90deg,#3ecf8e,#7cc4f5_35%,#f5b544_60%,#fb7185_80%,transparent)]" aria-hidden="true" />
+        <div className="pointer-events-none absolute -left-24 top-10 h-72 w-72 rounded-full bg-terminal opacity-[0.10] blur-3xl" aria-hidden="true" />
+        <div className="pointer-events-none absolute right-0 top-0 h-80 w-80 rounded-full bg-[#7cc4f5] opacity-[0.08] blur-3xl" aria-hidden="true" />
+        <div className="relative mx-auto grid max-w-[1440px] items-center gap-14 px-4 py-16 sm:px-8 lg:grid-cols-[1fr_440px] lg:py-24 xl:px-12">
           <div>
             <div className="flex flex-wrap gap-2.5">
-              <span className="label rounded-full border border-line bg-surface px-3 py-1.5 text-muted">Developer decision platform</span>
+              <span className="label rounded-full border border-terminal/40 bg-terminal/10 px-3 py-1.5 text-terminal">Developer decision platform</span>
               <span className="label flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1.5 text-text">
                 <span className="h-1.5 w-1.5 rounded-full bg-terminal" aria-hidden="true" />
                 {tools.length} verified tools
@@ -42,9 +45,9 @@ export default async function HomePage() {
             <h1 className="mt-6 font-display text-5xl font-bold leading-[1.02] tracking-tight sm:text-6xl xl:text-7xl">
               Build smarter.
               <br />
-              Choose better.
+              <span className="text-terminal">Choose better.</span>
               <br />
-              <span className="text-muted">Ship faster.</span>
+              <span className="text-amber">Ship faster.</span>
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">
               Discover technologies, compare your options, design your stack and build with confidence — with verified pricing, licenses and live
@@ -128,8 +131,8 @@ export default async function HomePage() {
               <li key={c.slug}>
                 <Link
                   href={`/category/${c.slug}`}
-                  className="panel group flex h-full items-center gap-4 p-4 transition hover:-translate-y-0.5 hover:border-line-strong"
-                  style={{ ["--accent" as string]: c.accent }}
+                  className="panel group flex h-full items-center gap-4 border-l-2 p-4 transition hover:-translate-y-0.5 hover:bg-surface-2 hover:shadow-[var(--shadow-md)]"
+                  style={{ ["--accent" as string]: c.accent, borderLeftColor: c.accent }}
                 >
                   <span className="accent-tile h-11 w-11">
                     <CategoryIcon name={c.icon} />
@@ -155,17 +158,23 @@ export default async function HomePage() {
               What are you building?
             </h3>
             <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-              {STACKS.map((s) => (
-                <li key={s.id}>
-                  <Link
-                    href={`/stack-builder?type=${s.id}`}
-                    className="group flex h-full flex-col gap-1 rounded-lg border border-line bg-surface-2 p-4 transition hover:border-line-strong"
-                  >
-                    <span className="font-semibold">{s.name}</span>
-                    <span className="label text-[0.625rem] text-muted">{s.layers.length} layers</span>
-                  </Link>
-                </li>
-              ))}
+              {STACKS.map((s, index) => {
+                const accent = ["#3ecf8e", "#7cc4f5", "#f5b544", "#fb7185", "#a78bfa", "#22d3ee", "#34d399"][index % 7];
+                return (
+                  <li key={s.id}>
+                    <Link
+                      href={`/stack-builder?type=${s.id}`}
+                      className="group flex h-full flex-col gap-1 rounded-lg border border-line bg-surface-2 p-4 transition hover:-translate-y-0.5 hover:bg-surface"
+                      style={{ borderLeftColor: accent, borderLeftWidth: 3 }}
+                    >
+                      <span className="font-semibold" style={{ color: accent }}>
+                        {s.name}
+                      </span>
+                      <span className="label text-[0.625rem] text-muted">{s.layers.length} layers</span>
+                    </Link>
+                  </li>
+                );
+              })}
             </ul>
             <p className="label mt-8 text-[0.625rem] text-muted">Then</p>
             <ul className="mt-3 flex flex-wrap gap-2">

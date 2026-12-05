@@ -108,10 +108,10 @@ export function OssExplorer({ initial, categories }: { initial: RepoRow[]; categ
   return (
     <div>
       <dl className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <Stat label="Repositories tracked" value={totals.repos.toLocaleString("en-US")} />
-        <Stat label="Combined GitHub stars" value={compactNumber(totals.stars)} />
-        <Stat label="Pushed in the last 30 days" value={totals.recent.toLocaleString("en-US")} />
-        <Stat label="Archived (flagged)" value={totals.archived.toLocaleString("en-US")} />
+        <Stat label="Repositories tracked" value={totals.repos.toLocaleString("en-US")} accent="#3ecf8e" />
+        <Stat label="Combined GitHub stars" value={compactNumber(totals.stars)} accent="#7cc4f5" />
+        <Stat label="Pushed in the last 30 days" value={totals.recent.toLocaleString("en-US")} accent="#f5b544" />
+        <Stat label="Archived (flagged)" value={totals.archived.toLocaleString("en-US")} accent="#fb7185" />
       </dl>
       <p className="mt-3 flex flex-wrap items-center gap-x-2 text-xs text-muted" aria-live="polite">
         <Radio size={13} className={live ? "text-ok" : "text-muted"} aria-hidden="true" />
@@ -123,7 +123,10 @@ export function OssExplorer({ initial, categories }: { initial: RepoRow[]; categ
         ) : null}
       </p>
 
-      <div className="panel mt-8 grid gap-3 p-4 md:grid-cols-2 xl:grid-cols-[2fr_repeat(4,1fr)]">
+      <div
+        className="panel mt-8 grid gap-3 p-4 md:grid-cols-2 xl:grid-cols-[2fr_repeat(4,1fr)]"
+        style={{ borderTopColor: "#3ecf8e", borderTopWidth: 2 }}
+      >
         <label className="relative">
           <span className="sr-only">Search repositories</span>
           <Search size={16} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-muted" aria-hidden="true" />
@@ -234,9 +237,9 @@ function RepoTableRow({ row }: { row: Row }) {
   const days = health.daysSincePush;
   const warn = repo.archived ? "archived" : days !== null && days > 365 ? "stale" : null;
   return (
-    <tr className={cn("border-b border-line align-top last:border-0", warn && "bg-bad/5")} data-testid="oss-row">
+    <tr className={cn("border-b border-line align-top transition last:border-0 hover:bg-surface-2/60", warn && "bg-bad/5")} data-testid="oss-row">
       <td className="max-w-[360px] px-4 py-3">
-        <Link href={`/tools/${row.slug}`} className="font-semibold hover:underline">
+        <Link href={`/tools/${row.slug}`} className="font-semibold hover:text-terminal hover:underline">
           {row.name}
         </Link>
         <a
@@ -309,11 +312,13 @@ function RepoTableRow({ row }: { row: Row }) {
   );
 }
 
-function Stat({ label, value }: { label: string; value: string }) {
+function Stat({ label, value, accent }: { label: string; value: string; accent: string }) {
   return (
-    <div className="panel px-5 py-4">
+    <div className="panel px-5 py-4" style={{ borderTopColor: accent, borderTopWidth: 3 }}>
       <dt className="label text-[0.625rem] text-muted">{label}</dt>
-      <dd className="mt-1 font-display text-3xl font-bold">{value}</dd>
+      <dd className="mt-1 font-display text-3xl font-bold" style={{ color: accent }}>
+        {value}
+      </dd>
     </div>
   );
 }

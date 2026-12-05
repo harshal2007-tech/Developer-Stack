@@ -16,10 +16,14 @@ export default async function ExplorePage() {
   const [categories, tools] = await Promise.all([getCategories(), getAllTools()]);
   return (
     <div className="mx-auto max-w-[1440px] px-4 py-12 sm:px-8 xl:px-12">
-      <p className="label text-muted">Home / Explore</p>
-      <h1 className="mt-3 font-display text-4xl font-bold tracking-tight sm:text-6xl">Explore all tools</h1>
+      <p className="label flex items-center gap-2 text-muted">
+        <span className="h-1.5 w-1.5 rounded-full bg-terminal" aria-hidden="true" /> Home / Explore
+      </p>
+      <h1 className="mt-3 font-display text-4xl font-bold tracking-tight sm:text-6xl">
+        Explore all <span className="text-terminal">tools</span>
+      </h1>
       <p className="mt-4 max-w-2xl text-lg text-muted">
-        {tools.length} verified tools across {categories.length} categories. Search by name, feature or use case, then narrow down by pricing, license, type and
+        {tools.length} verified tools across {categories.length} categories. Search by name, feature or use case, then narrow down by pricing, license and
         hosting.
       </p>
       <div className="mt-10">

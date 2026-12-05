@@ -16,9 +16,11 @@ function Loading() {
 
 function SignInPrompt({ what }: { what: string }) {
   return (
-    <div className="panel p-8 text-center">
-      <p className="text-muted">Sign in to see your {what}.</p>
-      <Link href="/signin" className="btn btn-primary mt-5">
+    <div className="panel relative overflow-hidden border-t-2 border-t-[#fb7185] p-10 text-center">
+      <div className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-[#fb7185] opacity-10 blur-3xl" aria-hidden="true" />
+      <p className="font-display text-2xl font-bold">Sign in to see your {what}</p>
+      <p className="mx-auto mt-2 max-w-md text-muted">Save tools and build a personal shortlist while you explore the catalog.</p>
+      <Link href="/signin" className="btn btn-primary mt-6">
         Sign in
       </Link>
     </div>
@@ -27,13 +29,14 @@ function SignInPrompt({ what }: { what: string }) {
 
 function Empty({ icon, title, body }: { icon: React.ReactNode; title: string; body: string }) {
   return (
-    <div className="panel flex flex-col items-center gap-3 px-6 py-16 text-center">
-      <span className="text-muted" aria-hidden="true">
+    <div className="panel relative overflow-hidden border-t-2 border-t-[#fb7185] px-6 py-16 text-center">
+      <div className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-[#fb7185] opacity-10 blur-3xl" aria-hidden="true" />
+      <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-xl border border-[#fb7185]/40 bg-[#fb7185]/10 text-[#fb7185]" aria-hidden="true">
         {icon}
       </span>
-      <p className="font-display text-2xl font-bold">{title}</p>
-      <p className="max-w-md text-muted">{body}</p>
-      <Link href="/explore" className="btn btn-outline mt-3">
+      <p className="mt-4 font-display text-2xl font-bold">{title}</p>
+      <p className="mx-auto mt-2 max-w-md text-muted">{body}</p>
+      <Link href="/explore" className="btn btn-outline mt-5">
         Explore tools
       </Link>
     </div>
@@ -49,7 +52,8 @@ export function BookmarksView({ categories }: { categories: CategoryMeta }) {
     return <Empty icon={<Bookmark size={28} />} title="No bookmarks yet" body="Tap the bookmark icon on any tool to save it here." />;
   return (
     <>
-      <p className="label mb-6 text-muted" data-testid="bookmark-count">
+      <p className="label mb-6 flex items-center gap-2 text-muted" data-testid="bookmark-count">
+        <span className="h-1.5 w-1.5 rounded-full bg-[#fb7185]" aria-hidden="true" />
         {tools.length} saved {tools.length === 1 ? "tool" : "tools"}
       </p>
       <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">

@@ -27,6 +27,8 @@ import type { SlimTool } from "@/lib/slim";
 import { PRICING_MODEL_LABEL, cn, licenseLabel, outboundHref } from "@/lib/utils";
 import { ToolLogo } from "./tool-logo";
 
+const STACK_ACCENTS = ["#3ecf8e", "#7cc4f5", "#f5b544", "#fb7185", "#a78bfa", "#22d3ee", "#34d399"];
+
 const ICONS = {
   briefcase: Briefcase,
   layers: Layers,
@@ -72,11 +74,15 @@ export function StackBuilder({ stacks, tools }: { stacks: StackRecipe[]; tools: 
   return (
     <div>
       <fieldset>
-        <legend className="label mb-4 text-muted">Step 1 — What are you building?</legend>
+        <legend className="mb-4 flex items-center gap-2">
+          <span className="label rounded border border-terminal/40 bg-terminal/10 px-2 py-0.5 text-[0.625rem] text-terminal">01</span>
+          <span className="label text-muted">What are you building?</span>
+        </legend>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4" role="radiogroup">
-          {stacks.map((s) => {
+          {stacks.map((s, index) => {
             const Icon = ICONS[s.icon];
             const active = s.id === stack?.id;
+            const accent = STACK_ACCENTS[index % STACK_ACCENTS.length];
             return (
               <button
                 key={s.id}
@@ -84,10 +90,16 @@ export function StackBuilder({ stacks, tools }: { stacks: StackRecipe[]; tools: 
                 role="radio"
                 aria-checked={active}
                 onClick={() => setParams({ type: s.id }, true)}
-                className={cn("panel flex h-full flex-col items-start gap-3 p-5 text-left transition hover:border-line-strong", active && "border-cta ring-1 ring-cta")}
+                className={cn("panel flex h-full flex-col items-start gap-3 p-5 text-left transition hover:-translate-y-0.5 hover:border-line-strong", active && "bg-surface-2")}
+                style={{ borderTopColor: accent, borderTopWidth: 3, boxShadow: active ? `0 0 0 1px ${accent}` : undefined }}
                 data-testid={`stack-option-${s.id}`}
               >
-                <Icon size={22} className={active ? "text-text" : "text-muted"} aria-hidden="true" />
+                <span
+                  className="flex h-10 w-10 items-center justify-center rounded-lg border"
+                  style={{ color: accent, borderColor: `${accent}44`, background: `${accent}12` }}
+                >
+                  <Icon size={20} aria-hidden="true" />
+                </span>
                 <span className="font-display text-lg font-bold">{s.name}</span>
                 <span className="text-sm leading-relaxed text-muted">{s.summary}</span>
               </button>
@@ -97,7 +109,10 @@ export function StackBuilder({ stacks, tools }: { stacks: StackRecipe[]; tools: 
       </fieldset>
 
       <fieldset className="mt-10">
-        <legend className="label mb-4 text-muted">Step 2 — Your requirements (optional)</legend>
+        <legend className="mb-4 flex items-center gap-2">
+          <span className="label rounded border border-line bg-surface-2 px-2 py-0.5 text-[0.625rem] text-muted">02</span>
+          <span className="label text-muted">Your requirements (optional)</span>
+        </legend>
         <div className="flex flex-wrap gap-2">
           <Toggle label="Prefer open source" on={constraints.oss} onClick={() => setParams({ oss: constraints.oss ? null : "1" })} />
           <Toggle label="Must be self-hostable" on={constraints.selfHost} onClick={() => setParams({ self: constraints.selfHost ? null : "1" })} />
@@ -122,7 +137,10 @@ export function StackBuilder({ stacks, tools }: { stacks: StackRecipe[]; tools: 
         {stack ? (
           <StackResult stack={stack} layers={layers} hasConstraints={hasConstraints} />
         ) : (
-          <p className="panel mt-10 p-8 text-center text-muted">Choose an application type above to see a recommended stack.</p>
+          <div className="panel mt-10 flex flex-col items-center gap-3 border-t-2 border-t-terminal p-10 text-center">
+            <p className="font-display text-2xl font-bold">Pick what you&apos;re building</p>
+            <p className="max-w-md text-muted">Choose an app type above and we&apos;ll lay out a tool for every layer, with reasons and alternatives.</p>
+          </div>
         )}
       </div>
     </div>
@@ -159,7 +177,10 @@ function StackResult({ stack, layers, hasConstraints }: { stack: StackRecipe; la
 
   return (
     <section className="mt-14" aria-live="polite" aria-labelledby="stack-title">
-      <p className="label text-muted">Step 3 — Your recommended stack</p>
+      <p className="label flex items-center gap-2 text-muted">
+        <span className="rounded border border-terminal/40 bg-terminal/10 px-2 py-0.5 text-[0.625rem] text-terminal">03</span>
+        Your recommended stack
+      </p>
       <h2 id="stack-title" className="mt-2 font-display text-3xl font-bold sm:text-4xl">
         {stack.name}
       </h2>
@@ -171,7 +192,12 @@ function StackResult({ stack, layers, hasConstraints }: { stack: StackRecipe; la
 
       <ol className="mt-8 space-y-4">
         {layers.map((layer, i) => (
-          <li key={layer.role} className="panel grid gap-5 p-5 md:grid-cols-[180px_1fr_auto] md:items-center" data-testid="stack-layer">
+          <li
+            key={layer.role}
+            className="panel grid gap-5 border-l-[3px] p-5 md:grid-cols-[180px_1fr_auto] md:items-center"
+            style={{ borderLeftColor: layer.tool.accent, borderTopColor: layer.tool.accent, borderTopWidth: 1 }}
+            data-testid="stack-layer"
+          >
             <div>
               <p className="label text-muted">
                 {String(i + 1).padStart(2, "0")} · {layer.role}
@@ -186,7 +212,7 @@ function StackResult({ stack, layers, hasConstraints }: { stack: StackRecipe; la
               <ToolLogo name={layer.tool.name} logoUrl={layer.tool.logoUrl} accent={layer.tool.accent} />
               <div className="min-w-0">
                 <p className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                  <Link href={`/tools/${layer.tool.slug}`} className="font-display text-xl font-bold hover:underline">
+                  <Link href={`/tools/${layer.tool.slug}`} className="font-display text-xl font-bold hover:underline" style={{ color: layer.tool.accent }}>
                     {layer.tool.name}
                   </Link>
                   <span className="label rounded border border-line px-1.5 py-0.5 text-[0.625rem] text-muted">{PRICING_MODEL_LABEL[layer.tool.pricingModel]}</span>
