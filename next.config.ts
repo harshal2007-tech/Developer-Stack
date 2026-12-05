@@ -71,6 +71,16 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  async redirects() {
+    // Merged or retired pages. Config redirects answer with a real 308 before
+    // rendering, so old links keep working without a flash of the app shell.
+    return [
+      { source: "/compatibility", destination: "/compare?mode=compatibility", permanent: true },
+      { source: "/start", destination: "/learn", permanent: true },
+      { source: "/build-vs-buy", destination: "/compare", permanent: true },
+      { source: "/releases", destination: "/open-source", permanent: true },
+    ];
+  },
   async headers() {
     return [{ source: "/(.*)", headers: securityHeaders }];
   },
