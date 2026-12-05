@@ -45,7 +45,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#0b0b10" },
+    { media: "(prefers-color-scheme: dark)", color: "#0c0d0f" },
   ],
   width: "device-width",
   initialScale: 1,
@@ -62,7 +62,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
   }));
 
   return (
-    <html lang="en" data-theme="light" className={`${inter.variable} ${spaceGrotesk.variable} ${jetbrains.variable}`} suppressHydrationWarning>
+    <html lang="en" data-theme="dark" className={`${inter.variable} ${spaceGrotesk.variable} ${jetbrains.variable}`} suppressHydrationWarning>
       <head>
         {/* Constant script (no user input) that sets the theme before first paint. */}
         <script dangerouslySetInnerHTML={{ __html: themeBootScript }} />

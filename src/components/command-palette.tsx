@@ -101,7 +101,7 @@ export function CommandPalette() {
         type="button"
         onClick={() => setOpen(true)}
         onMouseEnter={() => void loadIndex().catch(() => undefined)}
-        className="hidden h-9 w-44 items-center gap-2 rounded border border-line bg-surface px-3 text-left text-sm text-muted hover:border-line-strong md:flex xl:w-56"
+        className="hidden h-9 w-44 items-center gap-2 rounded border border-line bg-surface px-3 text-left text-sm text-muted hover:border-line-strong 2xl:flex"
         aria-haspopup="dialog"
         aria-label="Search tools and pages"
         data-testid="palette-trigger"

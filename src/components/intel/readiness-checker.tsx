@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, CircleMinus, ExternalLink } from "lucide-react";
+import { Check, CircleDashed, CircleQuestionMark, CircleMinus, ExternalLink, TriangleAlert } from "lucide-react";
 import Link from "next/link";
 import { useMemo } from "react";
 import { READINESS, type ReadinessItem } from "@/data/readiness";
@@ -12,7 +12,23 @@ import { ToolPicker } from "../tool-picker";
 import { useToolsParam, type StackPreset } from "./compatibility-checker";
 
 type Status = { item: ReadinessItem; state: "covered" | "missing" | "manual"; by: SlimTool[] };
+/** What the checklist can honestly say about an item. */
+type Verdict = "ready" | "attention" | "not-configured" | "unknown";
 const AREAS: ReadinessItem["area"][] = ["Security", "Reliability", "Quality", "Delivery", "Product & compliance"];
+
+const VERDICT: Record<Verdict, { label: string; help: string; className: string }> = {
+  ready: { label: "Ready", help: "You confirmed this is set up.", className: "note-ok" },
+  attention: { label: "Needs attention", help: "A tool in your stack covers this; confirm you've configured it.", className: "note-info" },
+  "not-configured": { label: "Not configured", help: "Nothing in your stack covers this yet.", className: "note-warn" },
+  unknown: { label: "Unknown", help: "A practice only you can confirm.", className: "" },
+};
+
+function verdictOf(state: Status["state"], ticked: boolean): Verdict {
+  if (ticked) return "ready";
+  if (state === "covered") return "attention";
+  if (state === "missing") return "not-configured";
+  return "unknown";
+}
 
 export function ReadinessChecker({ tools, presets }: { tools: SlimTool[]; presets: StackPreset[] }) {
   const bySlug = useMemo(() => new Map(tools.map((t) => [t.slug, t])), [tools]);
@@ -28,7 +44,9 @@ export function ReadinessChecker({ tools, presets }: { tools: SlimTool[]; preset
     const by = stack.filter((t) => item.covers!.slugs?.includes(t.slug) || rolesOf(t.slug).some((r) => item.covers!.roles?.includes(r)));
     return { item, state: by.length ? "covered" : "missing", by };
   });
-  const complete = statuses.filter((s) => s.state === "covered" || (s.state === "manual" && done.has(s.item.id))).length;
+  const verdicts = statuses.map((s) => verdictOf(s.state, done.has(s.item.id)));
+  const count = (v: Verdict) => verdicts.filter((x) => x === v).length;
+  const complete = count("ready");
   const pct = statuses.length ? Math.round((complete / statuses.length) * 100) : 0;
 
   return (
@@ -61,10 +79,17 @@ export function ReadinessChecker({ tools, presets }: { tools: SlimTool[]; preset
             <div className="h-full rounded-full bg-cta transition-all" style={{ width: `${pct}%` }} />
           </div>
           <p className="mt-2 text-sm text-muted">
-            {complete} of {statuses.length} items done · {statuses.filter((s) => s.state === "covered").length} covered by your tools ·{" "}
-            {statuses.filter((s) => s.state === "missing").length} gaps · tick practices you&apos;ve handled yourself.
+            {complete} of {statuses.length} confirmed ready. Tick an item once you&apos;ve actually set it up.
           </p>
         </div>
+        <ul className="grid w-full grid-cols-2 gap-2 sm:grid-cols-4" aria-label="Status summary" data-testid="readiness-summary">
+          {(Object.keys(VERDICT) as Verdict[]).map((v) => (
+            <li key={v} className={cn("rounded-lg border border-line px-3 py-2", VERDICT[v].className)} title={VERDICT[v].help}>
+              <span className="label block text-[0.625rem] text-muted">{VERDICT[v].label}</span>
+              <span className="font-display text-2xl font-bold">{count(v)}</span>
+            </li>
+          ))}
+        </ul>
       </div>
 
       {AREAS.map((area) => {
@@ -76,34 +101,50 @@ export function ReadinessChecker({ tools, presets }: { tools: SlimTool[]; preset
               {area}
             </h2>
             <ul className="mt-4 space-y-2">
-              {list.map(({ item, state, by }) => (
+              {list.map(({ item, state, by }) => {
+                const ticked = done.has(item.id);
+                const verdict = verdictOf(state, ticked);
+                return (
                 <li
                   key={item.id}
-                  className={cn("rounded-lg border p-4", state === "missing" ? "border-amber-200 bg-amber-50/50" : "border-line")}
+                  className={cn("rounded-lg border border-line p-4", VERDICT[verdict].className)}
                   data-testid="readiness-item"
                   data-state={state}
+                  data-verdict={verdict}
                 >
                   <div className="flex items-start gap-3">
-                    {state === "manual" ? (
-                      <input
-                        type="checkbox"
-                        checked={done.has(item.id)}
-                        onChange={() => toggle(item.id)}
-                        className="mt-1 h-4 w-4 shrink-0 accent-[var(--cta)]"
-                        aria-label={`Done: ${item.title}`}
-                      />
-                    ) : state === "covered" ? (
-                      <Check size={18} className="mt-0.5 shrink-0 text-emerald-700" aria-label="Covered" />
-                    ) : (
-                      <CircleMinus size={18} className="mt-0.5 shrink-0 text-amber-700" aria-label="Not covered" />
-                    )}
+                    <input
+                      type="checkbox"
+                      checked={ticked}
+                      onChange={() => toggle(item.id)}
+                      className="mt-1 h-4 w-4 shrink-0 accent-[var(--cta)]"
+                      aria-label={`Configured: ${item.title}`}
+                    />
                     <div className="min-w-0 flex-1">
-                      <p className={cn("font-semibold", state === "missing" && "text-[#3b2f0b]")}>{item.title}</p>
-                      <p className={cn("mt-0.5 text-sm", state === "missing" ? "text-[#4b3c12]" : "text-muted")}>{item.why}</p>
+                      <p className="flex flex-wrap items-center gap-2 font-semibold">
+                        {item.title}
+                        <span className="label flex items-center gap-1 rounded-full border border-line px-2 py-0.5 text-[0.5625rem] text-muted">
+                          {verdict === "ready" ? (
+                            <Check size={11} className="text-ok" aria-hidden="true" />
+                          ) : verdict === "attention" ? (
+                            <TriangleAlert size={11} className="text-info" aria-hidden="true" />
+                          ) : verdict === "not-configured" ? (
+                            <CircleMinus size={11} className="text-warn" aria-hidden="true" />
+                          ) : (
+                            <CircleQuestionMark size={11} aria-hidden="true" />
+                          )}
+                          {VERDICT[verdict].label}
+                        </span>
+                      </p>
+                      <p className="mt-0.5 text-sm text-muted">{item.why}</p>
                       <p className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
-                        {state === "covered" ? <span className="text-emerald-800">Covered by {by.map((t) => t.name).join(", ")}</span> : null}
+                        {state === "covered" ? (
+                          <span className="flex items-center gap-1 text-text">
+                            <CircleDashed size={11} aria-hidden="true" /> Covered by {by.map((t) => t.name).join(", ")}
+                          </span>
+                        ) : null}
                         {state === "missing" && item.suggest?.length ? (
-                          <span className="text-[#4b3c12]">
+                          <span className="text-muted">
                             Options:{" "}
                             {item.suggest
                               .map((s) => bySlug.get(s))
@@ -131,12 +172,16 @@ export function ReadinessChecker({ tools, presets }: { tools: SlimTool[]; preset
                     </div>
                   </div>
                 </li>
-              ))}
+                );
+              })}
             </ul>
           </section>
         );
       })}
-      <p className="text-sm text-muted">Coverage only means a tool for the job is in your stack — you still need to configure it. Ticks are saved in this browser.</p>
+      <p className="text-sm text-muted">
+        A planning aid, not a security certification: ticking items doesn&apos;t make a project secure. A tool &ldquo;covering&rdquo; an item only means one is
+        in your stack — you still have to configure it. Ticks are saved in this browser.
+      </p>
     </div>
   );
 }

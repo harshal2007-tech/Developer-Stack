@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import { categoryMeta } from "@/components/tool-card";
 import { ToolExplorer } from "@/components/tool-explorer";
 import { getAllTools, getCategories } from "@/lib/catalog";
+import { toolFacts } from "@/lib/facts";
 
 export const metadata: Metadata = {
   title: "Explore all developer tools",
@@ -27,6 +28,7 @@ export default async function ExplorePage() {
             tools={tools}
             categories={categoryMeta(categories)}
             categoryOptions={categories.map((c) => ({ slug: c.slug, name: c.name }))}
+            facts={toolFacts(tools)}
           />
         </Suspense>
       </div>

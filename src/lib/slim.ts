@@ -35,7 +35,7 @@ export function slimTools(tools: ToolCardData[], categories: Pick<Category, "slu
       tagline: t.tagline,
       category: t.categories[0],
       categoryName: primary?.name ?? t.categories[0],
-      accent: primary?.accent ?? "#8B6CFF",
+      accent: primary?.accent ?? "#94A3B8",
       categories: t.categories,
       pricingModel: t.pricingModel,
       licenseType: t.licenseType,

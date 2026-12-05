@@ -38,7 +38,7 @@ export default async function MigratePage() {
                 {name(m.from)} <ArrowRight size={16} aria-hidden="true" /> {name(m.to)}
               </span>
               <span className="text-sm text-muted">{m.steps.length} steps · {m.commands.length} commands · {m.caveats.length} caveats</span>
-              <span className={cn("chip mt-auto self-start", m.effort === "large" && "border-amber-200 bg-amber-50 text-amber-900")}>
+              <span className={cn("chip mt-auto self-start", m.effort === "large" && "note-warn")}>
                 Effort: {EFFORT_LABEL[m.effort].split(" — ")[0]}
               </span>
             </Link>

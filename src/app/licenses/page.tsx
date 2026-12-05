@@ -56,10 +56,10 @@ export default async function LicensesPage() {
                         <span
                           className={cn(
                             "chip",
-                            l.commercialUse === "allowed" && "border-emerald-200 bg-emerald-50 text-emerald-900",
-                            l.commercialUse === "allowed-with-conditions" && "border-sky-200 bg-sky-50 text-sky-900",
-                            l.commercialUse === "restricted" && "border-amber-200 bg-amber-50 text-amber-900",
-                            l.commercialUse === "not-allowed" && "border-red-200 bg-red-50 text-red-900",
+                            l.commercialUse === "allowed" && "note-ok",
+                            l.commercialUse === "allowed-with-conditions" && "note-info",
+                            l.commercialUse === "restricted" && "note-warn",
+                            l.commercialUse === "not-allowed" && "note-bad",
                           )}
                         >
                           {COMMERCIAL_LABEL[l.commercialUse]}

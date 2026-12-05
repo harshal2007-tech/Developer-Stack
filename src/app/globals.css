@@ -1,11 +1,41 @@
 @import "tailwindcss";
 
 /*
- * Design tokens — mirror design/developer-ai-stack.op (OpenPencil).
- * The default theme is pure white; the original dark theme stays available
- * from Settings. Category accents are unchanged in both themes.
+ * Design tokens. The default theme is a dark charcoal interface with graphite
+ * surfaces; the white theme stays available from Settings. Category accents
+ * are used sparingly (stripes, icon tiles, dots), never as large fills.
  */
 :root {
+  --ink: #0c0d0f;
+  --surface: #141619;
+  --surface-2: #1b1e22;
+  --line: #262a30;
+  --line-strong: #363b43;
+  --text: #eceef1;
+  --muted: #9ba2ad;
+  --paper: #141619;
+  --paper-ink: #eceef1;
+  --paper-muted: #9ba2ad;
+  --paper-line: #262a30;
+  --primary: #3ecf8e;
+  --terminal: #3ecf8e;
+  --amber: #f5b544;
+  --coral: #f87171;
+  --sky: #7cc4f5;
+  --cta: #f1f3f5;
+  --cta-ink: #0c0d0f;
+  --ring: #7cc4f5;
+  --ok: #4ade80;
+  --warn: #fbbf24;
+  --bad: #f87171;
+  --info: #7cc4f5;
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.35);
+  --shadow-md: 0 10px 30px rgb(0 0 0 / 0.35);
+  --shadow-lg: 0 20px 60px rgb(0 0 0 / 0.45);
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
   --ink: #ffffff;
   --surface: #ffffff;
   --surface-2: #f5f6f8;
@@ -17,42 +47,22 @@
   --paper-ink: #0f1115;
   --paper-muted: #5b6170;
   --paper-line: #eceef2;
-  --primary: #6a4bff;
+  --primary: #047857;
   --terminal: #047857;
-  --amber: #ffb547;
+  --amber: #b45309;
   --coral: #d93036;
-  --sky: #4cc3ff;
+  --sky: #0369a1;
   --cta: #0f1115;
   --cta-ink: #ffffff;
   --ring: #2563eb;
+  --ok: #047857;
+  --warn: #92400e;
+  --bad: #b91c1c;
+  --info: #0369a1;
   --shadow-sm: 0 1px 2px rgb(15 17 21 / 0.06), 0 1px 3px rgb(15 17 21 / 0.06);
   --shadow-md: 0 4px 12px rgb(15 17 21 / 0.06), 0 12px 32px rgb(15 17 21 / 0.08);
   --shadow-lg: 0 8px 24px rgb(15 17 21 / 0.08), 0 24px 64px rgb(15 17 21 / 0.1);
   color-scheme: light;
-}
-
-[data-theme="dark"] {
-  --ink: #0b0b10;
-  --surface: #15151d;
-  --surface-2: #1d1d28;
-  --line: #2b2b38;
-  --line-strong: #3a3a4a;
-  --text: #f5f4f8;
-  --muted: #a09db0;
-  --paper: #f3eee4;
-  --paper-ink: #16141c;
-  --paper-muted: #5e5a6b;
-  --paper-line: #ddd5c7;
-  --primary: #8b6cff;
-  --terminal: #3df5a6;
-  --coral: #ff6b5b;
-  --cta: #3df5a6;
-  --cta-ink: #0b0b10;
-  --ring: #3df5a6;
-  --shadow-sm: none;
-  --shadow-md: none;
-  --shadow-lg: none;
-  color-scheme: dark;
 }
 
 @theme inline {
@@ -74,6 +84,10 @@
   --color-sky: var(--sky);
   --color-cta: var(--cta);
   --color-cta-ink: var(--cta-ink);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+  --color-bad: var(--bad);
+  --color-info: var(--info);
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-space-grotesk), var(--font-inter), sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, monospace;
@@ -91,7 +105,7 @@ body {
 }
 
 ::selection {
-  background: color-mix(in srgb, var(--primary) 25%, transparent);
+  background: color-mix(in srgb, var(--primary) 30%, transparent);
 }
 
 :focus-visible {
@@ -142,20 +156,13 @@ body {
     transform: translateY(-1px);
     box-shadow: var(--shadow-md);
   }
-  [data-theme="dark"] .btn-primary {
-    border-radius: 4px;
-    box-shadow: 4px 4px 0 var(--primary);
-  }
-  [data-theme="dark"] .btn-primary:hover:not(:disabled) {
-    transform: translate(-1px, -1px);
-    box-shadow: 5px 5px 0 var(--primary);
-  }
   .btn-outline {
-    border: 1.5px solid var(--text);
+    border: 1px solid var(--line-strong);
     color: var(--text);
   }
   .btn-outline:hover:not(:disabled) {
     background: var(--surface-2);
+    border-color: var(--text);
   }
   .btn-ghost {
     border: 1px solid var(--line);
@@ -167,15 +174,13 @@ body {
     border-color: var(--line-strong);
   }
   .btn-danger {
-    border: 1.5px solid var(--coral);
+    border: 1px solid var(--coral);
     color: var(--coral);
   }
 
-  /*
-   * Card surface. White theme: subtle border and soft shadow. Dark theme keeps
-   * the original paper card with a hard offset shadow in the card's accent.
-   */
+  /* Tool cards: graphite surface with a thin accent stripe in the category colour. */
   .paper-card {
+    position: relative;
     background: var(--paper);
     color: var(--paper-ink);
     border: 1px solid var(--line);
@@ -183,28 +188,42 @@ body {
     box-shadow: var(--shadow-sm);
     transition: transform 150ms ease, box-shadow 150ms ease, border-color 150ms ease;
   }
+  .paper-card::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 2px;
+    border-radius: 12px 12px 0 0;
+    background: var(--accent, var(--line-strong));
+  }
   .paper-card:hover {
     transform: translateY(-2px);
     box-shadow: var(--shadow-md);
-    border-color: var(--line-strong);
+    border-color: color-mix(in srgb, var(--accent, var(--line-strong)) 45%, var(--line));
   }
-  [data-theme="dark"] .paper-card {
-    border: 0;
-    border-radius: 6px;
-    box-shadow: 6px 6px 0 var(--accent, var(--primary));
+
+  /* Icon tile tinted with the surrounding --accent. */
+  .accent-tile {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border-radius: 8px;
+    color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 14%, transparent);
+    border: 1px solid color-mix(in srgb, var(--accent) 32%, transparent);
   }
-  [data-theme="dark"] .paper-card:hover {
-    transform: translate(-2px, -2px);
-    box-shadow: 8px 8px 0 var(--accent, var(--primary));
+  .accent-text {
+    color: var(--accent);
+  }
+  [data-theme="light"] .accent-text {
+    color: color-mix(in srgb, var(--accent) 55%, #000);
   }
 
   .panel {
     background: var(--surface);
     border: 1px solid var(--line);
     border-radius: 12px;
-  }
-  [data-theme="dark"] .panel {
-    border-radius: 6px;
   }
 
   .field {
@@ -246,16 +265,34 @@ body {
     color: var(--paper-ink);
     white-space: nowrap;
   }
-  [data-theme="dark"] .chip {
-    background: transparent;
-    border-color: var(--paper-muted);
-    border-radius: 3px;
+
+  /* Tinted notes and chips for status: ok / warn / bad / info. Text stays at
+     full contrast; only the border and background carry the tone. */
+  .note-ok,
+  .note-warn,
+  .note-bad,
+  .note-info {
+    border: 1px solid color-mix(in srgb, var(--tone) 38%, transparent);
+    background: color-mix(in srgb, var(--tone) 10%, var(--surface));
+    color: var(--text);
+  }
+  .note-ok {
+    --tone: var(--ok);
+  }
+  .note-warn {
+    --tone: var(--warn);
+  }
+  .note-bad {
+    --tone: var(--bad);
+  }
+  .note-info {
+    --tone: var(--info);
   }
 }
 
 /* Subtle dotted grid behind heroes. */
 .grid-bg {
-  background-image: radial-gradient(color-mix(in srgb, var(--muted) 18%, transparent) 1px, transparent 1px);
+  background-image: radial-gradient(color-mix(in srgb, var(--muted) 14%, transparent) 1px, transparent 1px);
   background-size: 22px 22px;
 }
 

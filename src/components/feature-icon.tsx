@@ -17,6 +17,7 @@ import {
   type LucideIcon,
   Network,
   Puzzle,
+  Route,
   Rss,
   Shuffle,
   Webhook,
@@ -44,6 +45,7 @@ const ICONS: Record<FeatureIconName, LucideIcon> = {
   "graduation-cap": GraduationCap,
   compass: Compass,
   "folder-heart": FolderHeart,
+  route: Route,
 };
 
 export function FeatureIcon({ name, size = 18, className }: { name: FeatureIconName; size?: number; className?: string }) {

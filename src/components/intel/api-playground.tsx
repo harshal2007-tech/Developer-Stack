@@ -171,11 +171,11 @@ export function ApiPlayground() {
         </form>
 
         <div aria-live="polite">
-          {result?.kind === "error" ? <p className="rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-900">{result.message}</p> : null}
+          {result?.kind === "error" ? <p className="rounded-lg border note-bad p-4 text-sm">{result.message}</p> : null}
           {result?.kind === "ok" ? (
             <div className="rounded-lg border border-line" data-testid="api-response">
               <div className="flex flex-wrap items-center gap-x-4 gap-y-1 border-b border-line bg-surface-2 px-4 py-2.5 text-sm">
-                <span className={cn("font-semibold", result.status < 300 ? "text-emerald-700" : result.status < 500 ? "text-amber-700" : "text-red-700")}>
+                <span className={cn("font-semibold", result.status < 300 ? "text-ok" : result.status < 500 ? "text-warn" : "text-bad")}>
                   {result.status} {result.statusText}
                 </span>
                 <span className="text-muted">{result.ms} ms</span>

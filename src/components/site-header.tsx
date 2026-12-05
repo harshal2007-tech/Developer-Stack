@@ -27,7 +27,7 @@ import { CategoryIcon } from "./icons";
 
 export type NavCategory = { slug: string; name: string; icon: string; accent: string; toolCount: number };
 
-const FEATURE_PATHS = FEATURES.map((f) => f.href).filter((h) => h !== "/open-source" && h !== "/collections");
+const FEATURE_PATHS = FEATURES.map((f) => f.href).filter((h) => !["/open-source", "/collections", "/stack-builder", "/workflows"].includes(h));
 
 type Menu = "categories" | "intelligence" | null;
 
@@ -65,10 +65,13 @@ export function SiteHeader({ categories }: { categories: NavCategory[] }) {
           <span className="font-display text-base font-bold tracking-wide sm:text-lg">DEVELOPER AI STACK</span>
         </Link>
 
-        <nav ref={navRef} className="hidden items-center gap-1.5 lg:flex" aria-label="Main">
+        <nav ref={navRef} className="hidden items-center gap-0.5 xl:flex" aria-label="Main">
+          <NavLink href="/" label="Dashboard" active={isActive("/")} />
           <NavLink href="/explore" label="Explore" active={isActive("/explore")} />
           <MenuButton label="Categories" open={menu === "categories"} active={inCategory} onClick={() => toggle("categories")} />
+          <NavLink href="/stack-builder" label="Stack Builder" active={isActive("/stack-builder")} />
           <NavLink href="/open-source" label="Open Source" active={isActive("/open-source")} />
+          <NavLink href="/workflows" label="Workflows" active={isActive("/workflows")} />
           <MenuButton label="Intelligence" open={menu === "intelligence"} active={inIntelligence} onClick={() => toggle("intelligence")} />
           <NavLink href="/bookmarks" label="Bookmarks" active={isActive("/bookmarks")} />
 
@@ -78,7 +81,7 @@ export function SiteHeader({ categories }: { categories: NavCategory[] }) {
                 {categories.map((c) => (
                   <li key={c.slug}>
                     <Link href={`/category/${c.slug}`} className="flex items-center gap-3 rounded-md px-3 py-2.5 hover:bg-surface-2">
-                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-[#0b0b10]" style={{ background: c.accent }}>
+                      <span className="accent-tile h-8 w-8 rounded-md" style={{ ["--accent" as string]: c.accent }}>
                         <CategoryIcon name={c.icon} size={16} />
                       </span>
                       <span className="flex-1 text-sm font-medium">{c.name}</span>
@@ -128,7 +131,7 @@ export function SiteHeader({ categories }: { categories: NavCategory[] }) {
           <button
             type="button"
             onClick={openCommandPalette}
-            className="flex h-10 w-10 items-center justify-center rounded border border-line md:hidden"
+            className="flex h-10 w-10 items-center justify-center rounded border border-line 2xl:hidden"
             aria-label="Search"
           >
             <Search size={17} aria-hidden="true" />
@@ -136,7 +139,7 @@ export function SiteHeader({ categories }: { categories: NavCategory[] }) {
           <UserMenu />
           <button
             type="button"
-            className="flex h-10 w-10 items-center justify-center rounded border border-line lg:hidden"
+            className="flex h-10 w-10 items-center justify-center rounded border border-line xl:hidden"
             onClick={() => setMobileOpen((v) => !v)}
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav"
@@ -179,7 +182,10 @@ function MegaPanel({ children }: { children: ReactNode }) {
 }
 
 const pill = (active: boolean) =>
-  cn("label flex h-9 items-center gap-1.5 rounded border px-3.5", active ? "border-cta bg-cta text-cta-ink" : "border-line text-text hover:border-line-strong");
+  cn(
+    "flex h-9 items-center gap-1 rounded-md px-3 text-sm font-medium transition",
+    active ? "bg-surface-2 text-text" : "text-muted hover:bg-surface-2 hover:text-text",
+  );
 
 function MenuButton({ label, open, active, onClick }: { label: string; open: boolean; active: boolean; onClick: () => void }) {
   return (
@@ -274,9 +280,11 @@ function MenuItem({ href, icon, label }: { href: string; icon: ReactNode; label:
 }
 
 const MOBILE_LINKS = [
-  { href: "/", label: "Home" },
+  { href: "/", label: "Dashboard" },
   { href: "/explore", label: "Explore" },
+  { href: "/stack-builder", label: "Stack Builder" },
   { href: "/open-source", label: "Open Source" },
+  { href: "/workflows", label: "Workflows" },
   { href: "/bookmarks", label: "Bookmarks" },
 ];
 
@@ -285,7 +293,7 @@ function MobileNav({ categories, isActive }: { categories: NavCategory[]; isActi
   const router = useRouter();
   const [q, setQ] = useState("");
   return (
-    <nav id="mobile-nav" className="max-h-[calc(100dvh-72px)] overflow-y-auto border-t border-line px-4 pb-6 pt-4 lg:hidden" aria-label="Mobile">
+    <nav id="mobile-nav" className="max-h-[calc(100dvh-72px)] overflow-y-auto border-t border-line px-4 pb-6 pt-4 xl:hidden" aria-label="Mobile">
       <form
         role="search"
         onSubmit={(e) => {

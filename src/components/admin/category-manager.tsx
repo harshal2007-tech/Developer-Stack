@@ -8,7 +8,7 @@ import { refreshCatalog } from "@/app/admin/actions";
 import { CategoryIcon } from "../icons";
 
 type CategoryForm = Omit<Doc<"categories">, "_id" | "_creationTime">;
-const BLANK: CategoryForm = { slug: "", name: "", shortName: "", description: "", intro: "", icon: "layout-template", accent: "#8B6CFF", order: 99 };
+const BLANK: CategoryForm = { slug: "", name: "", shortName: "", description: "", intro: "", icon: "layout-template", accent: "#94A3B8", order: 99 };
 
 export function CategoryManager() {
   const categories = useQuery(api.admin.listCategories);

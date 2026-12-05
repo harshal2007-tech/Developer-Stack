@@ -24,9 +24,9 @@ function flagsFor(info: LicenseInfo): Flag[] {
 }
 
 const TONE: Record<Flag["level"], string> = {
-  info: "border-sky-200 bg-sky-50 text-sky-900",
-  review: "border-amber-200 bg-amber-50 text-amber-900",
-  stop: "border-red-200 bg-red-50 text-red-900",
+  info: "note-info",
+  review: "note-warn",
+  stop: "note-bad",
 };
 
 export function LicenseChecker({ tools, presets }: { tools: SlimTool[]; presets: StackPreset[] }) {

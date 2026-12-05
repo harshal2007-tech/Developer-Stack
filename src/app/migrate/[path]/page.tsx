@@ -117,7 +117,7 @@ export default async function MigrationPage({ params }: PageProps<"/migrate/[pat
           </h2>
           <ul className="mt-4 space-y-2">
             {m.caveats.map((c) => (
-              <li key={c} className="flex items-start gap-3 rounded-lg border border-amber-200 bg-amber-50/70 p-3 text-[0.9375rem] text-[#3b2f0b]">
+              <li key={c} className="flex items-start gap-3 rounded-lg border note-warn p-3 text-[0.9375rem] text-text">
                 <TriangleAlert size={16} className="mt-0.5 shrink-0" aria-hidden="true" />
                 {c}
               </li>

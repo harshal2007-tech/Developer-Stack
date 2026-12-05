@@ -1,12 +1,12 @@
 "use client";
 
-import { CreditCard, GitBranch, Gift, Search, SlidersHorizontal, X } from "lucide-react";
+import { Check, CreditCard, GitBranch, Gift, Search, SlidersHorizontal, X } from "lucide-react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useDeferredValue, useEffect, useMemo, useState, type ReactNode } from "react";
 import type { ToolCardData } from "@/lib/catalog";
+import type { ToolFacts } from "@/lib/facts";
 import { useNow } from "@/lib/use-now";
 import {
-  FREE_MODELS,
   FREE_TO_START,
   HOSTING_LABEL,
   KIND_LABEL,
@@ -23,19 +23,40 @@ import { ToolCard, type CategoryMeta } from "./tool-card";
 
 const PAGE_SIZE = 24;
 const RECENT_MS = 30 * 24 * 60 * 60 * 1000;
+const UPDATED_MS = 30 * 24 * 60 * 60 * 1000;
 
 const PRICING_ORDER: PricingModel[] = ["free_forever", "free_tier", "freemium", "free_trial", "paid", "usage_based", "unknown"];
 const LICENSE_ORDER: LicenseType[] = ["open_source", "source_available", "proprietary", "unknown"];
 const HOSTING_ORDER: Hosting[] = ["managed", "self_hosted", "both", "local", "library"];
 
-const TRAITS = [
-  { key: "free-plan", label: "Has a free plan", test: (t: ToolCardData) => FREE_TO_START.has(t.pricingModel) },
-  { key: "beginner", label: "Beginner friendly", test: (t: ToolCardData) => t.beginnerFriendly },
-  { key: "ai", label: "AI powered", test: (t: ToolCardData) => t.aiPowered },
-  { key: "repo", label: "Has a GitHub repository", test: (t: ToolCardData) => t.repo !== null },
-  { key: "maintained", label: "Not archived", test: (t: ToolCardData) => !t.repo?.archived },
-  { key: "recent", label: "Recently added", test: (t: ToolCardData, now: number | null) => now !== null && now - t.createdAt < RECENT_MS },
-] as const;
+type TraitCtx = { now: number | null; commercial: Set<string>; noCard: Set<string> };
+
+/** `quick` traits also appear as one-click chips under the three main filters. */
+const TRAITS: { key: string; label: string; quick?: true; test: (t: ToolCardData, ctx: TraitCtx) => boolean }[] = [
+  { key: "beginner", label: "Beginner friendly", quick: true, test: (t) => t.beginnerFriendly },
+  { key: "commercial", label: "Commercial use", quick: true, test: (t, c) => c.commercial.has(t.slug) },
+  { key: "self-hosted", label: "Self-hosted", quick: true, test: (t) => t.hosting === "self_hosted" || t.hosting === "both" },
+  { key: "free-plan", label: "Free tier", quick: true, test: (t) => FREE_TO_START.has(t.pricingModel) },
+  { key: "no-card", label: "No credit card", quick: true, test: (t, c) => c.noCard.has(t.slug) },
+  {
+    key: "updated",
+    label: "Recently updated",
+    quick: true,
+    test: (t, c) => c.now !== null && t.repo?.pushedAt != null && c.now - t.repo.pushedAt < UPDATED_MS,
+  },
+  { key: "ai", label: "AI powered", test: (t) => t.aiPowered },
+  { key: "repo", label: "Has a GitHub repository", test: (t) => t.repo !== null },
+  { key: "maintained", label: "Not archived", test: (t) => !t.repo?.archived },
+  { key: "recent", label: "Recently added", test: (t, c) => c.now !== null && c.now - t.createdAt < RECENT_MS },
+];
+
+const TRAIT_HELP: Record<string, string> = {
+  commercial: "Every license the tool uses permits commercial use",
+  "self-hosted": "You can run it on your own servers",
+  "free-plan": "Free forever, a free tier or freemium",
+  "no-card": "Official pricing page says no card is needed",
+  updated: "GitHub activity in the last 30 days",
+};
 
 type SortKey = "relevant" | "az" | "recent" | "stars";
 type View = "" | "free" | "paid";
@@ -99,6 +120,9 @@ export function ToolExplorer({
   tools,
   categories,
   categoryOptions,
+  focusCategory,
+  facts,
+  highlights,
   placeholder = "Search tools, open-source projects, AI models, MCP servers...",
   label = "tools",
 }: {
@@ -106,6 +130,12 @@ export function ToolExplorer({
   categories: CategoryMeta;
   /** Show a category filter (Explore page); omitted on category pages. */
   categoryOptions?: { slug: string; name: string }[];
+  /** Category page slug: every card takes this category's colour. */
+  focusCategory?: string;
+  /** Server-verified facts behind the commercial-use and no-card filters. */
+  facts?: ToolFacts;
+  /** Curated rails shown under the filters until any filter or search is used. */
+  highlights?: ReactNode;
   placeholder?: string;
   /** Noun for the free/paid/open-source toggles, e.g. "Frontend tools". */
   label?: string;
@@ -114,6 +144,10 @@ export function ToolExplorer({
   const pathname = usePathname();
   const params = useSearchParams();
   const now = useNow();
+  const ctx = useMemo<TraitCtx>(
+    () => ({ now, commercial: new Set(facts?.commercial ?? []), noCard: new Set(facts?.noCard ?? []) }),
+    [now, facts],
+  );
 
   const [init] = useState(() => initialState(new URLSearchParams(params.toString())));
   const [query, setQuery] = useState(init.query);
@@ -167,9 +201,9 @@ export function ToolExplorer({
   const segmentCounts = useMemo(() => {
     const isOss = (t: ToolCardData) => t.licenseType === "open_source";
     const inView = (t: ToolCardData) =>
-      view === "free" ? FREE_MODELS.has(t.pricingModel) : view === "paid" ? PAID_MODELS.has(t.pricingModel) : true;
+      view === "free" ? FREE_TO_START.has(t.pricingModel) : view === "paid" ? PAID_MODELS.has(t.pricingModel) : true;
     return {
-      free: inScope.filter((t) => FREE_MODELS.has(t.pricingModel) && (!oss || isOss(t))).length,
+      free: inScope.filter((t) => FREE_TO_START.has(t.pricingModel) && (!oss || isOss(t))).length,
       paid: inScope.filter((t) => PAID_MODELS.has(t.pricingModel) && (!oss || isOss(t))).length,
       oss: inScope.filter((t) => isOss(t) && inView(t)).length,
     };
@@ -185,7 +219,7 @@ export function ToolExplorer({
     const activeTraits = TRAITS.filter((t) => traits.has(t.key));
     const scored: { tool: ToolCardData; score: number }[] = [];
     for (const tool of inScope) {
-      if (view === "free" && !FREE_MODELS.has(tool.pricingModel)) continue;
+      if (view === "free" && !FREE_TO_START.has(tool.pricingModel)) continue;
       if (view === "paid" && !PAID_MODELS.has(tool.pricingModel)) continue;
       if (oss && tool.licenseType !== "open_source") continue;
       // Options inside one group are alternatives (OR); groups combine (AND).
@@ -193,7 +227,7 @@ export function ToolExplorer({
       if (license.size && !license.has(tool.licenseType)) continue;
       if (kind.size && !(tool.kind && kind.has(tool.kind))) continue;
       if (host.size && !(tool.hosting && host.has(tool.hosting))) continue;
-      if (!activeTraits.every((t) => t.test(tool, now))) continue;
+      if (!activeTraits.every((t) => t.test(tool, ctx))) continue;
       const s = terms.length ? score(tool, terms) : 1;
       if (s > 0) scored.push({ tool, score: s });
     }
@@ -205,7 +239,16 @@ export function ToolExplorer({
       return Number(b.tool.featured) - Number(a.tool.featured) || a.tool.name.localeCompare(b.tool.name);
     });
     return scored.map((s) => s.tool);
-  }, [inScope, deferredQuery, view, oss, price, license, kind, host, traits, sort, now]);
+  }, [inScope, deferredQuery, view, oss, price, license, kind, host, traits, sort, ctx]);
+
+  // Quick chips with nothing to show in this scope are hidden, not shown empty.
+  const quickTraits = useMemo(
+    () =>
+      TRAITS.filter((t) => t.quick)
+        .map((t) => ({ ...t, count: inScope.filter((tool) => t.test(tool, ctx)).length }))
+        .filter((t) => t.count > 0 || traits.has(t.key)),
+    [inScope, ctx, traits],
+  );
 
   function toggleIn<T>(set: Set<T>, value: T, update: (next: Set<T>) => void) {
     const next = new Set(set);
@@ -241,6 +284,7 @@ export function ToolExplorer({
     })),
   ];
   const hasFilters = Boolean(query || category || sort !== "relevant" || activeChips.length);
+  const showHighlights = Boolean(highlights) && !hasFilters;
   const panelFilterCount = price.size + license.size + kind.size + host.size + traits.size + (category ? 1 : 0);
 
   const filterPanel = (
@@ -280,8 +324,8 @@ export function ToolExplorer({
           <FilterCheckbox key={h} label={HOSTING_LABEL[h]} checked={host.has(h)} onChange={() => toggleIn(host, h, setHost)} />
         ))}
       </FilterGroup>
-      <FilterGroup legend="Traits">
-        {TRAITS.map((t) => (
+      <FilterGroup legend="More">
+        {TRAITS.filter((t) => !t.quick).map((t) => (
           <FilterCheckbox key={t.key} label={t.label} checked={traits.has(t.key)} onChange={() => toggleIn(traits, t.key, setTraits)} />
         ))}
       </FilterGroup>
@@ -295,26 +339,8 @@ export function ToolExplorer({
 
   return (
     <div>
-      {/* The three primary options: pricing (free / paid) and licence (open source) are separate. */}
-      <div role="group" aria-label={`Filter ${label} by pricing and license`} className="grid gap-3 sm:grid-cols-3" data-testid="segment-filters">
-        <SegmentButton
-          icon={<Gift size={18} aria-hidden="true" />}
-          title="Free Tools"
-          hint="No paid plan needed"
-          count={segmentCounts.free}
-          pressed={view === "free"}
-          onClick={() => setView((v) => (v === "free" ? "" : "free"))}
-          testId="segment-free"
-        />
-        <SegmentButton
-          icon={<CreditCard size={18} aria-hidden="true" />}
-          title="Paid Tools"
-          hint="Paid plans, often with a free tier"
-          count={segmentCounts.paid}
-          pressed={view === "paid"}
-          onClick={() => setView((v) => (v === "paid" ? "" : "paid"))}
-          testId="segment-paid"
-        />
+      {/* The three primary options: licence (open source) and pricing (free / paid) are separate. */}
+      <div role="group" aria-label={`Filter ${label} by license and pricing`} className="grid gap-3 sm:grid-cols-3" data-testid="segment-filters">
         <SegmentButton
           icon={<GitBranch size={18} aria-hidden="true" />}
           title="Open Source"
@@ -324,10 +350,56 @@ export function ToolExplorer({
           onClick={() => setOss((v) => !v)}
           testId="segment-oss"
         />
+        <SegmentButton
+          icon={<Gift size={18} aria-hidden="true" />}
+          title="Free"
+          hint="Free forever or a usable free tier"
+          count={segmentCounts.free}
+          pressed={view === "free"}
+          onClick={() => setView((v) => (v === "free" ? "" : "free"))}
+          testId="segment-free"
+        />
+        <SegmentButton
+          icon={<CreditCard size={18} aria-hidden="true" />}
+          title="Paid"
+          hint="Paid plans or usage pricing"
+          count={segmentCounts.paid}
+          pressed={view === "paid"}
+          onClick={() => setView((v) => (v === "paid" ? "" : "paid"))}
+          testId="segment-paid"
+        />
       </div>
       <p className="mt-2 text-xs text-muted">
-        Free and Paid describe pricing; Open Source describes the license. Combine them — Paid + Open Source finds open-core tools with a hosted plan.
+        Open Source is the license; Free and Paid are pricing. A tool with a free tier and paid plans appears in both. Open Source + Paid finds open-core
+        tools with a hosted plan.
       </p>
+      {quickTraits.length ? (
+        <ul className="mt-4 flex flex-wrap gap-2" aria-label="Quick filters" data-testid="quick-filters">
+          {quickTraits.map((t) => {
+            const on = traits.has(t.key);
+            return (
+              <li key={t.key}>
+                <button
+                  type="button"
+                  aria-pressed={on}
+                  title={TRAIT_HELP[t.key]}
+                  onClick={() => toggleIn(traits, t.key, setTraits)}
+                  className={cn(
+                    "flex h-8 items-center gap-1.5 rounded-full border px-3 text-xs font-semibold transition",
+                    on ? "border-cta bg-cta text-cta-ink" : "border-line bg-surface text-text hover:border-line-strong",
+                  )}
+                >
+                  {on ? <Check size={12} aria-hidden="true" /> : null}
+                  {t.label}
+                  <span className={cn("font-mono text-[0.625rem]", on ? "opacity-70" : "text-muted")}>{t.count}</span>
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+      ) : null}
+
+      {showHighlights ? <div className="mt-10 space-y-12">{highlights}</div> : null}
 
       <div className="mt-8 flex flex-col gap-8 lg:flex-row lg:items-start">
         <aside className="panel hidden w-64 shrink-0 p-5 lg:sticky lg:top-24 lg:block lg:max-h-[calc(100dvh-7rem)] lg:overflow-y-auto" aria-label="Filters">
@@ -411,7 +483,7 @@ export function ToolExplorer({
               <ul className="mt-6 grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
                 {results.slice(0, visible).map((tool) => (
                   <li key={tool.id}>
-                    <ToolCard tool={tool} categories={categories} />
+                    <ToolCard tool={tool} categories={categories} focusCategory={focusCategory} />
                   </li>
                 ))}
               </ul>
@@ -461,7 +533,7 @@ function SegmentButton({
       <span
         className={cn(
           "flex h-10 w-10 shrink-0 items-center justify-center rounded-lg",
-          pressed ? "bg-white/15" : "bg-surface-2 text-text",
+          pressed ? "bg-cta-ink/10" : "bg-surface-2 text-text",
         )}
       >
         {icon}

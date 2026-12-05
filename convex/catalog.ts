@@ -87,6 +87,8 @@ export type ToolCard = {
   featured: boolean;
   createdAt: number;
   statusNote: string | null;
+  verificationStatus: Doc<"tools">["verificationStatus"];
+  lastVerifiedAt: number;
   repo: RepoSummary | null;
   // Lower-cased text used for client-side search across names, descriptions,
   // features, use cases, tags, license and repository.
@@ -119,6 +121,8 @@ export async function toCard(ctx: QueryCtx, tool: Doc<"tools">, repos?: RepoMap)
     featured: tool.featured,
     createdAt: tool.createdAt,
     statusNote: tool.statusNote ?? (repo?.archived ? "This repository is archived on GitHub." : null),
+    verificationStatus: tool.verificationStatus,
+    lastVerifiedAt: tool.lastVerifiedAt,
     repo,
     searchText: [
       tool.name,

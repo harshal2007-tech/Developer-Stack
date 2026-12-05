@@ -120,7 +120,7 @@ export function ProfileView({ categories }: { categories: CategoryMeta }) {
         </p>
       ) : null}
       <div className="flex flex-wrap items-center gap-5">
-        <span className="flex h-20 w-20 items-center justify-center rounded-full bg-primary font-display text-3xl font-bold text-[#0b0b10]" aria-hidden="true">
+        <span className="flex h-20 w-20 items-center justify-center rounded-full bg-primary font-display text-3xl font-bold text-ink" aria-hidden="true">
           {me.displayName.charAt(0).toUpperCase()}
         </span>
         <div>

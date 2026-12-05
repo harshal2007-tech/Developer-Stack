@@ -19,7 +19,7 @@ export const CATEGORIES: CategorySeed[] = [
     intro:
       "Frameworks, build tools, styling systems and component libraries for building fast, accessible interfaces — plus AI builders that generate frontend code for you.",
     icon: "layout-template",
-    accent: "#4CC3FF",
+    accent: "#60A5FA",
     order: 1,
   },
   {
@@ -30,7 +30,7 @@ export const CATEGORIES: CategorySeed[] = [
     intro:
       "Backend-as-a-service platforms, app hosting and server tooling that handle data, APIs, auth and business logic so you can ship faster.",
     icon: "server",
-    accent: "#8B6CFF",
+    accent: "#A78BFA",
     order: 2,
   },
   {
@@ -41,7 +41,7 @@ export const CATEGORIES: CategorySeed[] = [
     intro:
       "Design tools for wireframing, prototyping and handing off interfaces, including AI tools that turn prompts into editable UI.",
     icon: "pen-tool",
-    accent: "#FF6B5B",
+    accent: "#FB7185",
     order: 3,
   },
   {
@@ -52,7 +52,7 @@ export const CATEGORIES: CategorySeed[] = [
     intro:
       "Test runners, browser automation, API clients, visual regression and load testing tools that catch bugs before your users do.",
     icon: "flask-conical",
-    accent: "#FFB547",
+    accent: "#FBBF24",
     order: 4,
   },
   {
@@ -63,7 +63,7 @@ export const CATEGORIES: CategorySeed[] = [
     intro:
       "Static analysis, dependency and container scanning, secret detection and dynamic testing tools that help you ship code without known vulnerabilities.",
     icon: "shield-check",
-    accent: "#3DF5A6",
+    accent: "#F87171",
     order: 5,
   },
   {
@@ -74,7 +74,7 @@ export const CATEGORIES: CategorySeed[] = [
     intro:
       "Hosting platforms and cloud providers for putting frontends, APIs, containers and databases into production.",
     icon: "rocket",
-    accent: "#5B8CFF",
+    accent: "#2DD4BF",
     order: 6,
   },
   {
@@ -85,7 +85,7 @@ export const CATEGORIES: CategorySeed[] = [
     intro:
       "Relational, document, key-value and serverless databases — managed and self-hosted — for storing your application's data.",
     icon: "database",
-    accent: "#C084FC",
+    accent: "#34D399",
     order: 7,
   },
   {
@@ -96,7 +96,7 @@ export const CATEGORIES: CategorySeed[] = [
     intro:
       "Hosted identity platforms and open-source auth libraries for sign-up, sign-in, sessions, SSO and user management.",
     icon: "key-round",
-    accent: "#F5D547",
+    accent: "#FB923C",
     order: 8,
   },
   {
@@ -107,7 +107,7 @@ export const CATEGORIES: CategorySeed[] = [
     intro:
       "Tools to design, document, test and manage APIs, connect services with workflow automation, and send or receive webhooks and payments.",
     icon: "plug",
-    accent: "#FF8A3D",
+    accent: "#818CF8",
     order: 9,
   },
   {
@@ -118,7 +118,7 @@ export const CATEGORIES: CategorySeed[] = [
     intro:
       "AI coding agents and assistants that write, edit, explain and review code — in your editor, terminal or browser.",
     icon: "bot",
-    accent: "#7CFFCB",
+    accent: "#22D3EE",
     order: 10,
   },
   {
@@ -129,7 +129,7 @@ export const CATEGORIES: CategorySeed[] = [
     intro:
       "Platforms, frameworks and model APIs for building chatbots, support agents and LLM-powered conversational workflows.",
     icon: "message-square",
-    accent: "#FF7AC6",
+    accent: "#67E8F9",
     order: 11,
   },
   {
@@ -140,7 +140,7 @@ export const CATEGORIES: CategorySeed[] = [
     intro:
       "Error tracking, metrics, logs, tracing, uptime and product analytics tools that show you what's happening in production.",
     icon: "activity",
-    accent: "#FF5470",
+    accent: "#9CA3AF",
     order: 12,
   },
   {
@@ -151,7 +151,7 @@ export const CATEGORIES: CategorySeed[] = [
     intro:
       "Automated dependency updates, CI pipelines, release and changelog tooling and code-health checks that keep a project healthy over time.",
     icon: "refresh-cw",
-    accent: "#A3E635",
+    accent: "#A8A29E",
     order: 13,
   },
   {
@@ -162,7 +162,7 @@ export const CATEGORIES: CategorySeed[] = [
     intro:
       "Open-weight model families, hosted model APIs and the engines that run them — locally or in production. Licenses differ: some weights are OSI-licensed, others carry usage restrictions.",
     icon: "brain-circuit",
-    accent: "#E879F9",
+    accent: "#06B6D4",
     order: 14,
   },
   {
@@ -173,7 +173,7 @@ export const CATEGORIES: CategorySeed[] = [
     intro:
       "The Model Context Protocol ecosystem: official reference servers, vendor MCP servers for databases, browsers and clouds, SDKs for building your own, and tools for testing them.",
     icon: "cable",
-    accent: "#2DD4BF",
+    accent: "#A5B4FC",
     order: 15,
   },
   {
@@ -184,7 +184,7 @@ export const CATEGORIES: CategorySeed[] = [
     intro:
       "Command-line coding agents and LLM utilities — from agents that edit your repository to small tools that pipe shell output through a model.",
     icon: "terminal",
-    accent: "#94A3B8",
+    accent: "#A5F3FC",
     order: 16,
   },
   {
@@ -195,7 +195,7 @@ export const CATEGORIES: CategorySeed[] = [
     intro:
       "The everyday toolkit: code editors, Git and code hosting, package managers, monorepo build systems, terminals and documentation site generators.",
     icon: "wrench",
-    accent: "#22D3EE",
+    accent: "#94A3B8",
     order: 17,
   },
   {
@@ -206,7 +206,7 @@ export const CATEGORIES: CategorySeed[] = [
     intro:
       "Free, reputable places to learn: official documentation, open curricula, university courses, roadmaps, practice platforms and student developer benefits.",
     icon: "graduation-cap",
-    accent: "#FDBA74",
+    accent: "#A3E635",
     order: 18,
   },
 ];

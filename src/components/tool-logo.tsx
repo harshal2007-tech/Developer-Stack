@@ -27,7 +27,7 @@ export function ToolLogo({
     .join("");
   return (
     <div
-      className={cn("flex shrink-0 items-center justify-center overflow-hidden rounded-md bg-[#0b0b10]", className)}
+      className={cn("flex shrink-0 items-center justify-center overflow-hidden rounded-md border border-line bg-surface-2", className)}
       style={{ width: size, height: size }}
       aria-hidden="true"
     >

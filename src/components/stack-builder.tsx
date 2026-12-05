@@ -177,7 +177,7 @@ function StackResult({ stack, layers, hasConstraints }: { stack: StackRecipe; la
                 {String(i + 1).padStart(2, "0")} · {layer.role}
               </p>
               {layer.swapped ? (
-                <p className="label mt-1 flex items-center gap-1 text-[0.625rem] text-emerald-700">
+                <p className="label mt-1 flex items-center gap-1 text-[0.625rem] text-ok">
                   <Repeat size={11} aria-hidden="true" /> Adapted
                 </p>
               ) : null}
@@ -197,7 +197,7 @@ function StackResult({ stack, layers, hasConstraints }: { stack: StackRecipe; la
                 <p className="mt-1.5 text-[0.9375rem] leading-relaxed text-muted">{layer.why}</p>
                 {layer.fixedNote ? <p className="mt-1.5 text-sm text-muted">{layer.fixedNote}</p> : null}
                 {layer.unmet.length ? (
-                  <p className="mt-1.5 flex items-center gap-1.5 text-sm text-amber-800">
+                  <p className="mt-1.5 flex items-center gap-1.5 text-sm text-warn">
                     <TriangleAlert size={13} aria-hidden="true" /> No catalog option for this layer is {layer.unmet.join(" and ")}.
                   </p>
                 ) : null}
@@ -230,7 +230,7 @@ function StackResult({ stack, layers, hasConstraints }: { stack: StackRecipe; la
       </ol>
 
       <div className="mt-8 grid gap-4 lg:grid-cols-2">
-        <div className="rounded-md border border-amber-300 bg-amber-50/70 p-5 text-[#3b2f0b]">
+        <div className="rounded-md border note-warn p-5 text-text">
           <p className="label flex items-center gap-2">
             <TriangleAlert size={14} aria-hidden="true" /> Compatibility notes
           </p>

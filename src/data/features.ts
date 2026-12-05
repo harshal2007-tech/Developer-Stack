@@ -33,7 +33,8 @@ export type FeatureIconName =
   | "webhook"
   | "graduation-cap"
   | "compass"
-  | "folder-heart";
+  | "folder-heart"
+  | "route";
 
 export const FEATURE_GROUPS: { id: FeatureGroup; title: string; blurb: string }[] = [
   { id: "plan", title: "Plan a stack", blurb: "From requirements to a stack, diagram, costs and starter blueprint." },
@@ -178,6 +179,14 @@ export const FEATURES: Feature[] = [
     icon: "webhook",
     group: "discover",
     keywords: ["api", "rest", "playground", "http", "request"],
+  },
+  {
+    href: "/workflows",
+    title: "Developer Workflows",
+    description: "Step-by-step build sequences — tools, order of work, docs, security and deployment for common projects.",
+    icon: "route",
+    group: "plan",
+    keywords: ["workflow", "guide", "how to", "steps", "tutorial", "deploy", "saas", "chatbot", "portfolio", "auth", "database"],
   },
   {
     href: "/learn",

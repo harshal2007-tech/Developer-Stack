@@ -3,8 +3,8 @@ import { expect, test } from "@playwright/test";
 test.describe("public discovery", () => {
   test("homepage shows hero, categories and tool sections", async ({ page }) => {
     await page.goto("/");
-    await expect(page.getByRole("heading", { level: 1 })).toContainText("Build Better.");
-    await expect(page.getByText("Discover the tools, platforms and AI agents")).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("Build smarter.");
+    await expect(page.getByText("Discover technologies, compare your options")).toBeVisible();
     await expect(page.getByPlaceholder("Search developer tools, AI agents, platforms...")).toBeVisible();
     await expect(page.getByRole("link", { name: /Explore tools/i }).first()).toHaveAttribute("href", "/explore");
     await expect(page.getByRole("link", { name: /Build my tech stack/i }).first()).toHaveAttribute("href", "/stack-builder");
@@ -60,7 +60,8 @@ test.describe("public discovery", () => {
     await page.getByTestId("segment-free").click();
     await expect(page).toHaveURL(/view=free/);
     await expect(page.getByTestId("segment-free")).toHaveAttribute("aria-pressed", "true");
-    await expect(page.getByTestId("pricing-chip").first()).toHaveText("Free forever");
+    // Free = usable free offering (free forever, free tier or freemium).
+    await expect(page.getByTestId("pricing-chip").filter({ hasText: /^(Paid|Free trial|Usage-based)$/ })).toHaveCount(0);
     await page.getByTestId("segment-paid").click();
     await expect(page).toHaveURL(/view=paid/);
     await expect(page.getByTestId("pricing-chip").filter({ hasText: "Free forever" })).toHaveCount(0);
@@ -104,7 +105,8 @@ test.describe("public discovery", () => {
     await expect(page.getByRole("heading", { name: "Alternatives to Supabase" })).toBeVisible();
     await expect(page.getByRole("link", { name: /Documentation/ })).toHaveAttribute("href", /supabase\.com\/docs/);
     // Pricing and license are shown separately, with sources.
-    await expect(page.getByTestId("trust-panel")).toContainText("Official links verified");
+    await expect(page.getByTestId("trust-panel")).toContainText("Verification status");
+    await expect(page.getByTestId("trust-panel").getByTestId("trust-badge")).toBeVisible();
     await expect(page.getByRole("heading", { name: "Repository & health" })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Getting started with Supabase" })).toBeVisible();
   });

@@ -114,7 +114,7 @@ export function OssExplorer({ initial, categories }: { initial: RepoRow[]; categ
         <Stat label="Archived (flagged)" value={totals.archived.toLocaleString("en-US")} />
       </dl>
       <p className="mt-3 flex flex-wrap items-center gap-x-2 text-xs text-muted" aria-live="polite">
-        <Radio size={13} className={live ? "text-emerald-600" : "text-muted"} aria-hidden="true" />
+        <Radio size={13} className={live ? "text-ok" : "text-muted"} aria-hidden="true" />
         {live ? "Live: updates automatically as repositories refresh." : "Showing the cached snapshot — connecting for live updates…"}
         {status?.newestFetchedAt ? (
           <span>
@@ -234,7 +234,7 @@ function RepoTableRow({ row }: { row: Row }) {
   const days = health.daysSincePush;
   const warn = repo.archived ? "archived" : days !== null && days > 365 ? "stale" : null;
   return (
-    <tr className={cn("border-b border-line align-top last:border-0", warn && "bg-red-50/40")} data-testid="oss-row">
+    <tr className={cn("border-b border-line align-top last:border-0", warn && "bg-bad/5")} data-testid="oss-row">
       <td className="max-w-[360px] px-4 py-3">
         <Link href={`/tools/${row.slug}`} className="font-semibold hover:underline">
           {row.name}
@@ -261,11 +261,11 @@ function RepoTableRow({ row }: { row: Row }) {
             </a>
           ) : null}
           {warn === "archived" ? (
-            <span className="chip border-red-200 bg-red-50 text-red-800">
+            <span className="chip note-bad">
               <Archive size={11} aria-hidden="true" /> Archived
             </span>
           ) : warn === "stale" ? (
-            <span className="chip border-amber-200 bg-amber-50 text-amber-900">No push for over a year</span>
+            <span className="chip note-warn">No push for over a year</span>
           ) : null}
         </p>
       </td>

@@ -3,10 +3,11 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { CategoryIcon } from "@/components/icons";
-import { categoryMeta } from "@/components/tool-card";
+import { ToolCard, categoryMeta, type CategoryMeta } from "@/components/tool-card";
 import { ToolExplorer } from "@/components/tool-explorer";
 import { STACKS } from "@/data/stacks";
-import { getAllTools, getCategories, getCategory, getSlugs } from "@/lib/catalog";
+import { getAllTools, getCategories, getCategory, getSlugs, type ToolCardData } from "@/lib/catalog";
+import { toolFacts } from "@/lib/facts";
 
 export async function generateStaticParams() {
   const { categories } = await getSlugs();
@@ -28,35 +29,42 @@ export async function generateMetadata({ params }: PageProps<"/category/[slug]">
   };
 }
 
+const stars = (t: ToolCardData) => t.repo?.stars ?? 0;
+
 export default async function CategoryPage({ params }: PageProps<"/category/[slug]">) {
   const { slug } = await params;
   const [categories, tools] = await Promise.all([getCategories(), getAllTools()]);
   const category = categories.find((c) => c.slug === slug);
   if (!category) notFound();
 
+  const meta = categoryMeta(categories);
   const inCategory = tools.filter((t) => t.categories.includes(slug));
-  const stacksUsing = STACKS.filter((s) =>
-    s.layers.some((l) => inCategory.some((t) => t.slug === l.tool)),
-  ).slice(0, 4);
+  const byPopularity = [...inCategory].sort((a, b) => Number(b.featured) - Number(a.featured) || stars(b) - stars(a) || a.name.localeCompare(b.name));
+  const popular = byPopularity.slice(0, 4);
+  const shown = new Set(popular.map((t) => t.slug));
+  const beginner = byPopularity.filter((t) => t.beginnerFriendly && !shown.has(t.slug)).slice(0, 4);
+  beginner.forEach((t) => shown.add(t.slug));
+  // Open-source options people pick instead of the best-known (often paid) tools.
+  const alternatives = byPopularity.filter((t) => t.licenseType === "open_source" && !shown.has(t.slug) && !t.repo?.archived).slice(0, 4);
+  const stacksUsing = STACKS.filter((s) => s.layers.some((l) => inCategory.some((t) => t.slug === l.tool))).slice(0, 4);
 
   return (
     <>
-      <section className="border-b border-line">
+      <section className="border-b border-line" style={{ ["--accent" as string]: category.accent }}>
+        <div className="h-0.5" style={{ background: category.accent }} aria-hidden="true" />
         <div className="mx-auto max-w-[1440px] px-4 pb-10 pt-12 sm:px-8 xl:px-12">
           <nav aria-label="Breadcrumb" className="label text-muted">
             <Link href="/" className="hover:text-text">Home</Link> / <Link href="/explore" className="hover:text-text">Categories</Link> /{" "}
             <span className="text-text">{category.name}</span>
           </nav>
           <div className="mt-5 flex items-center gap-4">
-            <span className="flex h-14 w-14 items-center justify-center rounded-md text-[#0b0b10]" style={{ background: category.accent }}>
+            <span className="accent-tile h-14 w-14 rounded-xl">
               <CategoryIcon name={category.icon} size={26} />
             </span>
             <h1 className="font-display text-4xl font-bold tracking-tight sm:text-6xl">{category.name}</h1>
           </div>
           <p className="mt-5 max-w-3xl text-lg leading-relaxed text-muted">{category.intro}</p>
-          <p className="label mt-5" style={{ color: category.accent }}>
-            {inCategory.length} tools
-          </p>
+          <p className="label accent-text mt-5">{inCategory.length} tools</p>
         </div>
       </section>
 
@@ -64,11 +72,26 @@ export default async function CategoryPage({ params }: PageProps<"/category/[slu
         <Suspense fallback={<p className="label text-muted">Loading tools…</p>}>
           <ToolExplorer
             tools={inCategory}
-            categories={categoryMeta(categories)}
+            categories={meta}
+            focusCategory={slug}
+            facts={toolFacts(inCategory)}
             placeholder={`Search ${category.name.toLowerCase()} tools...`}
             label={`${category.name} tools`}
+            highlights={
+              <>
+                <Rail title="Popular" eyebrow="Most used" tools={popular} meta={meta} slug={slug} />
+                <Rail title="Recommended for beginners" eyebrow="Start here" tools={beginner} meta={meta} slug={slug} />
+                <h2 className="border-t border-line pt-10 font-display text-2xl font-bold">All {category.name.toLowerCase()} tools</h2>
+              </>
+            }
           />
         </Suspense>
+
+        {alternatives.length ? (
+          <div className="mt-16">
+            <Rail title="Open-source alternatives" eyebrow="Read the source" tools={alternatives} meta={meta} slug={slug} />
+          </div>
+        ) : null}
 
         {stacksUsing.length ? (
           <aside className="panel mt-16 p-6 sm:p-8" aria-label="Recommended stacks">
@@ -87,5 +110,22 @@ export default async function CategoryPage({ params }: PageProps<"/category/[slu
         ) : null}
       </div>
     </>
+  );
+}
+
+function Rail({ title, eyebrow, tools, meta, slug }: { title: string; eyebrow: string; tools: ToolCardData[]; meta: CategoryMeta; slug: string }) {
+  if (!tools.length) return null;
+  return (
+    <section aria-label={title}>
+      <p className="label text-muted">{eyebrow}</p>
+      <h2 className="mt-1 font-display text-2xl font-bold">{title}</h2>
+      <ul className="mt-5 grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
+        {tools.map((t) => (
+          <li key={t.slug}>
+            <ToolCard tool={t} categories={meta} focusCategory={slug} />
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }

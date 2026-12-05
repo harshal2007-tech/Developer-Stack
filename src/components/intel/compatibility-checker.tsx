@@ -84,15 +84,15 @@ export function CompatibilityChecker({ tools, presets }: { tools: SlimTool[]; pr
                   {report.overlaps.map((o) => (
                     <li
                       key={o.role}
-                      className={cn("rounded-lg border p-5", o.explained ? "border-emerald-200 bg-emerald-50/60" : "border-amber-200 bg-amber-50/70")}
+                      className={cn("rounded-lg border p-5", o.explained ? "note-ok" : "note-warn")}
                       data-testid="compat-overlap"
                     >
-                      <p className="flex items-center gap-2 font-semibold text-[#0f1115]">
+                      <p className="flex items-center gap-2 font-semibold text-text">
                         {o.explained ? <Check size={16} aria-hidden="true" /> : <TriangleAlert size={16} aria-hidden="true" />}
                         {ROLES[o.role].label}: {o.tools.map(name).join(", ")}
                       </p>
                       {o.explainedBy.length ? (
-                        <p className="mt-2 text-sm text-[#374151]">
+                        <p className="mt-2 text-sm text-muted">
                           {o.explained ? "This combination is documented: " : "Partly documented: "}
                           {o.explainedBy.map((i, n) => (
                             <span key={i.url}>
@@ -107,10 +107,10 @@ export function CompatibilityChecker({ tools, presets }: { tools: SlimTool[]; pr
                             : null}
                         </p>
                       ) : (
-                        <p className="mt-2 text-sm text-[#374151]">These tools do the same job. Keep one, or make sure using both is intentional.</p>
+                        <p className="mt-2 text-sm text-muted">These tools do the same job. Keep one, or make sure using both is intentional.</p>
                       )}
                       {o.notes.length ? (
-                        <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-[#4b5563]">
+                        <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-muted">
                           {o.notes.map((n) => (
                             <li key={n}>{n}</li>
                           ))}
@@ -228,9 +228,9 @@ export function CompatibilityChecker({ tools, presets }: { tools: SlimTool[]; pr
 
 function Summary({ label, value, tone }: { label: string; value: number; tone: "good" | "warn" | "neutral" }) {
   return (
-    <div className={cn("rounded-lg border px-5 py-4", tone === "good" ? "border-emerald-200 bg-emerald-50/60" : tone === "warn" ? "border-amber-200 bg-amber-50/70" : "border-line bg-surface")}>
-      <dt className={cn("label text-[0.625rem]", tone === "neutral" ? "text-muted" : "text-[#374151]")}>{label}</dt>
-      <dd className={cn("mt-1 font-display text-3xl font-bold", tone === "neutral" ? "" : "text-[#0f1115]")}>{value}</dd>
+    <div className={cn("rounded-lg border px-5 py-4", tone === "good" ? "note-ok" : tone === "warn" ? "note-warn" : "border-line bg-surface")}>
+      <dt className={cn("label text-[0.625rem]", tone === "neutral" ? "text-muted" : "text-muted")}>{label}</dt>
+      <dd className={cn("mt-1 font-display text-3xl font-bold", tone === "neutral" ? "" : "text-text")}>{value}</dd>
     </div>
   );
 }
@@ -263,11 +263,11 @@ function Matrix({ selected, name, report }: { selected: string[]; name: (s: stri
                 return (
                   <td key={col} className="p-2">
                     {p?.status === "documented" ? (
-                      <span className="flex items-center gap-1 text-emerald-700" title={p.integration!.summary}>
+                      <span className="flex items-center gap-1 text-ok" title={p.integration!.summary}>
                         <Check size={15} aria-hidden="true" /> <span className="sr-only">Documented integration</span>
                       </span>
                     ) : p?.status === "overlap" ? (
-                      <span className="flex items-center gap-1 text-amber-700" title={`Both are ${p.sharedRoles.map((r) => ROLES[r].label).join(", ")}`}>
+                      <span className="flex items-center gap-1 text-warn" title={`Both are ${p.sharedRoles.map((r) => ROLES[r].label).join(", ")}`}>
                         <TriangleAlert size={15} aria-hidden="true" /> <span className="sr-only">Overlapping role</span>
                       </span>
                     ) : (
@@ -284,10 +284,10 @@ function Matrix({ selected, name, report }: { selected: string[]; name: (s: stri
       </table>
       <p className="mt-2 flex flex-wrap gap-4 text-xs text-muted">
         <span className="flex items-center gap-1">
-          <Check size={13} className="text-emerald-700" aria-hidden="true" /> Documented integration
+          <Check size={13} className="text-ok" aria-hidden="true" /> Documented integration
         </span>
         <span className="flex items-center gap-1">
-          <TriangleAlert size={13} className="text-amber-700" aria-hidden="true" /> Same role
+          <TriangleAlert size={13} className="text-warn" aria-hidden="true" /> Same role
         </span>
         <span className="flex items-center gap-1">
           <CircleMinus size={13} aria-hidden="true" /> No documented integration

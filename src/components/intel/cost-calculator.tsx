@@ -123,9 +123,9 @@ export function CostCalculator({ tools, presets }: { tools: SlimTool[]; presets:
               ) : null}
 
               <div className="mt-3 flex flex-wrap gap-1.5">
-                {l.usage ? <span className="chip border-amber-200 bg-amber-50 text-amber-900">+ usage charges</span> : null}
+                {l.usage ? <span className="chip note-warn">+ usage charges</span> : null}
                 {l.kb && "plan" in l && l.plan?.annual ? <span className="chip">Billed annually</span> : null}
-                {l.kb?.confidence === "partial" ? <span className="chip border-amber-200 bg-amber-50 text-amber-900">Some figures not shown by vendor</span> : null}
+                {l.kb?.confidence === "partial" ? <span className="chip note-warn">Some figures not shown by vendor</span> : null}
               </div>
               {l.kb && "plan" in l && l.plan?.note ? <p className="mt-2 text-sm text-muted">{l.plan.note}</p> : null}
               {l.kb?.caveat ? <p className="mt-1 text-sm text-muted">{l.kb.caveat}</p> : null}

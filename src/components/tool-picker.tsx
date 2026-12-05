@@ -94,7 +94,7 @@ export function ToolPicker({
             const tool = bySlug.get(slug);
             return (
               <span key={slug} className="flex items-center gap-1.5 rounded-full border border-line-strong bg-surface-2 py-1 pl-2.5 pr-1 text-sm">
-                <span className="h-2 w-2 rounded-full" style={{ background: tool?.accent ?? "#8B6CFF" }} aria-hidden="true" />
+                <span className="h-2 w-2 rounded-full" style={{ background: tool?.accent ?? "#94A3B8" }} aria-hidden="true" />
                 {tool?.name ?? slug}
                 <button
                   type="button"

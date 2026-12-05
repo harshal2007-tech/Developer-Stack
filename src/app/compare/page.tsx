@@ -209,7 +209,7 @@ function CompareTable({ tools }: { tools: ToolDetail[] }) {
               {tools.map((t) => (
                 <th key={t.slug} scope="col" className="p-4 text-left align-top">
                   <div className="flex items-center gap-3">
-                    <ToolLogo name={t.name} logoUrl={t.logoUrl} accent={t.categoryDetails[0]?.accent ?? "#8B6CFF"} size={40} />
+                    <ToolLogo name={t.name} logoUrl={t.logoUrl} accent={t.categoryDetails[0]?.accent ?? "#94A3B8"} size={40} />
                     <div className="min-w-0">
                       <Link href={`/tools/${t.slug}`} className="block truncate font-display text-lg font-bold hover:underline">
                         {t.name}
@@ -277,7 +277,7 @@ function CompareTable({ tools }: { tools: ToolDetail[] }) {
 function YesNo({ value }: { value: boolean }) {
   return value ? (
     <span className="flex items-center gap-1.5">
-      <Check size={15} className="text-emerald-700" aria-hidden="true" /> Yes
+      <Check size={15} className="text-ok" aria-hidden="true" /> Yes
     </span>
   ) : (
     <span className="flex items-center gap-1.5 text-muted">

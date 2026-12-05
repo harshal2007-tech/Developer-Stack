@@ -101,7 +101,7 @@ export function ArchitectureVisualizer({ tools, presets }: { tools: SlimTool[]; 
       canvas.width = W * scale;
       canvas.height = height * scale;
       const ctx = canvas.getContext("2d")!;
-      ctx.fillStyle = "#ffffff";
+      ctx.fillStyle = "#141619";
       ctx.fillRect(0, 0, canvas.width, canvas.height);
       ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
       URL.revokeObjectURL(url);
@@ -144,7 +144,7 @@ export function ArchitectureVisualizer({ tools, presets }: { tools: SlimTool[]; 
             </button>
           </div>
 
-          <div className="overflow-x-auto rounded-lg border border-line bg-white p-2">
+          <div className="overflow-x-auto rounded-lg border border-line bg-[#141619] p-2">
             <svg
               ref={svgRef}
               viewBox={`0 0 ${W} ${height}`}
@@ -164,14 +164,14 @@ export function ArchitectureVisualizer({ tools, presets }: { tools: SlimTool[]; 
               </desc>
               <defs>
                 <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-                  <path d="M 0 0 L 10 5 L 0 10 z" fill="#0f1115" />
+                  <path d="M 0 0 L 10 5 L 0 10 z" fill="#9ba2ad" />
                 </marker>
               </defs>
-              <rect width={W} height={height} fill="#ffffff" />
+              <rect width={W} height={height} fill="#141619" />
 
               <g>
-                <rect x={MAIN_X + MAIN_W / 2 - 140} y={24} width={280} height={44} rx={22} fill="#0f1115" />
-                <text x={MAIN_X + MAIN_W / 2} y={51} textAnchor="middle" fill="#ffffff" fontSize={15} fontWeight={600}>
+                <rect x={MAIN_X + MAIN_W / 2 - 140} y={24} width={280} height={44} rx={22} fill="#eceef1" />
+                <text x={MAIN_X + MAIN_W / 2} y={51} textAnchor="middle" fill="#0c0d0f" fontSize={15} fontWeight={600}>
                   Users · browser or mobile app
                 </text>
               </g>
@@ -192,7 +192,7 @@ export function ArchitectureVisualizer({ tools, presets }: { tools: SlimTool[]; 
                   <text
                     x={MAIN_X + MAIN_W - 80}
                     y={(ops.y + main[main.length - 1].y + main[main.length - 1].h) / 2 + 4}
-                    fill="#6b7280"
+                    fill="#9ba2ad"
                     fontSize={11}
                   >
                     deploys · tests · monitors
@@ -210,14 +210,14 @@ export function ArchitectureVisualizer({ tools, presets }: { tools: SlimTool[]; 
                       width={b.w}
                       height={b.h}
                       rx={14}
-                      fill={b.tier === "operations" ? "#f6f7f9" : "#ffffff"}
-                      stroke="#d7dae0"
+                      fill={b.tier === "operations" ? "#1b1e22" : "#181b1f"}
+                      stroke="#363b43"
                       strokeDasharray={b.tier === "operations" ? "6 5" : undefined}
                     />
-                    <text x={b.x + 16} y={b.y + 26} fill="#0f1115" fontSize={13} fontWeight={700} letterSpacing="0.06em">
+                    <text x={b.x + 16} y={b.y + 26} fill="#eceef1" fontSize={13} fontWeight={700} letterSpacing="0.06em">
                       {tier.label.toUpperCase()}
                     </text>
-                    <text x={b.x + b.w - 16} y={b.y + 26} fill="#6b7280" fontSize={11} textAnchor="end">
+                    <text x={b.x + b.w - 16} y={b.y + 26} fill="#9ba2ad" fontSize={11} textAnchor="end">
                       {b.w > 400 ? tier.blurb : ""}
                     </text>
                     {b.chips.map((c) => (
@@ -256,5 +256,5 @@ export function ArchitectureVisualizer({ tools, presets }: { tools: SlimTool[]; 
 }
 
 function Arrow({ x1, y1, x2, y2, dashed }: { x1: number; y1: number; x2: number; y2: number; dashed?: boolean }) {
-  return <line x1={x1} y1={y1} x2={x2} y2={y2 - 2} stroke="#0f1115" strokeWidth={1.6} strokeDasharray={dashed ? "5 4" : undefined} markerEnd="url(#arrow)" />;
+  return <line x1={x1} y1={y1} x2={x2} y2={y2 - 2} stroke="#9ba2ad" strokeWidth={1.6} strokeDasharray={dashed ? "5 4" : undefined} markerEnd="url(#arrow)" />;
 }

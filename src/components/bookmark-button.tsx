@@ -79,8 +79,8 @@ export function BookmarkButton({
       aria-busy={isLoading}
       title={label}
       className={cn(
-        "flex h-9 w-9 shrink-0 items-center justify-center rounded bg-[#0b0b10] text-[#f5f4f8] transition hover:scale-105",
-        saved && "text-[#3df5a6]",
+        "flex h-9 w-9 shrink-0 items-center justify-center rounded border border-line bg-surface-2 text-text transition hover:border-line-strong",
+        saved && "text-terminal",
         error && "ring-2 ring-coral",
         className,
       )}

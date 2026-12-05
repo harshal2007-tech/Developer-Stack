@@ -25,6 +25,7 @@ import { ToolCard, categoryMeta } from "@/components/tool-card";
 import { ToolLogo } from "@/components/tool-logo";
 import { getCategories, getSlugs, getTool, type ToolDetail } from "@/lib/catalog";
 import { HEALTH_HELP, HEALTH_LABEL, HEALTH_TONE, repoHealth } from "@/lib/intel/health";
+import { TrustBadge } from "@/lib/trust";
 import { RelativeTime } from "@/lib/use-now";
 import {
   FREE_TO_START,
@@ -37,7 +38,6 @@ import {
   cn,
   compactNumber,
   displayHost,
-  formatDate,
   formatDay,
   licenseLabel,
   outboundHref,
@@ -77,7 +77,7 @@ export default async function ToolPage({ params }: PageProps<"/tools/[slug]">) {
 
   const meta = categoryMeta(categories);
   const primary = tool.categoryDetails[0];
-  const accent = primary?.accent ?? "#8B6CFF";
+  const accent = primary?.accent ?? "#94A3B8";
   const license = tool.license ?? licenseLabel(tool.licenseType, tool.kind);
   const freeToStart = FREE_TO_START.has(tool.pricingModel);
 
@@ -138,11 +138,11 @@ export default async function ToolPage({ params }: PageProps<"/tools/[slug]">) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
       <RecordView toolId={tool.id} />
 
-      <section style={{ background: accent }} className="text-[#0b0b10]">
+      <section className="border-b border-line" style={{ ["--accent" as string]: accent }}>
         <div className="mx-auto flex max-w-[1440px] flex-col gap-8 px-4 py-12 sm:px-8 lg:flex-row lg:items-center xl:px-12">
           <ToolLogo name={tool.name} logoUrl={tool.logoUrl} accent={accent} size={96} className="rounded-lg" />
           <div className="flex-1">
-            <nav aria-label="Breadcrumb" className="label text-[#0b0b10]/80">
+            <nav aria-label="Breadcrumb" className="label text-muted">
               <Link href="/explore" className="hover:underline">Tools</Link> /{" "}
               {primary ? (
                 <Link href={`/category/${primary.slug}`} className="hover:underline">
@@ -152,7 +152,7 @@ export default async function ToolPage({ params }: PageProps<"/tools/[slug]">) {
               / <span>{tool.name}</span>
             </nav>
             <h1 className="mt-2 font-display text-4xl font-bold tracking-tight sm:text-6xl">{tool.name}</h1>
-            <p className="mt-3 max-w-2xl text-lg">{tool.tagline}</p>
+            <p className="mt-3 max-w-2xl text-lg text-muted">{tool.tagline}</p>
             <ul className="mt-5 flex flex-wrap gap-2" aria-label="Pricing, license and type">
               <HeroChip>{PRICING_MODEL_LABEL[tool.pricingModel]}</HeroChip>
               <HeroChip>{license}</HeroChip>
@@ -169,19 +169,19 @@ export default async function ToolPage({ params }: PageProps<"/tools/[slug]">) {
               href={outboundHref(tool.officialUrl)}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn h-[52px] bg-[#0b0b10] text-[#f5f4f8] shadow-[5px_5px_0_rgb(11_11_16/0.25)] hover:-translate-x-px hover:-translate-y-px"
+              className="btn btn-primary h-[52px]"
               data-testid="visit-official"
             >
               Visit official website <ArrowUpRight size={16} aria-hidden="true" />
             </a>
-            <p className="text-center text-xs text-[#0b0b10]/75">Opens {displayHost(tool.officialUrl)} in a new tab</p>
-            <BookmarkButton toolId={tool.id} toolName={tool.name} variant="full" className="border-[#0b0b10] text-[#0b0b10] hover:bg-[#0b0b10]/10" />
-            <CollectionButton toolId={tool.id} toolName={tool.name} className="border-[#0b0b10] text-[#0b0b10] hover:bg-[#0b0b10]/10" />
+            <p className="text-center text-xs text-muted">Opens {displayHost(tool.officialUrl)} in a new tab</p>
+            <BookmarkButton toolId={tool.id} toolName={tool.name} variant="full" />
+            <CollectionButton toolId={tool.id} toolName={tool.name} />
             <div className="grid grid-cols-2 gap-3">
-              <Link href={`/compare?tools=${tool.slug}`} className="btn btn-ghost border-[#0b0b10] px-2 text-[#0b0b10] hover:bg-[#0b0b10]/10">
+              <Link href={`/compare?tools=${tool.slug}`} className="btn btn-ghost px-2">
                 <Columns3 size={15} aria-hidden="true" /> Compare
               </Link>
-              <Link href={`/alternatives?tool=${tool.slug}`} className="btn btn-ghost border-[#0b0b10] px-2 text-[#0b0b10] hover:bg-[#0b0b10]/10">
+              <Link href={`/alternatives?tool=${tool.slug}`} className="btn btn-ghost px-2">
                 <Shuffle size={15} aria-hidden="true" /> Similar
               </Link>
             </div>
@@ -190,7 +190,7 @@ export default async function ToolPage({ params }: PageProps<"/tools/[slug]">) {
       </section>
 
       {tool.statusNote || tool.repoDetail?.archived ? (
-        <div className="border-b border-red-200 bg-red-50 text-red-900" role="note">
+        <div className="border-b note-bad" role="note">
           <p className="mx-auto flex max-w-[1440px] items-start gap-3 px-4 py-4 text-sm sm:px-8 xl:px-12">
             <Archive size={18} className="mt-px shrink-0" aria-hidden="true" />
             <span>
@@ -299,7 +299,7 @@ export default async function ToolPage({ params }: PageProps<"/tools/[slug]">) {
 }
 
 function HeroChip({ children }: { children: ReactNode }) {
-  return <li className="label flex items-center gap-1 rounded-full bg-[#0b0b10]/10 px-3 py-1 text-[0.625rem] text-[#0b0b10]">{children}</li>;
+  return <li className="chip">{children}</li>;
 }
 
 /** Plain-language "how do I start" steps, derived only from verified catalog fields. */
@@ -482,8 +482,8 @@ function RepositorySection({ repo }: { repo: NonNullable<ToolDetail["repoDetail"
 function TrustPanel({ tool }: { tool: ToolDetail }) {
   const rows: { label: string; value: ReactNode }[] = [
     {
-      label: tool.verificationStatus === "verified" ? "Official links verified" : "Pending review",
-      value: formatDate(tool.lastVerifiedAt),
+      label: "Verification status",
+      value: <TrustBadge tool={{ ...tool, repo: tool.repoDetail ? { archived: tool.repoDetail.archived } : null }} withDate />,
     },
     {
       label: "Pricing source",
