@@ -12,6 +12,17 @@ function convexOrigins() {
 
 const convex = convexOrigins();
 
+// Public APIs the browser-side API playground may call (src/data/apis.ts).
+const playgroundApis = [
+  "https://api.github.com",
+  "https://registry.npmjs.org",
+  "https://pypi.org",
+  "https://api.osv.dev",
+  "https://api.deps.dev",
+  "https://jsonplaceholder.typicode.com",
+  "https://api.open-meteo.com",
+].join(" ");
+
 // Next.js inlines bootstrap scripts, so script-src needs 'unsafe-inline'
 // unless every page is rendered with a nonce. Everything else is locked down.
 const csp = [
@@ -20,7 +31,7 @@ const csp = [
   "style-src 'self' 'unsafe-inline'",
   `img-src 'self' data: blob: ${convex.http}`.trim(),
   "font-src 'self'",
-  `connect-src 'self' ${convex.http} ${convex.ws}${isDev ? " ws://localhost:* ws://127.0.0.1:*" : ""}`.trim(),
+  `connect-src 'self' ${convex.http} ${convex.ws} ${playgroundApis}${isDev ? " ws://localhost:* ws://127.0.0.1:*" : ""}`.trim(),
   "frame-ancestors 'none'",
   "base-uri 'self'",
   "form-action 'self'",

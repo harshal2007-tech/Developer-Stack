@@ -3,9 +3,9 @@
 import { useSyncExternalStore } from "react";
 import { cn } from "@/lib/utils";
 
-// A checklist whose ticks are kept in localStorage, so progress survives
-// reloads without an account. Read through useSyncExternalStore to avoid
-// hydration mismatches (the server always renders everything unticked).
+// Ticks are kept in localStorage, so progress survives reloads without an
+// account. Read through useSyncExternalStore to avoid hydration mismatches
+// (the server always renders everything unticked).
 
 const listeners = new Set<() => void>();
 function subscribe(cb: () => void) {
@@ -25,40 +25,48 @@ function read(key: string): string {
   }
 }
 
-export function Checklist({ storageKey, items }: { storageKey: string; items: string[] }) {
+/** A set of string ids persisted in localStorage under `das-checklist:<key>`. */
+export function useStoredSet(storageKey: string) {
   const key = `das-checklist:${storageKey}`;
   const raw = useSyncExternalStore(subscribe, () => read(key), () => "");
-  const done = new Set(raw ? raw.split("|").map(Number) : []);
-
-  function toggle(i: number) {
-    const next = new Set(done);
-    if (next.has(i)) next.delete(i);
-    else next.add(i);
+  const set = new Set(raw ? raw.split("|") : []);
+  const toggle = (id: string) => {
+    const next = new Set(set);
+    if (next.has(id)) next.delete(id);
+    else next.add(id);
     try {
       localStorage.setItem(key, [...next].join("|"));
     } catch {
       // Storage unavailable (private mode): ticks just won't persist.
     }
     listeners.forEach((l) => l());
-  }
+  };
+  return [set, toggle] as const;
+}
 
+export function Checklist({ storageKey, items }: { storageKey: string; items: string[] }) {
+  const [done, toggle] = useStoredSet(storageKey);
+  const count = items.filter((_, i) => done.has(String(i))).length;
   return (
     <div>
       <p className="label text-[0.625rem] text-muted" aria-live="polite">
-        {done.size} of {items.length} done
+        {count} of {items.length} done
       </p>
       <ol className="mt-3 space-y-2">
-        {items.map((item, i) => (
-          <li key={item}>
-            <label className={cn("flex cursor-pointer items-start gap-3 rounded-lg border border-line p-3 hover:border-line-strong", done.has(i) && "bg-surface-2")}>
-              <input type="checkbox" checked={done.has(i)} onChange={() => toggle(i)} className="mt-0.5 h-4 w-4 shrink-0 accent-[var(--cta)]" />
-              <span className={cn("text-[0.9375rem]", done.has(i) && "text-muted line-through")}>
-                <span className="label mr-2 text-[0.625rem] text-muted">{String(i + 1).padStart(2, "0")}</span>
-                {item}
-              </span>
-            </label>
-          </li>
-        ))}
+        {items.map((item, i) => {
+          const checked = done.has(String(i));
+          return (
+            <li key={item}>
+              <label className={cn("flex cursor-pointer items-start gap-3 rounded-lg border border-line p-3 hover:border-line-strong", checked && "bg-surface-2")}>
+                <input type="checkbox" checked={checked} onChange={() => toggle(String(i))} className="mt-0.5 h-4 w-4 shrink-0 accent-[var(--cta)]" />
+                <span className={cn("text-[0.9375rem]", checked && "text-muted line-through")}>
+                  <span className="label mr-2 text-[0.625rem] text-muted">{String(i + 1).padStart(2, "0")}</span>
+                  {item}
+                </span>
+              </label>
+            </li>
+          );
+        })}
       </ol>
     </div>
   );

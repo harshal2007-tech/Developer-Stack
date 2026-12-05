@@ -3,7 +3,7 @@ import { convexAuthNextjsProxy, nextjsProxyRedirect } from "@/lib/convexAuth";
 // Pages that need a signed-in user. Admin *authorization* is enforced inside
 // every Convex admin function; this only avoids rendering private pages for
 // signed-out visitors.
-const PROTECTED = ["/bookmarks", "/history", "/profile", "/settings", "/admin"];
+const PROTECTED = ["/bookmarks", "/history", "/profile", "/settings", "/admin", "/collections"];
 const AUTH_PAGES = ["/signin", "/signup"];
 
 export default convexAuthNextjsProxy(async (request, { isAuthenticated }) => {
