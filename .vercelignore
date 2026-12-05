@@ -7,5 +7,6 @@ playwright-report
 test-results
 design
 tests
+.cache
 node_modules
 .next

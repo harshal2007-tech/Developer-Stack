@@ -57,6 +57,7 @@ export const PRICING: VendorPricing[] = [
       },
       { name: "Enterprise", monthlyUsd: null, unit: "flat" },
     ],
+    caveat: "Vercel's terms (vercel.com/legal/terms) limit the Hobby plan to personal or non-commercial use.",
   },
   {
     slug: "netlify",

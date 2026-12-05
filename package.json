@@ -13,6 +13,7 @@
         "typecheck": "next typegen && tsc --noEmit && tsc -p convex --noEmit",
         "seed": "convex run seed:run",
         "verify:catalog": "tsx scripts/verify-catalog.mts",
+    "verify:knowledge": "tsx scripts/verify-knowledge.mts",
         "test:e2e": "playwright test"
     },
     "dependencies": {
