@@ -15,14 +15,22 @@ test.describe("mobile", () => {
   test("filters toggle on small screens", async ({ page }) => {
     await page.goto("/category/frontend");
     await page.getByRole("button", { name: /Filters/ }).click();
-    await page.locator("#mobile-filters").getByRole("checkbox", { name: "Free", exact: true }).check();
-    await expect(page).toHaveURL(/filters=free/);
+    await page.locator("#mobile-filters").getByRole("checkbox", { name: "Free forever", exact: true }).check();
+    await expect(page).toHaveURL(/price=free_forever/);
     const cards = page.getByTestId("tool-card");
     expect(await cards.count()).toBeGreaterThan(0);
   });
 
+  test("search button opens the command palette", async ({ page }) => {
+    await page.goto("/");
+    await page.getByRole("button", { name: "Search", exact: true }).click();
+    await expect(page.getByTestId("command-palette")).toBeVisible();
+    await page.getByTestId("palette-input").fill("supabase");
+    await expect(page.getByTestId("palette-option").first()).toContainText("Supabase");
+  });
+
   test("no horizontal overflow on key pages", async ({ page }) => {
-    for (const path of ["/", "/explore", "/tools/clerk", "/stack-builder?type=saas"]) {
+    for (const path of ["/", "/explore", "/tools/clerk", "/stack-builder?type=saas", "/open-source", "/compare?tools=supabase,firebase", "/intelligence"]) {
       await page.goto(path);
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
       expect(overflow, path).toBeLessThanOrEqual(1);

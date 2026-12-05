@@ -48,10 +48,33 @@ test.describe("public discovery", () => {
 
     await page.getByTestId("tool-search").fill("");
     await page.getByRole("checkbox", { name: "Open source" }).check();
-    await expect(page).toHaveURL(/filters=open-source/);
+    await expect(page).toHaveURL(/license=open_source/);
     const openSource = await page.getByTestId("tool-card").count();
     expect(openSource).toBeLessThan(total);
     await expect(page.getByRole("heading", { name: "Firebase" })).toHaveCount(0);
+  });
+
+  test("free, paid and open source segments split the catalog", async ({ page }) => {
+    await page.goto("/category/database");
+    const total = await page.getByTestId("tool-card").count();
+    await page.getByTestId("segment-free").click();
+    await expect(page).toHaveURL(/view=free/);
+    await expect(page.getByTestId("segment-free")).toHaveAttribute("aria-pressed", "true");
+    await expect(page.getByTestId("pricing-chip").first()).toHaveText("Free forever");
+    await page.getByTestId("segment-paid").click();
+    await expect(page).toHaveURL(/view=paid/);
+    await expect(page.getByTestId("pricing-chip").filter({ hasText: "Free forever" })).toHaveCount(0);
+    // Open source combines with pricing: paid + open source = open-core tools.
+    await page.getByTestId("segment-oss").click();
+    await expect(page).toHaveURL(/oss=1/);
+    await expect(page.getByTestId("license-chip").filter({ hasText: "Commercial license" })).toHaveCount(0);
+    expect(await page.getByTestId("tool-card").count()).toBeLessThan(total);
+  });
+
+  test("legacy filter URLs still work", async ({ page }) => {
+    await page.goto("/explore?filters=open-source");
+    await expect(page.getByTestId("segment-oss")).toHaveAttribute("aria-pressed", "true");
+    await expect(page.getByTestId("license-chip").filter({ hasText: "Commercial license" })).toHaveCount(0);
   });
 
   test("explore shows an empty state and can reset", async ({ page }) => {
@@ -80,6 +103,10 @@ test.describe("public discovery", () => {
     await expect(page.getByRole("heading", { name: "Limitations" })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Alternatives to Supabase" })).toBeVisible();
     await expect(page.getByRole("link", { name: /Documentation/ })).toHaveAttribute("href", /supabase\.com\/docs/);
+    // Pricing and license are shown separately, with sources.
+    await expect(page.getByTestId("trust-panel")).toContainText("Official links verified");
+    await expect(page.getByRole("heading", { name: "Repository & health" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Getting started with Supabase" })).toBeVisible();
   });
 
   test("tool card buttons open the official site and detail page", async ({ page, context }) => {
@@ -108,6 +135,20 @@ test.describe("public discovery", () => {
 
     await page.getByTestId("stack-option-ai-chatbot").click();
     await expect(page.getByRole("heading", { name: "AI chatbot or assistant" })).toBeVisible();
+  });
+
+  test("stack architect adapts layers to requirements", async ({ page }) => {
+    await page.goto("/stack-builder?type=saas");
+    await expect(page.getByTestId("stack-layer").filter({ hasText: "Authentication" })).toContainText("Clerk");
+    await page.getByRole("button", { name: "Prefer open source" }).click();
+    await expect(page).toHaveURL(/oss=1/);
+    const auth = page.getByTestId("stack-layer").filter({ hasText: "Authentication" });
+    await expect(auth).toContainText("Adapted");
+    // The layer's chosen tool (the bold link, not an alternative) is no longer Clerk.
+    await expect(auth.locator("a.font-display")).not.toHaveText("Clerk");
+    // Payments can't be swapped for an open-source processor, and says why.
+    await expect(page.getByTestId("stack-layer").filter({ hasText: "Payments" })).toContainText("licensed payment processor");
+    await expect(page.getByRole("link", { name: "Generate blueprint" })).toHaveAttribute("href", /\/blueprint\?tools=/);
   });
 
   test("header categories menu navigates", async ({ page }) => {
