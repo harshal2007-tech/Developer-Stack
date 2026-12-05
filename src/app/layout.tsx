@@ -21,7 +21,16 @@ export const metadata: Metadata = {
   },
   description: SITE.description,
   applicationName: SITE.name,
-  keywords: ["developer tools", "AI agents", "tech stack", "backend", "database", "deployment", "AI coding tools"],
+  keywords: [
+    "developer tools",
+    "open source",
+    "AI models",
+    "MCP servers",
+    "tech stack",
+    "stack architect",
+    "compare developer tools",
+    "AI coding tools",
+  ],
   openGraph: {
     type: "website",
     siteName: SITE.name,
@@ -34,7 +43,10 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0b0b10",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#0b0b10" },
+  ],
   width: "device-width",
   initialScale: 1,
 };
@@ -50,7 +62,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
   }));
 
   return (
-    <html lang="en" data-theme="dark" className={`${inter.variable} ${spaceGrotesk.variable} ${jetbrains.variable}`} suppressHydrationWarning>
+    <html lang="en" data-theme="light" className={`${inter.variable} ${spaceGrotesk.variable} ${jetbrains.variable}`} suppressHydrationWarning>
       <head>
         {/* Constant script (no user input) that sets the theme before first paint. */}
         <script dangerouslySetInnerHTML={{ __html: themeBootScript }} />
@@ -77,7 +89,7 @@ function ShellFallback() {
   return (
     <div className="flex min-h-dvh flex-col">
       <div className="flex h-[72px] items-center gap-2.5 border-b border-line px-4 sm:px-8 xl:px-12">
-        <span className="flex h-[34px] w-[34px] items-center justify-center rounded-md bg-terminal font-mono text-sm font-bold text-[#0b0b10]">
+        <span className="flex h-[34px] w-[34px] items-center justify-center rounded-md bg-terminal font-mono text-sm font-bold text-ink">
           &gt;_
         </span>
         <span className="font-display text-lg font-bold tracking-wide">DEVELOPER AI STACK</span>

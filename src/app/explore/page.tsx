@@ -7,7 +7,7 @@ import { getAllTools, getCategories } from "@/lib/catalog";
 export const metadata: Metadata = {
   title: "Explore all developer tools",
   description:
-    "Search and filter every verified developer tool, platform and AI agent by category, pricing, open source and beginner friendliness.",
+    "Search and filter every verified developer tool, open-source project, AI model and MCP server by category, pricing model, license and hosting.",
   alternates: { canonical: "/explore" },
 };
 
@@ -18,7 +18,8 @@ export default async function ExplorePage() {
       <p className="label text-muted">Home / Explore</p>
       <h1 className="mt-3 font-display text-4xl font-bold tracking-tight sm:text-6xl">Explore all tools</h1>
       <p className="mt-4 max-w-2xl text-lg text-muted">
-        {tools.length} verified tools across {categories.length} categories. Search by name, feature or use case, and narrow down with filters.
+        {tools.length} verified tools across {categories.length} categories. Search by name, feature or use case, then narrow down by pricing, license, type and
+        hosting.
       </p>
       <div className="mt-10">
         <Suspense fallback={<p className="label text-muted">Loading tools…</p>}>

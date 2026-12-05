@@ -9,7 +9,7 @@ export const THEME_KEY = "das-theme";
 
 export function applyTheme(pref: ThemePref) {
   const resolved =
-    pref === "system" ? (window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark") : pref;
+    pref === "system" ? (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : pref;
   document.documentElement.dataset.theme = resolved;
   try {
     localStorage.setItem(THEME_KEY, pref);
@@ -18,8 +18,11 @@ export function applyTheme(pref: ThemePref) {
   }
 }
 
-/** Runs before paint (inlined in <head>) to avoid a flash of the wrong theme. */
-export const themeBootScript = `(function(){try{var p=localStorage.getItem("${THEME_KEY}")||"dark";var r=p==="system"?(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"):p;document.documentElement.dataset.theme=r==="light"?"light":"dark";}catch(e){}})();`;
+/**
+ * Runs before paint (inlined in <head>) to avoid a flash of the wrong theme.
+ * The default is the white theme; dark is opt-in from Settings.
+ */
+export const themeBootScript = `(function(){try{var p=localStorage.getItem("${THEME_KEY}")||"light";var r=p==="system"?(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):p;document.documentElement.dataset.theme=r==="dark"?"dark":"light";}catch(e){}})();`;
 
 /** Applies the signed-in user's saved theme preference. */
 export function ThemeSync() {

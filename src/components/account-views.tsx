@@ -235,7 +235,7 @@ export function SettingsView() {
         <h2 className="font-display text-xl font-bold">Appearance</h2>
         <p className="mt-1 text-sm text-muted">Choose how Developer AI Stack looks on this and your other devices.</p>
         <div className="mt-5 grid grid-cols-3 gap-3" role="radiogroup" aria-label="Theme">
-          {(["dark", "light", "system"] as ThemePref[]).map((t) => (
+          {(["light", "dark", "system"] as ThemePref[]).map((t) => (
             <button
               key={t}
               type="button"

@@ -1,6 +1,8 @@
+import { Archive, GitFork, Star } from "lucide-react";
 import Link from "next/link";
 import type { ToolCardData } from "@/lib/catalog";
-import { PRICING_LABEL, cn, outboundHref } from "@/lib/utils";
+import { RelativeTime } from "@/lib/use-now";
+import { PRICING_MODEL_LABEL, cn, compactNumber, licenseLabel, outboundHref } from "@/lib/utils";
 import { BookmarkButton } from "./bookmark-button";
 import { ToolLogo } from "./tool-logo";
 
@@ -22,10 +24,11 @@ export function ToolCard({
     .map((c) => categories[c]?.shortName ?? c)
     .join(" · ");
 
-  const chips: string[] = [PRICING_LABEL[tool.pricing]];
-  if (tool.openSource) chips.push("Open source");
-  if (tool.beginnerFriendly) chips.push("Beginner");
-  if (tool.aiPowered) chips.push("AI");
+  // An SPDX id is more useful than "Open source" when we have it.
+  const licenseChip =
+    tool.licenseType === "open_source" && tool.license && tool.license.length <= 16
+      ? tool.license
+      : licenseLabel(tool.licenseType, tool.kind);
 
   return (
     <article
@@ -47,13 +50,49 @@ export function ToolCard({
       </header>
       <div className="flex flex-1 flex-col gap-3 p-[1.125rem]">
         <p className="text-sm leading-relaxed text-paper-ink">{tool.tagline}</p>
-        <ul className="flex flex-wrap gap-1.5" aria-label="Attributes">
-          {chips.map((chip) => (
-            <li key={chip} className="label rounded-[3px] border border-paper-muted px-2 py-1 text-[0.625rem] text-paper-ink">
-              {chip}
-            </li>
-          ))}
+        <ul className="flex flex-wrap gap-1.5" aria-label="Pricing and license">
+          <li className="chip" data-testid="pricing-chip">
+            {PRICING_MODEL_LABEL[tool.pricingModel]}
+          </li>
+          <li
+            className={cn(
+              "chip",
+              tool.licenseType === "open_source" && "border-emerald-600/30 bg-emerald-50 text-emerald-800",
+              tool.licenseType === "source_available" && "border-amber-600/30 bg-amber-50 text-amber-900",
+            )}
+            data-testid="license-chip"
+            title={tool.license ?? undefined}
+          >
+            {licenseChip}
+          </li>
+          {tool.beginnerFriendly ? <li className="chip">Beginner</li> : null}
+          {tool.aiPowered ? <li className="chip">AI</li> : null}
         </ul>
+        {tool.repo ? (
+          <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-paper-muted">
+            <span className="flex items-center gap-1" title={`${tool.repo.stars.toLocaleString("en-US")} GitHub stars`}>
+              <Star size={12} aria-hidden="true" />
+              <span className="sr-only">GitHub stars:</span>
+              {compactNumber(tool.repo.stars)}
+            </span>
+            <span className="flex items-center gap-1" title="Forks">
+              <GitFork size={12} aria-hidden="true" />
+              <span className="sr-only">Forks:</span>
+              {compactNumber(tool.repo.forks)}
+            </span>
+            {tool.repo.pushedAt ? (
+              <span>
+                <RelativeTime ms={tool.repo.pushedAt} prefix="Updated " />
+              </span>
+            ) : null}
+          </p>
+        ) : null}
+        {tool.repo?.archived || tool.statusNote ? (
+          <p className="flex items-start gap-1.5 rounded-md bg-red-50 px-2.5 py-1.5 text-xs font-medium text-red-800" role="note">
+            <Archive size={13} className="mt-px shrink-0" aria-hidden="true" />
+            {tool.repo?.archived ? "Archived on GitHub" : "Status notice"}
+          </p>
+        ) : null}
         <div className="mt-auto border-t border-paper-line pt-3">
           <p className="label text-[0.625rem] text-paper-muted">Best for</p>
           <p className="mt-1 text-sm font-semibold text-paper-ink">{tool.bestFor}</p>
@@ -63,14 +102,14 @@ export function ToolCard({
             href={outboundHref(tool.officialUrl)}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn h-10 flex-1 bg-[#0b0b10] px-3 text-[0.6875rem] text-[#f5f4f8] hover:bg-[#1d1d28]"
+            className="btn h-10 flex-1 bg-[#0f1115] px-3 text-[0.6875rem] text-white hover:bg-[#262a33]"
             aria-label={`Visit the official ${tool.name} website (opens in a new tab)`}
           >
             Visit site ↗
           </a>
           <Link
             href={`/tools/${tool.slug}`}
-            className="btn h-10 flex-1 border-[1.5px] border-[#0b0b10] px-3 text-[0.6875rem] text-[#0b0b10] hover:bg-[#0b0b10]/5"
+            className="btn h-10 flex-1 border border-[#0f1115] px-3 text-[0.6875rem] text-[#0f1115] hover:bg-[#0f1115]/5"
           >
             Learn more
           </Link>

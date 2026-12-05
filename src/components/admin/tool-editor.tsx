@@ -6,9 +6,19 @@ import { useState, type FormEvent } from "react";
 import { api } from "../../../convex/_generated/api";
 import type { Id } from "../../../convex/_generated/dataModel";
 import { refreshCatalog } from "@/app/admin/actions";
+import {
+  HOSTING_LABEL,
+  KIND_LABEL,
+  LICENSE_TYPE_LABEL,
+  PRICING_MODEL_HELP,
+  PRICING_MODEL_LABEL,
+  type Hosting,
+  type LicenseType,
+  type PricingModel,
+  type ToolKind,
+} from "@/lib/utils";
 import { ToolLogo } from "../tool-logo";
 
-type Pricing = "free" | "freemium" | "paid";
 type FormState = {
   slug: string;
   name: string;
@@ -18,8 +28,16 @@ type FormState = {
   docsUrl: string;
   githubUrl: string;
   categories: string[];
-  pricing: Pricing;
-  openSource: boolean;
+  pricingModel: PricingModel;
+  pricingNote: string;
+  pricingUrl: string;
+  licenseType: LicenseType;
+  license: string;
+  licenseNote: string;
+  repo: string;
+  kind: ToolKind | "";
+  hosting: Hosting | "";
+  statusNote: string;
   beginnerFriendly: boolean;
   aiPowered: boolean;
   bestFor: string;
@@ -42,8 +60,16 @@ const EMPTY: FormState = {
   docsUrl: "",
   githubUrl: "",
   categories: [],
-  pricing: "freemium",
-  openSource: false,
+  pricingModel: "freemium",
+  pricingNote: "",
+  pricingUrl: "",
+  licenseType: "proprietary",
+  license: "",
+  licenseNote: "",
+  repo: "",
+  kind: "",
+  hosting: "",
+  statusNote: "",
   beginnerFriendly: false,
   aiPowered: false,
   bestFor: "",
@@ -59,6 +85,15 @@ const EMPTY: FormState = {
 
 const lines = (s: string) => s.split("\n").map((l) => l.trim()).filter(Boolean);
 const csv = (s: string) => s.split(",").map((l) => l.trim()).filter(Boolean);
+const optional = (s: string) => s.trim() || undefined;
+
+// The server derives the legacy pricing/openSource fields from these too; they
+// are sent so older deployments of the API keep accepting the form.
+function legacyPricing(model: PricingModel) {
+  if (model === "free_forever") return "free" as const;
+  if (model === "free_tier" || model === "freemium") return "freemium" as const;
+  return "paid" as const;
+}
 
 export function ToolEditor({ id }: { id?: string }) {
   const existing = useQuery(api.admin.getTool, id ? { id: id as Id<"tools"> } : "skip");
@@ -74,8 +109,17 @@ export function ToolEditor({ id }: { id?: string }) {
         docsUrl: existing.docsUrl ?? "",
         githubUrl: existing.githubUrl ?? "",
         categories: existing.categories,
-        pricing: existing.pricing,
-        openSource: existing.openSource,
+        pricingModel:
+          existing.pricingModel ?? (existing.pricing === "free" ? "free_forever" : existing.pricing === "freemium" ? "freemium" : "paid"),
+        pricingNote: existing.pricingNote ?? "",
+        pricingUrl: existing.pricingUrl ?? "",
+        licenseType: existing.licenseType ?? (existing.openSource ? "open_source" : "unknown"),
+        license: existing.license ?? "",
+        licenseNote: existing.licenseNote ?? "",
+        repo: existing.repo ?? "",
+        kind: existing.kind ?? "",
+        hosting: existing.hosting ?? "",
+        statusNote: existing.statusNote ?? "",
         beginnerFriendly: existing.beginnerFriendly,
         aiPowered: existing.aiPowered,
         bestFor: existing.bestFor,
@@ -122,8 +166,18 @@ function ToolForm({ id, initial, logoUrl }: { id?: string; initial: FormState; l
           docsUrl: form.docsUrl || undefined,
           githubUrl: form.githubUrl || undefined,
           categories: form.categories,
-          pricing: form.pricing,
-          openSource: form.openSource,
+          pricing: legacyPricing(form.pricingModel),
+          openSource: form.licenseType === "open_source",
+          pricingModel: form.pricingModel,
+          pricingNote: optional(form.pricingNote),
+          pricingUrl: optional(form.pricingUrl),
+          licenseType: form.licenseType,
+          license: optional(form.license),
+          licenseNote: optional(form.licenseNote),
+          repo: optional(form.repo),
+          kind: form.kind || undefined,
+          hosting: form.hosting || undefined,
+          statusNote: optional(form.statusNote),
           beginnerFriendly: form.beginnerFriendly,
           aiPowered: form.aiPowered,
           bestFor: form.bestFor,
@@ -219,6 +273,77 @@ function ToolForm({ id, initial, logoUrl }: { id?: string; initial: FormState; l
         <Field label="GitHub" id="githubUrl">
           <input id="githubUrl" type="url" className="field" value={form.githubUrl} onChange={(e) => set("githubUrl", e.target.value)} />
         </Field>
+        <Field label="Repository (owner/name)" id="repo" hint="Used for live GitHub stats. Leave empty for closed-source tools.">
+          <input
+            id="repo"
+            className="field"
+            value={form.repo}
+            onChange={(e) => set("repo", e.target.value.trim())}
+            pattern="[A-Za-z0-9_.\-]+/[A-Za-z0-9_.\-]+"
+            placeholder="vercel/next.js"
+          />
+        </Field>
+        <Field label="Pricing page" id="pricingUrl">
+          <input id="pricingUrl" type="url" className="field" value={form.pricingUrl} onChange={(e) => set("pricingUrl", e.target.value)} />
+        </Field>
+      </Section>
+
+      <Section title="Pricing and license" note="Pricing and license are independent: an open-source tool can still sell a paid cloud plan.">
+        <Field label="Pricing model" id="pricingModel" hint={PRICING_MODEL_HELP[form.pricingModel]}>
+          <select
+            id="pricingModel"
+            className="field"
+            value={form.pricingModel}
+            onChange={(e) => set("pricingModel", e.target.value as PricingModel)}
+          >
+            {(Object.keys(PRICING_MODEL_LABEL) as PricingModel[]).map((p) => (
+              <option key={p} value={p}>
+                {PRICING_MODEL_LABEL[p]}
+              </option>
+            ))}
+          </select>
+        </Field>
+        <Field label="Pricing note" id="pricingNote" hint="e.g. what the free plan includes">
+          <input id="pricingNote" className="field" value={form.pricingNote} onChange={(e) => set("pricingNote", e.target.value)} maxLength={200} />
+        </Field>
+        <Field label="License type" id="licenseType">
+          <select id="licenseType" className="field" value={form.licenseType} onChange={(e) => set("licenseType", e.target.value as LicenseType)}>
+            {(Object.keys(LICENSE_TYPE_LABEL) as LicenseType[]).map((l) => (
+              <option key={l} value={l}>
+                {LICENSE_TYPE_LABEL[l]}
+              </option>
+            ))}
+          </select>
+        </Field>
+        <Field label="License (SPDX id or name)" id="license" hint="e.g. MIT, Apache-2.0, FSL-1.1-Apache-2.0">
+          <input id="license" className="field" value={form.license} onChange={(e) => set("license", e.target.value)} maxLength={80} />
+        </Field>
+        <Field label="License note" id="licenseNote" wide>
+          <input id="licenseNote" className="field" value={form.licenseNote} onChange={(e) => set("licenseNote", e.target.value)} maxLength={200} />
+        </Field>
+        <Field label="Type" id="kind">
+          <select id="kind" className="field" value={form.kind} onChange={(e) => set("kind", e.target.value as ToolKind | "")}>
+            <option value="">Not set</option>
+            {(Object.keys(KIND_LABEL) as ToolKind[]).map((k) => (
+              <option key={k} value={k}>
+                {KIND_LABEL[k]}
+              </option>
+            ))}
+          </select>
+        </Field>
+        <Field label="Hosting" id="hosting">
+          <select id="hosting" className="field" value={form.hosting} onChange={(e) => set("hosting", e.target.value as Hosting | "")}>
+            <option value="">Not set</option>
+            {(Object.keys(HOSTING_LABEL) as Hosting[]).map((h) => (
+              <option key={h} value={h}>
+                {HOSTING_LABEL[h]}
+              </option>
+            ))}
+          </select>
+        </Field>
+        <Field label="Status notice" id="statusNote" wide hint="Shown as a warning, e.g. “Repository archived; development moved to …”">
+          <input id="statusNote" className="field" value={form.statusNote} onChange={(e) => set("statusNote", e.target.value)} maxLength={200} />
+        </Field>
       </Section>
 
       <Section title="Classification">
@@ -240,13 +365,6 @@ function ToolForm({ id, initial, logoUrl }: { id?: string; initial: FormState; l
             ))}
           </div>
         </fieldset>
-        <Field label="Pricing" id="pricing">
-          <select id="pricing" className="field" value={form.pricing} onChange={(e) => set("pricing", e.target.value as Pricing)}>
-            <option value="free">Free</option>
-            <option value="freemium">Freemium</option>
-            <option value="paid">Paid</option>
-          </select>
-        </Field>
         <Field label="Status" id="status">
           <select id="status" className="field" value={form.status} onChange={(e) => set("status", e.target.value as FormState["status"])}>
             <option value="draft">Draft</option>
@@ -256,7 +374,6 @@ function ToolForm({ id, initial, logoUrl }: { id?: string; initial: FormState; l
         <div className="flex flex-wrap gap-6 sm:col-span-2">
           {(
             [
-              ["openSource", "Open source (OSI license)"],
               ["beginnerFriendly", "Beginner friendly"],
               ["aiPowered", "AI powered"],
               ["featured", "Editor's pick"],

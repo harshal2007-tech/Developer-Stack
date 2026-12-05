@@ -7,7 +7,7 @@ import { useMemo, useState } from "react";
 import { api } from "../../../convex/_generated/api";
 import type { Id } from "../../../convex/_generated/dataModel";
 import { refreshCatalog } from "@/app/admin/actions";
-import { PRICING_LABEL, cn, formatDate } from "@/lib/utils";
+import { LICENSE_TYPE_LABEL, PRICING_LABEL, PRICING_MODEL_LABEL, cn, formatDate } from "@/lib/utils";
 
 export function AdminDashboard() {
   const tools = useQuery(api.admin.listTools);
@@ -99,7 +99,7 @@ export function AdminDashboard() {
             <tr>
               <th className="px-4 py-3 font-normal">Tool</th>
               <th className="px-4 py-3 font-normal">Categories</th>
-              <th className="px-4 py-3 font-normal">Pricing</th>
+              <th className="px-4 py-3 font-normal">Pricing · License</th>
               <th className="px-4 py-3 font-normal">Status</th>
               <th className="px-4 py-3 font-normal">Verified</th>
               <th className="px-4 py-3 text-right font-normal">Actions</th>
@@ -115,7 +115,10 @@ export function AdminDashboard() {
                   <p className="label text-[0.625rem] text-muted">{t.slug}</p>
                 </td>
                 <td className="px-4 py-3 text-muted">{t.categories.join(", ")}</td>
-                <td className="px-4 py-3">{PRICING_LABEL[t.pricing]}</td>
+                <td className="px-4 py-3">
+                  {t.pricingModel ? PRICING_MODEL_LABEL[t.pricingModel] : PRICING_LABEL[t.pricing]}
+                  <p className="text-xs text-muted">{t.licenseType ? LICENSE_TYPE_LABEL[t.licenseType] : "License not set"}</p>
+                </td>
                 <td className="px-4 py-3">
                   <button
                     type="button"

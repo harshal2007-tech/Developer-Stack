@@ -191,7 +191,14 @@ export const ENRICHMENT: Record<string, ToolMeta> = {
     kind: "cli",
     hosting: "local",
   },
-  cursor: { pricingModel: "freemium", pricingNote: "Hobby plan is free with limits.", licenseType: "proprietary", kind: "product", hosting: "local" },
+  cursor: {
+    pricingModel: "freemium",
+    pricingNote: "Now part of Grok plans: Free includes limited Grok Build agent requests; paid plans start at $8/month.",
+    pricingUrl: "https://grok.com/pricing",
+    licenseType: "proprietary",
+    kind: "product",
+    hosting: "local",
+  },
   "github-copilot": { pricingModel: "freemium", pricingNote: "Copilot Free has monthly limits; paid plans remove them.", pricingUrl: "https://github.com/features/copilot/plans", licenseType: "proprietary", kind: "product", hosting: "managed" },
   "devin-desktop": { pricingModel: "freemium", licenseType: "proprietary", kind: "product", hosting: "local" },
   "openai-codex": {

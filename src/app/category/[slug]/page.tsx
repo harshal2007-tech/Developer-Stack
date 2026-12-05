@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: PageProps<"/category/[slug]">
   const category = await getCategory(slug);
   if (!category) return { title: "Category not found" };
   const title = `${category.name} tools`;
-  const description = `${category.intro} Compare ${category.toolCount} verified ${category.name.toLowerCase()} tools by pricing, open source and use case.`;
+  const description = `${category.intro} Compare ${category.toolCount} verified ${category.name.toLowerCase()} tools by pricing, license and use case.`;
   return {
     title,
     description,
@@ -66,6 +66,7 @@ export default async function CategoryPage({ params }: PageProps<"/category/[slu
             tools={inCategory}
             categories={categoryMeta(categories)}
             placeholder={`Search ${category.name.toLowerCase()} tools...`}
+            label={`${category.name} tools`}
           />
         </Suspense>
 

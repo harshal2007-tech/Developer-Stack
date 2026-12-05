@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import type { StackRecipe } from "@/data/stacks";
 import type { ToolCardData } from "@/lib/catalog";
-import { PRICING_LABEL, cn, outboundHref } from "@/lib/utils";
+import { PRICING_MODEL_LABEL, cn, licenseLabel, outboundHref } from "@/lib/utils";
 import type { CategoryMeta } from "./tool-card";
 import { ToolLogo } from "./tool-logo";
 
@@ -96,7 +96,10 @@ export function StackBuilder({
                             {tool.name}
                           </Link>
                           <span className="label rounded border border-line px-1.5 py-0.5 text-[0.625rem] text-muted">
-                            {PRICING_LABEL[tool.pricing]}
+                            {PRICING_MODEL_LABEL[tool.pricingModel]}
+                          </span>
+                          <span className="label rounded border border-line px-1.5 py-0.5 text-[0.625rem] text-muted">
+                            {tool.license ?? licenseLabel(tool.licenseType, tool.kind)}
                           </span>
                         </p>
                         <p className="mt-1.5 text-[0.9375rem] leading-relaxed text-muted">{layer.why}</p>

@@ -1,11 +1,41 @@
 @import "tailwindcss";
 
-/* Design tokens — mirror design/developer-ai-stack.op (OpenPencil). */
+/*
+ * Design tokens — mirror design/developer-ai-stack.op (OpenPencil).
+ * The default theme is pure white; the original dark theme stays available
+ * from Settings. Category accents are unchanged in both themes.
+ */
 :root {
+  --ink: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #f5f6f8;
+  --line: #e4e7ec;
+  --line-strong: #cfd4dc;
+  --text: #0f1115;
+  --muted: #5b6170;
+  --paper: #ffffff;
+  --paper-ink: #0f1115;
+  --paper-muted: #5b6170;
+  --paper-line: #eceef2;
+  --primary: #6a4bff;
+  --terminal: #047857;
+  --amber: #ffb547;
+  --coral: #d93036;
+  --sky: #4cc3ff;
+  --cta: #0f1115;
+  --cta-ink: #ffffff;
+  --ring: #2563eb;
+  --shadow-sm: 0 1px 2px rgb(15 17 21 / 0.06), 0 1px 3px rgb(15 17 21 / 0.06);
+  --shadow-md: 0 4px 12px rgb(15 17 21 / 0.06), 0 12px 32px rgb(15 17 21 / 0.08);
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
   --ink: #0b0b10;
   --surface: #15151d;
   --surface-2: #1d1d28;
   --line: #2b2b38;
+  --line-strong: #3a3a4a;
   --text: #f5f4f8;
   --muted: #a09db0;
   --paper: #f3eee4;
@@ -14,24 +44,13 @@
   --paper-line: #ddd5c7;
   --primary: #8b6cff;
   --terminal: #3df5a6;
-  --amber: #ffb547;
   --coral: #ff6b5b;
-  --sky: #4cc3ff;
+  --cta: #3df5a6;
+  --cta-ink: #0b0b10;
+  --ring: #3df5a6;
+  --shadow-sm: none;
+  --shadow-md: none;
   color-scheme: dark;
-}
-
-[data-theme="light"] {
-  --ink: #f6f3ec;
-  --surface: #ffffff;
-  --surface-2: #efeae0;
-  --line: #d9d2c4;
-  --text: #16141c;
-  --muted: #5e5a6b;
-  --paper: #ffffff;
-  --paper-line: #e6e0d4;
-  --primary: #6a4bff;
-  --terminal: #0fae6e;
-  color-scheme: light;
 }
 
 @theme inline {
@@ -39,6 +58,7 @@
   --color-surface: var(--surface);
   --color-surface-2: var(--surface-2);
   --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
   --color-text: var(--text);
   --color-muted: var(--muted);
   --color-paper: var(--paper);
@@ -50,6 +70,8 @@
   --color-amber: var(--amber);
   --color-coral: var(--coral);
   --color-sky: var(--sky);
+  --color-cta: var(--cta);
+  --color-cta-ink: var(--cta-ink);
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-space-grotesk), var(--font-inter), sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, monospace;
@@ -67,13 +89,17 @@ body {
 }
 
 ::selection {
-  background: var(--terminal);
-  color: #0b0b10;
+  background: color-mix(in srgb, var(--primary) 25%, transparent);
 }
 
 :focus-visible {
-  outline: 2px solid var(--terminal);
+  outline: 2px solid var(--ring);
   outline-offset: 2px;
+}
+
+/* For inputs whose container shows focus instead (e.g. the command palette). */
+.focus-inset:focus-visible {
+  outline: none;
 }
 
 @layer components {
@@ -92,13 +118,13 @@ body {
     gap: 0.5rem;
     height: 2.75rem;
     padding: 0 1.25rem;
-    border-radius: 4px;
+    border-radius: 8px;
     font-family: var(--font-mono);
     font-size: 0.75rem;
     font-weight: 700;
     letter-spacing: 0.1em;
     text-transform: uppercase;
-    transition: transform 120ms ease, box-shadow 120ms ease, background 120ms ease;
+    transition: transform 120ms ease, box-shadow 120ms ease, background 120ms ease, border-color 120ms ease;
     white-space: nowrap;
   }
   .btn:disabled {
@@ -106,11 +132,19 @@ body {
     cursor: not-allowed;
   }
   .btn-primary {
-    background: var(--terminal);
-    color: #0b0b10;
-    box-shadow: 4px 4px 0 var(--primary);
+    background: var(--cta);
+    color: var(--cta-ink);
+    box-shadow: var(--shadow-sm);
   }
   .btn-primary:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-md);
+  }
+  [data-theme="dark"] .btn-primary {
+    border-radius: 4px;
+    box-shadow: 4px 4px 0 var(--primary);
+  }
+  [data-theme="dark"] .btn-primary:hover:not(:disabled) {
     transform: translate(-1px, -1px);
     box-shadow: 5px 5px 0 var(--primary);
   }
@@ -124,34 +158,50 @@ body {
   .btn-ghost {
     border: 1px solid var(--line);
     color: var(--text);
+    background: var(--surface);
   }
   .btn-ghost:hover:not(:disabled) {
     background: var(--surface-2);
+    border-color: var(--line-strong);
   }
   .btn-danger {
     border: 1.5px solid var(--coral);
     color: var(--coral);
   }
 
-  /* Paper card with a hard offset shadow in the card's accent colour. */
+  /*
+   * Card surface. White theme: subtle border and soft shadow. Dark theme keeps
+   * the original paper card with a hard offset shadow in the card's accent.
+   */
   .paper-card {
     background: var(--paper);
     color: var(--paper-ink);
-    border-radius: 6px;
-    box-shadow: 6px 6px 0 var(--accent, var(--primary));
-    transition: transform 150ms ease, box-shadow 150ms ease;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    box-shadow: var(--shadow-sm);
+    transition: transform 150ms ease, box-shadow 150ms ease, border-color 150ms ease;
   }
   .paper-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--line-strong);
+  }
+  [data-theme="dark"] .paper-card {
+    border: 0;
+    border-radius: 6px;
+    box-shadow: 6px 6px 0 var(--accent, var(--primary));
+  }
+  [data-theme="dark"] .paper-card:hover {
     transform: translate(-2px, -2px);
     box-shadow: 8px 8px 0 var(--accent, var(--primary));
-  }
-  [data-theme="light"] .paper-card {
-    border: 1.5px solid var(--paper-ink);
   }
 
   .panel {
     background: var(--surface);
     border: 1px solid var(--line);
+    border-radius: 12px;
+  }
+  [data-theme="dark"] .panel {
     border-radius: 6px;
   }
 
@@ -159,7 +209,7 @@ body {
     width: 100%;
     height: 2.75rem;
     padding: 0 0.875rem;
-    border-radius: 4px;
+    border-radius: 8px;
     background: var(--surface);
     border: 1px solid var(--line);
     color: var(--text);
@@ -170,18 +220,40 @@ body {
   }
   .field:focus {
     outline: none;
-    border-color: var(--terminal);
+    border-color: var(--ring);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--ring) 18%, transparent);
   }
   textarea.field {
     height: auto;
     padding: 0.625rem 0.875rem;
     line-height: 1.5;
   }
+
+  /* Small status pill (pricing, licence, archived…). */
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    border-radius: 999px;
+    border: 1px solid var(--paper-line);
+    background: var(--surface-2);
+    padding: 0.2rem 0.55rem;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--paper-ink);
+    white-space: nowrap;
+  }
+  [data-theme="dark"] .chip {
+    background: transparent;
+    border-color: var(--paper-muted);
+    border-radius: 3px;
+  }
 }
 
-/* Subtle dotted grid behind the hero, in the spirit of a terminal canvas. */
+/* Subtle dotted grid behind heroes. */
 .grid-bg {
-  background-image: radial-gradient(color-mix(in srgb, var(--muted) 22%, transparent) 1px, transparent 1px);
+  background-image: radial-gradient(color-mix(in srgb, var(--muted) 18%, transparent) 1px, transparent 1px);
   background-size: 22px 22px;
 }
 
@@ -191,5 +263,6 @@ body {
   *::after {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
