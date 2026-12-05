@@ -20,6 +20,7 @@ export type SlimTool = {
   aiPowered: boolean;
   logoUrl: string | null;
   officialUrl: string;
+  docsUrl: string | null;
   tags: string[];
   repo: { fullName: string; stars: number; archived: boolean; pushedAt: number | null; fetchedAt: number } | null;
 };
@@ -45,6 +46,7 @@ export function slimTools(tools: ToolCardData[], categories: Pick<Category, "slu
       aiPowered: t.aiPowered,
       logoUrl: t.logoUrl,
       officialUrl: t.officialUrl,
+      docsUrl: t.docsUrl ?? null,
       tags: t.tags,
       repo: t.repo
         ? { fullName: t.repo.fullName, stars: t.repo.stars, archived: t.repo.archived, pushedAt: t.repo.pushedAt, fetchedAt: t.repo.fetchedAt }

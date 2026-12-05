@@ -70,6 +70,7 @@ export type ToolCard = {
   tagline: string;
   logoUrl: string | null;
   officialUrl: string;
+  docsUrl: string | null;
   githubUrl: string | null;
   categories: string[];
   pricing: Doc<"tools">["pricing"];
@@ -101,6 +102,7 @@ export async function toCard(ctx: QueryCtx, tool: Doc<"tools">, repos?: RepoMap)
     tagline: tool.tagline,
     logoUrl: tool.logoStorageId ? await ctx.storage.getUrl(tool.logoStorageId) : null,
     officialUrl: tool.officialUrl,
+    docsUrl: tool.docsUrl ?? null,
     githubUrl: tool.githubUrl ?? null,
     categories: tool.categories,
     pricing: tool.pricing,

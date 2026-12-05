@@ -27,7 +27,7 @@ export function FeaturePage({ href, intro, children, wide = true }: { href: stri
       {related.length ? (
         <aside className="mt-20 border-t border-line pt-8" aria-label="Related tools">
           <p className="label text-muted">Related</p>
-          <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <ul className={wide ? "mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4" : "mt-4 grid gap-3 sm:grid-cols-2"}>
             {related.map((f) => (
               <li key={f.href}>
                 <Link href={f.href} className="panel flex h-full items-start gap-3 p-4 transition hover:border-line-strong">

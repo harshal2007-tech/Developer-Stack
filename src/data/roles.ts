@@ -214,6 +214,13 @@ export const TOOL_ROLES: Record<string, RoleId[]> = {
   cursor: R("ai-coding"),
   "claude-code": R("ai-coding"),
   "github-copilot": R("ai-coding"),
+  "openai-codex": R("ai-coding"),
+  "gemini-cli": R("ai-coding"),
+  cline: R("ai-coding"),
+  aider: R("ai-coding"),
+  continue: R("ai-coding"),
+  opencode: R("ai-coding"),
+  goose: R("ai-coding"),
   // Tooling
   eslint: R("linter"),
   prettier: R("formatter"),

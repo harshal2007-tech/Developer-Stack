@@ -44,7 +44,7 @@ export const STACKS: StackRecipe[] = [
     notes: [
       "Convex and Clerk integrate through Convex's auth configuration; follow Convex's Clerk guide when wiring them together.",
       "If you prefer SQL, swap Convex for Supabase or Neon — the rest of the stack stays the same.",
-      "Vercel's Hobby plan is for non-commercial use; a paid plan is needed once you charge customers.",
+      "Vercel's terms limit the Hobby plan to personal or non-commercial use, so move to Pro once you charge customers.",
     ],
   },
   {
