@@ -42,8 +42,6 @@ export default async function CategoryPage({ params }: PageProps<"/category/[slu
   const byPopularity = [...inCategory].sort((a, b) => Number(b.featured) - Number(a.featured) || stars(b) - stars(a) || a.name.localeCompare(b.name));
   const popular = byPopularity.slice(0, 4);
   const shown = new Set(popular.map((t) => t.slug));
-  const beginner = byPopularity.filter((t) => t.beginnerFriendly && !shown.has(t.slug)).slice(0, 4);
-  beginner.forEach((t) => shown.add(t.slug));
   // Open-source options people pick instead of the best-known (often paid) tools.
   const alternatives = byPopularity.filter((t) => t.licenseType === "open_source" && !shown.has(t.slug) && !t.repo?.archived).slice(0, 4);
   const stacksUsing = STACKS.filter((s) => s.layers.some((l) => inCategory.some((t) => t.slug === l.tool))).slice(0, 4);
@@ -80,7 +78,6 @@ export default async function CategoryPage({ params }: PageProps<"/category/[slu
             highlights={
               <>
                 <Rail title="Popular" eyebrow="Most used" tools={popular} meta={meta} slug={slug} />
-                <Rail title="Recommended for beginners" eyebrow="Start here" tools={beginner} meta={meta} slug={slug} />
                 <h2 className="border-t border-line pt-10 font-display text-2xl font-bold">All {category.name.toLowerCase()} tools</h2>
               </>
             }

@@ -22,14 +22,6 @@ export default async function HomePage() {
   const order = categories.map((c) => c.slug);
 
   const popular = diverse(tools.filter((t) => t.featured), order, 8);
-  const shown = new Set(popular.map((t) => t.slug));
-  const beginner = diverse(tools.filter((t) => t.beginnerFriendly && !shown.has(t.slug)), order, 4);
-  beginner.forEach((t) => shown.add(t.slug));
-  // Many tools share a seed timestamp, so ties go to the better-known project.
-  const recent = [...tools]
-    .filter((t) => !shown.has(t.slug))
-    .sort((a, b) => b.createdAt - a.createdAt || (b.repo?.stars ?? 0) - (a.repo?.stars ?? 0))
-    .slice(0, 4);
 
   const saas = STACKS.find((s) => s.id === "saas")!;
   const previewLayers = saas.layers.filter((l) => l.role !== "Database").slice(0, 7);
@@ -188,8 +180,6 @@ export default async function HomePage() {
           </div>
         </section>
 
-        <ToolRail index="04" eyebrow="Start here" title="Recommended for beginners" tools={beginner} meta={meta} href="/explore?traits=beginner" />
-        <ToolRail index="05" eyebrow="Fresh in the index" title="Recently added" tools={recent} meta={meta} href="/explore?sort=recent" />
         <div className="pb-16" />
       </div>
     </>
