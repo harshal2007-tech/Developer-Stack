@@ -183,7 +183,7 @@ body {
     position: relative;
     background: var(--paper);
     color: var(--paper-ink);
-    border: 1px solid var(--line);
+    border: 1px solid color-mix(in srgb, var(--accent, var(--line-strong)) 24%, var(--line));
     border-radius: 12px;
     box-shadow: var(--shadow-sm);
     transition: transform 150ms ease, box-shadow 150ms ease, border-color 150ms ease;
@@ -192,7 +192,7 @@ body {
     content: "";
     position: absolute;
     inset: 0 0 auto;
-    height: 2px;
+    height: 3px;
     border-radius: 12px 12px 0 0;
     background: var(--accent, var(--line-strong));
   }

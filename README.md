@@ -4,11 +4,14 @@
 
 Discover → Choose → Build → Test → Secure → Deploy → Monitor → Maintain.
 
+**Live:** [developer-ai-stack.vercel.app](https://developer-ai-stack.vercel.app)
+
 ## Features
 
-- **13 categories, 133 verified tools.** Every category has at least 11 tools, and each tool can be listed in several relevant categories.
+- **18 categories, 400 verified tools.** Every category has at least 11 tools, and each tool can be listed in several relevant categories.
+- **Build workflows.** Step-by-step stacks for real products, with the tools, security checks and deployment steps for each stage.
 - **Category pages and tool detail pages.** Detail pages include overview, features, use cases, advantages, limitations, alternatives, related tools and official links.
-- **Search and filters.** Full-text search across names, descriptions, tags, features and use cases. Filters cover pricing, open source, beginner friendly, AI powered and recently added, with three sort orders. Filter state lives in the URL so results are shareable.
+- **Search and filters.** Full-text search across names, descriptions, tags, features and use cases. Filters cover pricing, open source, licensing, hosting, beginner friendly, AI powered and recently updated, with shareable URL state.
 - **Build My Tech Stack.** Recommended stacks for 7 app types, with the reason for each pick, alternatives and compatibility notes.
 - **Accounts.** Username/password sign-in (Convex Auth, refresh token in an httpOnly cookie), bookmarks, recently viewed history (can be turned off), profile, and theme and privacy settings.
 - **Admin dashboard.** Add, edit, delete, publish and feature tools, verify links, upload logos and manage categories. Admin rights are checked on the server in every Convex function.
@@ -22,7 +25,7 @@ Discover → Choose → Build → Test → Secure → Deploy → Monitor → Mai
 | Frontend | Next.js 16 (App Router, Cache Components), React 19, TypeScript, Tailwind CSS 4 |
 | Backend / database | Convex (queries, mutations, file storage) |
 | Auth | Convex Auth 2 (username + password) |
-| Design | OpenPencil (`design/developer-ai-stack.op`, exports in `design/exports/`) |
+| Design | OpenPencil (`design/developer-ai-stack.op`, exports in `design/exports/`); dark-first UI with per-category accent colours |
 | Testing | Playwright (desktop + mobile projects) |
 | Hosting | Vercel (frontend) + Convex Cloud (backend) |
 

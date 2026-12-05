@@ -50,7 +50,7 @@ export function ToolCard({
             <span className="h-1.5 w-1.5 shrink-0 rounded-full" style={{ background: accent }} aria-hidden="true" />
             {categoryLine}
           </p>
-          <h3 className="truncate font-display text-lg font-bold text-paper-ink">
+          <h3 className="truncate font-display text-xl font-bold accent-text">
             <Link href={`/tools/${tool.slug}`} className="hover:underline">
               {tool.name}
             </Link>
