@@ -24,6 +24,9 @@ test.describe("accounts, bookmarks and admin", () => {
   });
 
   test("full user journey: sign up, bookmark, history, profile and settings", async ({ page }) => {
+    // Several full reloads, Convex auth refreshes and websocket writes add up on
+    // slower connections; keep the budget realistic without weakening assertions.
+    test.setTimeout(120_000);
     const user = uniqueUser();
     await signUp(page, user.username, user.password);
     await expect(page.getByText("Account created")).toBeVisible();
