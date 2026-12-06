@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 test.describe("public discovery", () => {
   test("homepage shows hero, categories and tool sections", async ({ page }) => {
     await page.goto("/");
-    await expect(page.getByRole("heading", { level: 1 })).toContainText("Use smarter Build better");
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("Use smarter Build better.");
     await expect(page.getByText("Every tool is checked against official pricing")).toBeVisible();
     await expect(page.getByPlaceholder("Search developer tools, AI agents, platforms...")).toBeVisible();
     await expect(page.getByRole("link", { name: /Explore the index/i }).first()).toHaveAttribute("href", "/explore");
