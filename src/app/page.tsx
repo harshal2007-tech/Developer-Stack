@@ -41,7 +41,7 @@ export default async function HomePage() {
               </div>
 
               <h1 className="display-title mt-6 text-[2.9rem] leading-[0.88] tracking-[-0.045em] sm:text-[5.2rem] xl:text-[6.6rem]">
-                Use smarter.{" "}
+                Use smarter{" "}
                 <br />
                 Build <span className="text-signal">better</span>
               </h1>

@@ -26,7 +26,7 @@ export function SiteFooter({ categories }: { categories: FooterCategory[] }) {
       <div className="mx-auto max-w-[1440px] px-4 pt-14 sm:px-8 xl:px-12">
         <div className="flex flex-col gap-8 border-b border-line pb-12 lg:flex-row lg:items-end lg:justify-between">
           <p className="display-title max-w-4xl text-[2.6rem] leading-[0.9] sm:text-6xl lg:text-[5.2rem]">
-            Use smarter.
+            Use smarter
             <br />
             <span className="text-outline">Build better</span>
           </p>
