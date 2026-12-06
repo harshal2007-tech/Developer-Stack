@@ -4,7 +4,7 @@
 
 <h1 align="center">Developer AI Stack</h1>
 
-<p align="center"><strong>Use smarter Build better.</strong></p>
+<p align="center"><strong>Use smarter Build better</strong></p>
 
 <p align="center">
   A verified index of developer tools, open-source projects, AI models and MCP servers — with the evidence to choose between them.
