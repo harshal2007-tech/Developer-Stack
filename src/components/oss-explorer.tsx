@@ -1,7 +1,7 @@
 "use client";
 
 import { useQuery } from "convex/react";
-import { Archive, CircleDot, GitFork, Radio, Search, Star, Tag } from "lucide-react";
+import { Archive, CircleDot, GitFork, Globe, Radio, Search, Star, Tag } from "lucide-react";
 import Link from "next/link";
 import { useDeferredValue, useMemo, useState } from "react";
 import { api } from "../../convex/_generated/api";
@@ -9,11 +9,14 @@ import type { RepoRow } from "@/lib/catalog";
 import { HEALTH_LABEL, HEALTH_TONE, repoHealth, type Health } from "@/lib/intel/health";
 import { RelativeTime } from "@/lib/use-now";
 import { cn, compactNumber, formatDay, outboundHref } from "@/lib/utils";
+import { DomainOffers } from "./domain-offers";
 
 type Sort = "stars" | "pushed" | "forks" | "commits" | "release" | "health" | "name";
 type Activity = "" | "30d" | "180d" | "stale" | "archived";
 
 const PAGE = 40;
+/** A special filter value: Domains shows curated offers, not repository rows. */
+const DOMAIN_CATEGORY = "domains";
 
 type Row = RepoRow & { repo: NonNullable<RepoRow["repo"]>; health: Health };
 
@@ -107,6 +110,8 @@ export function OssExplorer({ initial, categories }: { initial: RepoRow[]; categ
     [rows],
   );
 
+  const showDomains = category === DOMAIN_CATEGORY;
+
   return (
     <div>
       <dl className="grid grid-cols-2 gap-3 lg:grid-cols-4">
@@ -125,106 +130,134 @@ export function OssExplorer({ initial, categories }: { initial: RepoRow[]; categ
         ) : null}
       </p>
 
-      <div className="panel mt-8 grid gap-3 p-4 md:grid-cols-2 xl:grid-cols-[2fr_repeat(4,1fr)]">
-        <label className="relative">
-          <span className="sr-only">Search repositories</span>
-          <Search size={16} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-muted" aria-hidden="true" />
-          <input
-            type="search"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search name, description or topic…"
-            className="field pl-10"
-            data-testid="oss-search"
-          />
-        </label>
-        <select value={category} onChange={(e) => setCategory(e.target.value)} className="field" aria-label="Category">
-          <option value="">All categories</option>
-          {categories.map((c) => (
-            <option key={c.slug} value={c.slug}>
-              {c.name}
-            </option>
-          ))}
-        </select>
-        <select value={language} onChange={(e) => setLanguage(e.target.value)} className="field" aria-label="Language">
-          <option value="">All languages</option>
-          {languages.map((l) => (
-            <option key={l.name} value={l.name}>
-              {l.name} ({l.n})
-            </option>
-          ))}
-        </select>
-        <select value={license} onChange={(e) => setLicense(e.target.value)} className="field" aria-label="License">
-          <option value="">All licenses</option>
-          {licenses.map((l) => (
-            <option key={l.id} value={l.id}>
-              {l.id} ({l.n})
-            </option>
-          ))}
-        </select>
-        <select value={activity} onChange={(e) => setActivity(e.target.value as Activity)} className="field" aria-label="Activity">
-          <option value="">Any activity</option>
-          <option value="30d">Pushed in last 30 days</option>
-          <option value="180d">Pushed in last 6 months</option>
-          <option value="stale">No push for over a year</option>
-          <option value="archived">Archived only</option>
-        </select>
-      </div>
+      {!showDomains ? (
+        <button
+          type="button"
+          onClick={() => setCategory(DOMAIN_CATEGORY)}
+          className="group mt-6 flex w-full flex-wrap items-center gap-4 rounded-lg border border-line bg-surface p-4 text-left transition hover:border-line-strong hover:bg-surface-2 sm:flex-nowrap sm:p-5"
+          data-testid="domains-banner"
+        >
+          <span className="accent-tile h-11 w-11 rounded-lg" style={{ ["--accent" as string]: "#6ea8ff" }} aria-hidden="true">
+            <Globe size={19} />
+          </span>
+          <span className="min-w-0 flex-1">
+            <span className="label text-[0.625rem] text-muted">Domains</span>
+            <span className="mt-0.5 block font-display text-lg font-bold">Free domains and subdomains</span>
+            <span className="mt-0.5 block text-sm leading-relaxed text-muted">
+              One-year student offers plus community subdomains — check current terms before you register.
+            </span>
+          </span>
+          <span className="label shrink-0 text-xs text-muted transition group-hover:text-text">View offers →</span>
+        </button>
+      ) : null}
 
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-        <div className="flex flex-wrap items-center gap-4">
-          <p className="label text-muted" data-testid="oss-count" aria-live="polite">
-            {filtered.length} {filtered.length === 1 ? "repository" : "repositories"}
-          </p>
-          <label className="flex items-center gap-2 text-sm">
-            <input type="checkbox" checked={goodFirst} onChange={(e) => setGoodFirst(e.target.checked)} className="h-4 w-4 accent-[var(--cta)]" />
-            Has good first issues
-          </label>
-        </div>
-        <select value={sort} onChange={(e) => setSort(e.target.value as Sort)} className="field w-auto" aria-label="Sort repositories">
-          <option value="stars">Most stars</option>
-          <option value="pushed">Recently pushed</option>
-          <option value="commits">Most commits (30 days)</option>
-          <option value="release">Newest release</option>
-          <option value="forks">Most forks</option>
-          <option value="health">Health score</option>
-          <option value="name">Name A–Z</option>
-        </select>
-      </div>
-
-      {filtered.length === 0 ? (
-        <p className="panel mt-6 p-10 text-center text-muted">No repositories match these filters.</p>
+      {showDomains ? (
+        <DomainOffers onShowRepositories={() => setCategory("")} />
       ) : (
         <>
-          <div className="mt-4 overflow-x-auto rounded-lg border border-line">
-            <table className="w-full min-w-[960px] text-left text-sm">
-              <caption className="sr-only">Open-source projects with GitHub statistics</caption>
-              <thead className="label border-b border-line bg-surface-2 text-[0.625rem] text-muted">
-                <tr>
-                  <th scope="col" className="px-4 py-3 font-normal">Project</th>
-                  <th scope="col" className="px-3 py-3 text-right font-normal">Stars</th>
-                  <th scope="col" className="px-3 py-3 text-right font-normal">Forks</th>
-                  <th scope="col" className="px-3 py-3 text-right font-normal">Commits 30d</th>
-                  <th scope="col" className="px-3 py-3 font-normal">Last push</th>
-                  <th scope="col" className="px-3 py-3 font-normal">Latest release</th>
-                  <th scope="col" className="px-3 py-3 font-normal">License</th>
-                  <th scope="col" className="px-4 py-3 font-normal">Health</th>
-                </tr>
-              </thead>
-              <tbody>
-                {filtered.slice(0, visible).map((r) => (
-                  <RepoTableRow key={r.slug} row={r} categoryNames={categoryNames} />
-                ))}
-              </tbody>
-            </table>
+          <div className="panel mt-8 grid gap-3 p-4 md:grid-cols-2 xl:grid-cols-[2fr_repeat(4,1fr)]">
+            <label className="relative">
+              <span className="sr-only">Search repositories</span>
+              <Search size={16} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-muted" aria-hidden="true" />
+              <input
+                type="search"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder="Search name, description or topic…"
+                className="field pl-10"
+                data-testid="oss-search"
+              />
+            </label>
+            <select value={category} onChange={(e) => setCategory(e.target.value)} className="field" aria-label="Category">
+              <option value="">All categories</option>
+              <option value={DOMAIN_CATEGORY}>Domains — free offers</option>
+              {categories.map((c) => (
+                <option key={c.slug} value={c.slug}>
+                  {c.name}
+                </option>
+              ))}
+            </select>
+            <select value={language} onChange={(e) => setLanguage(e.target.value)} className="field" aria-label="Language">
+              <option value="">All languages</option>
+              {languages.map((l) => (
+                <option key={l.name} value={l.name}>
+                  {l.name} ({l.n})
+                </option>
+              ))}
+            </select>
+            <select value={license} onChange={(e) => setLicense(e.target.value)} className="field" aria-label="License">
+              <option value="">All licenses</option>
+              {licenses.map((l) => (
+                <option key={l.id} value={l.id}>
+                  {l.id} ({l.n})
+                </option>
+              ))}
+            </select>
+            <select value={activity} onChange={(e) => setActivity(e.target.value as Activity)} className="field" aria-label="Activity">
+              <option value="">Any activity</option>
+              <option value="30d">Pushed in last 30 days</option>
+              <option value="180d">Pushed in last 6 months</option>
+              <option value="stale">No push for over a year</option>
+              <option value="archived">Archived only</option>
+            </select>
           </div>
-          {visible < filtered.length ? (
-            <div className="mt-8 flex justify-center">
-              <button type="button" onClick={() => setVisible((v) => v + PAGE)} className="btn btn-outline">
-                Show more ({filtered.length - visible} left)
-              </button>
+
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+            <div className="flex flex-wrap items-center gap-4">
+              <p className="label text-muted" data-testid="oss-count" aria-live="polite">
+                {filtered.length} {filtered.length === 1 ? "repository" : "repositories"}
+              </p>
+              <label className="flex items-center gap-2 text-sm">
+                <input type="checkbox" checked={goodFirst} onChange={(e) => setGoodFirst(e.target.checked)} className="h-4 w-4 accent-[var(--cta)]" />
+                Has good first issues
+              </label>
             </div>
-          ) : null}
+            <select value={sort} onChange={(e) => setSort(e.target.value as Sort)} className="field w-auto" aria-label="Sort repositories">
+              <option value="stars">Most stars</option>
+              <option value="pushed">Recently pushed</option>
+              <option value="commits">Most commits (30 days)</option>
+              <option value="release">Newest release</option>
+              <option value="forks">Most forks</option>
+              <option value="health">Health score</option>
+              <option value="name">Name A–Z</option>
+            </select>
+          </div>
+
+          {filtered.length === 0 ? (
+            <p className="panel mt-6 p-10 text-center text-muted">No repositories match these filters.</p>
+          ) : (
+            <>
+              <div className="mt-4 overflow-x-auto rounded-lg border border-line">
+                <table className="w-full min-w-[960px] text-left text-sm">
+                  <caption className="sr-only">Open-source projects with GitHub statistics</caption>
+                  <thead className="label border-b border-line bg-surface-2 text-[0.625rem] text-muted">
+                    <tr>
+                      <th scope="col" className="px-4 py-3 font-normal">Project</th>
+                      <th scope="col" className="px-3 py-3 text-right font-normal">Stars</th>
+                      <th scope="col" className="px-3 py-3 text-right font-normal">Forks</th>
+                      <th scope="col" className="px-3 py-3 text-right font-normal">Commits 30d</th>
+                      <th scope="col" className="px-3 py-3 font-normal">Last push</th>
+                      <th scope="col" className="px-3 py-3 font-normal">Latest release</th>
+                      <th scope="col" className="px-3 py-3 font-normal">License</th>
+                      <th scope="col" className="px-4 py-3 font-normal">Health</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {filtered.slice(0, visible).map((r) => (
+                      <RepoTableRow key={r.slug} row={r} categoryNames={categoryNames} />
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              {visible < filtered.length ? (
+                <div className="mt-8 flex justify-center">
+                  <button type="button" onClick={() => setVisible((v) => v + PAGE)} className="btn btn-outline">
+                    Show more ({filtered.length - visible} left)
+                  </button>
+                </div>
+              ) : null}
+            </>
+          )}
         </>
       )}
     </div>

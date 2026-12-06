@@ -21,12 +21,15 @@ test.describe("mobile", () => {
     expect(await cards.count()).toBeGreaterThan(0);
   });
 
-  test("search button opens the command palette", async ({ page }) => {
+  test("header theme toggle switches between dark and light", async ({ page }) => {
     await page.goto("/");
-    await page.getByRole("banner").getByRole("button", { name: "Search", exact: true }).click();
-    await expect(page.getByTestId("command-palette")).toBeVisible();
-    await page.getByTestId("palette-input").fill("supabase");
-    await expect(page.getByTestId("palette-option").first()).toContainText("Supabase");
+    const toggle = page.getByRole("banner").getByTestId("theme-toggle");
+    await expect(toggle).toBeVisible();
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+    await toggle.click();
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+    await toggle.click();
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
   });
 
   test("no horizontal overflow on key pages", async ({ page }) => {

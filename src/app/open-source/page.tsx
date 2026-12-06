@@ -8,7 +8,7 @@ import { getCategories, getRepositories } from "@/lib/catalog";
 export const metadata: Metadata = {
   title: "Open Source Explorer",
   description:
-    "Browse the open-source projects in the catalog with live GitHub stars, forks, commit activity, releases, licenses and archive warnings.",
+    "Browse the open-source projects in the catalog with live GitHub stars, forks, commit activity, releases, licenses and archive warnings, plus verified free-domain offers.",
   alternates: { canonical: "/open-source" },
 };
 
@@ -21,7 +21,7 @@ export default async function OpenSourcePage() {
         eyebrow="Discover"
         title="Open Source"
         accentWord="Explorer"
-        intro="Every project with a public GitHub repository — live stars, activity, releases and license data, with archived code flagged before you build on it."
+        intro="Every project with a public GitHub repository — live stars, activity, releases and license data, with archived code flagged before you build on it. The Domains view collects verified free-domain offers while they last."
         accent="#3ddbd9"
         icon={<GitBranch size={24} />}
         crumbs={[{ href: "/", label: "Home" }]}

@@ -163,6 +163,46 @@ test.describe("public discovery", () => {
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Authentication");
   });
 
+  test("header keeps the six-item nav and a theme toggle", async ({ page }) => {
+    await page.goto("/");
+    const nav = page.getByRole("navigation", { name: "Main" });
+    const labels = await nav.locator(":scope > a, :scope > button").allTextContents();
+    expect(labels.map((label) => label.replace(/\s+/g, " ").trim())).toEqual([
+      "Dashboard",
+      "Explore",
+      "Categories",
+      "Open Source",
+      "Build",
+      "Bookmarks",
+    ]);
+    await expect(page.getByRole("banner").getByTestId("theme-toggle")).toBeVisible();
+    await expect(page.getByRole("banner").getByRole("button", { name: "Search", exact: true })).toHaveCount(0);
+    await expect(page.getByTestId("user-menu")).toHaveCount(0);
+    await expect(page.getByRole("link", { name: "Sign in" })).toHaveCount(0);
+  });
+
+  test("open source domains view lists free domain offers", async ({ page }) => {
+    await page.goto("/open-source");
+    const category = page.getByRole("combobox", { name: "Category" });
+    await expect(category.locator('option[value="domains"]')).toHaveCount(1);
+    await page.getByTestId("domains-banner").click();
+    await expect(page.getByRole("heading", { name: "Free domains, while they last." })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Name.com" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "is-a.dev" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "JS.ORG" })).toBeVisible();
+
+    await page.getByRole("button", { name: "1 year free" }).click();
+    await expect(page.getByRole("heading", { name: "Namecheap" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "DigitalPlat FreeDomain" })).toHaveCount(0);
+
+    await page.getByRole("button", { name: "Always free" }).click();
+    await expect(page.getByRole("heading", { name: "DigitalPlat FreeDomain" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Namecheap" })).toHaveCount(0);
+
+    await page.getByRole("button", { name: "← Back to repositories" }).click();
+    await expect(page.getByTestId("oss-count")).toBeVisible();
+  });
+
   test("sitemap and robots are served", async ({ request }) => {
     const sitemap = await request.get("/sitemap.xml");
     expect(sitemap.ok()).toBeTruthy();

@@ -24,7 +24,7 @@
 
 Developer AI Stack is a working directory for people choosing a modern stack. It combines a **400-tool catalog** with comparison, compatibility, cost, licence and maintenance tools, so a shortlist can be checked against official sources before it becomes architecture.
 
-The default theme is a warm near-black editorial interface with colour-coded cards and a six-stop rainbow hairline. The light theme is a first-class alternative. Both share the same six-item navigation: **Dashboard, Explore, Categories, Open Source, Build, Bookmarks**.
+The default theme is a warm near-black editorial interface with colour-coded cards and a six-stop rainbow hairline. The light theme is a first-class alternative, switched from the sun control at the top right or from Settings. Both share the same six-item navigation: **Dashboard, Explore, Categories, Open Source, Build, Bookmarks**.
 
 ## What you can do
 
@@ -34,7 +34,7 @@ The default theme is a warm near-black editorial interface with colour-coded car
 | **Compare** | Put up to four tools side by side on pricing, licence, hosting, GitHub activity and trade-offs. Switch to the compatibility tab to check documented integrations and overlapping roles. |
 | **Stack Architect** | Pick an app type and optional constraints (open source, self-hosted, beginner friendly, budget). Get a layer-by-layer stack with the reason for each pick, alternatives and compatibility notes. |
 | **Workflows** | Eight guided builds with the tools, order of work, security checks, deployment steps and links to official docs. |
-| **Open Source Explorer** | Every project with a public GitHub repository: live stars, freshness, releases, licence, health and a clear **Used for** label, with archived code flagged first. |
+| **Open Source Explorer** | Every project with a public GitHub repository: live stars, freshness, releases, licence, health and a clear **Used for** label, with archived code flagged first. A **Domains** view collects verified free-domain offers, including one-year student registrations and community subdomains. |
 | **Intelligence** | Cost calculator, migration assistant, stack health monitor, licence awareness, production readiness and the other evaluation tools in one place. |
 | **Accounts** | Username/password sign-in, bookmarks, recently viewed history (optional), profile, theme and privacy settings. |
 | **Admin** | Add, edit, publish and feature tools, verify links, upload logos and manage categories. Permissions are checked server-side in every Convex function. |
@@ -44,7 +44,7 @@ The default theme is a warm near-black editorial interface with colour-coded car
 - **Editorial, not template.** Warm near-black surfaces, cream type and oversized Bricolage Grotesque headlines give the product a publication-like voice. The light theme keeps the same structure on warm paper.
 - **Colour with a job.** Category colour blocks identify tools at a glance; signal orange marks actions and the lime highlight carries the slogan. A six-stop rainbow hairline runs under cards, section rules, the header and the footer.
 - **A real brand mark.** Three stacked planes with an orange top layer, shared by the header, footer, favicon and Open Graph metadata.
-- **Readable in both themes.** Light mode keeps full-contrast text and dark-orange accents; the theme switcher stays available in Settings and the command palette.
+- **Readable in both themes.** Light mode keeps full-contrast text and dark-orange accents. The sun/moon control sits at the top right of every page, and the same preference remains editable in Settings.
 - **Built for scanning.** Bricolage Grotesque for display, Inter for body copy and JetBrains Mono for labels and technical values.
 
 ## Screens
@@ -52,6 +52,10 @@ The default theme is a warm near-black editorial interface with colour-coded car
 | Explore | Open Source | Stack Architect |
 | --- | --- | --- |
 | ![Explore filters and tool cards](docs/screenshots/explore-dark.png) | ![Open Source Explorer](docs/screenshots/open-source-dark.png) | ![Stack Architect app types](docs/screenshots/stack-builder-dark.png) |
+
+The same homepage in the light theme, one click away from the sun control:
+
+![Developer AI Stack homepage in the light theme](docs/screenshots/home-light.png)
 
 <p align="center">
   <img src="docs/screenshots/home-mobile.png" width="340" alt="Developer AI Stack on mobile" />

@@ -1,30 +1,15 @@
 "use client";
 
-import { useAuthActions } from "@convex-dev/auth/react";
-import { useConvexAuth, useQuery } from "convex/react";
-import {
-  Bookmark,
-  ChevronDown,
-  FolderHeart,
-  History,
-  LogOut,
-  Menu,
-  Search,
-  Settings,
-  Shield,
-  User,
-  X,
-} from "lucide-react";
+import { ChevronDown, Menu, Moon, Sun, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode, type RefObject } from "react";
-import { api } from "../../convex/_generated/api";
 import { FEATURE_GROUPS, FEATURES, featuresIn } from "@/data/features";
 import { cn } from "@/lib/utils";
 import { BrandLockup } from "./brand";
-import { CommandPalette, openCommandPalette } from "./command-palette";
 import { FeatureIcon } from "./feature-icon";
 import { CategoryIcon } from "./icons";
+import { applyTheme } from "./theme";
 
 export type NavCategory = { slug: string; name: string; icon: string; accent: string; toolCount: number };
 
@@ -157,16 +142,7 @@ export function SiteHeader({ categories }: { categories: NavCategory[] }) {
         </nav>
 
         <div className="flex items-center gap-2">
-          <CommandPalette />
-          <button
-            type="button"
-            onClick={openCommandPalette}
-            className="flex h-10 w-10 items-center justify-center rounded-md border border-line bg-surface-2 transition hover:border-primary hover:text-primary 2xl:hidden"
-            aria-label="Search"
-          >
-            <Search size={17} aria-hidden="true" />
-          </button>
-          <UserMenu />
+          <ThemeToggle />
           <button
             type="button"
             className="flex h-10 w-10 items-center justify-center rounded-md border border-line bg-surface-2 transition hover:border-primary xl:hidden"
@@ -236,80 +212,27 @@ function NavLink({ href, label, active }: { href: string; label: string; active:
   );
 }
 
-function UserMenu() {
-  const { isAuthenticated, isLoading } = useConvexAuth();
-  const me = useQuery(api.users.me, isAuthenticated ? {} : "skip");
-  const { signOut } = useAuthActions();
-  const router = useRouter();
-  const [open, setOpen] = useState(false);
-  const ref = useRef<HTMLDivElement>(null);
-  useDismiss(ref, open, () => setOpen(false));
-
-  if (isLoading) return <div className="h-9 w-9 animate-pulse rounded-full bg-surface-2" aria-hidden="true" />;
-
-  if (!isAuthenticated) {
-    return (
-      <Link href="/signin" className="btn btn-primary h-9 px-3.5 text-[0.625rem]" aria-label="Sign in">
-        <User size={15} aria-hidden="true" />
-        <span className="hidden sm:inline">Sign in</span>
-      </Link>
-    );
-  }
-
-  const initial = (me?.displayName ?? "?").charAt(0).toUpperCase();
-
+/**
+ * A quiet sun/moon control at the far right of the header. The visible icon is
+ * driven by <html data-theme> in CSS, so it is correct on the very first paint
+ * even when the boot script restores a saved preference before hydration.
+ */
+function ThemeToggle() {
   return (
-    <div className="relative" ref={ref}>
-      <button
-        type="button"
-        onClick={() => setOpen((v) => !v)}
-        aria-expanded={open}
-        aria-haspopup="menu"
-        aria-label="Account menu"
-        className="flex h-9 w-9 items-center justify-center rounded-full bg-primary font-display text-sm font-bold text-ink"
-        data-testid="user-menu"
-      >
-        {initial}
-      </button>
-      {open ? (
-        <div role="menu" className="panel absolute right-0 top-11 w-60 p-2 shadow-2xl">
-          <div className="border-b border-line px-3 pb-3 pt-1">
-            <p className="truncate text-sm font-semibold">{me?.displayName}</p>
-            <p className="label truncate text-[0.625rem] text-muted">@{me?.username}</p>
-          </div>
-          <MenuItem href="/profile" icon={<User size={15} />} label="Profile" />
-          <MenuItem href="/bookmarks" icon={<Bookmark size={15} />} label="My bookmarks" />
-          <MenuItem href="/collections" icon={<FolderHeart size={15} />} label="Collections & stacks" />
-          <MenuItem href="/history" icon={<History size={15} />} label="Recently viewed" />
-          <MenuItem href="/settings" icon={<Settings size={15} />} label="Settings" />
-          {me?.isAdmin ? <MenuItem href="/admin" icon={<Shield size={15} />} label="Admin dashboard" /> : null}
-          <button
-            type="button"
-            role="menuitem"
-            onClick={async () => {
-              await signOut();
-              setOpen(false);
-              router.push("/");
-              router.refresh();
-            }}
-            className="mt-1 flex w-full items-center gap-3 rounded px-3 py-2 text-left text-sm text-coral hover:bg-surface-2"
-          >
-            <LogOut size={15} aria-hidden="true" /> Sign out
-          </button>
-        </div>
-      ) : null}
-    </div>
-  );
-}
-
-function MenuItem({ href, icon, label }: { href: string; icon: ReactNode; label: string }) {
-  return (
-    <Link role="menuitem" href={href} className="flex items-center gap-3 rounded px-3 py-2 text-sm hover:bg-surface-2">
-      <span aria-hidden="true" className="text-muted">
-        {icon}
-      </span>
-      {label}
-    </Link>
+    <button
+      type="button"
+      onClick={() => {
+        const next = document.documentElement.dataset.theme === "light" ? "dark" : "light";
+        applyTheme(next);
+      }}
+      className="theme-toggle group relative flex h-10 w-10 items-center justify-center rounded-full border border-line bg-surface-2 text-text transition hover:border-primary hover:text-primary"
+      aria-label="Toggle light and dark theme"
+      title="Toggle light and dark theme"
+      data-testid="theme-toggle"
+    >
+      <Sun className="theme-sun" size={18} strokeWidth={1.75} aria-hidden="true" />
+      <Moon className="theme-moon absolute" size={18} strokeWidth={1.75} aria-hidden="true" />
+    </button>
   );
 }
 

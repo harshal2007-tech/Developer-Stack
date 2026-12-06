@@ -61,6 +61,8 @@ export function BookmarkButton({
         onClick={onClick}
         aria-pressed={saved}
         aria-label={label}
+        aria-busy={isLoading}
+        disabled={isLoading}
         className={cn("btn btn-outline", saved && "border-terminal text-terminal", className)}
       >
         <Icon size={15} aria-hidden="true" />
@@ -75,9 +77,11 @@ export function BookmarkButton({
       onClick={onClick}
       aria-pressed={saved}
       aria-label={label}
+      aria-busy={isLoading}
+      disabled={isLoading}
       title={label}
       className={cn(
-        "flex h-9 w-9 shrink-0 items-center justify-center rounded border border-line bg-surface-2 text-text transition hover:border-line-strong",
+        "flex h-9 w-9 shrink-0 items-center justify-center rounded border border-line bg-surface-2 text-text transition hover:border-line-strong disabled:opacity-60",
         saved && "text-terminal",
         error && "ring-2 ring-coral",
         className,

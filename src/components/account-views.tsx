@@ -1,9 +1,10 @@
 "use client";
 
+import { useAuthActions } from "@convex-dev/auth/react";
 import { useConvexAuth, useMutation, useQuery } from "convex/react";
 import { Bookmark, History } from "lucide-react";
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import { api } from "../../convex/_generated/api";
 import { formatDate } from "@/lib/utils";
@@ -220,7 +221,10 @@ export function SettingsView() {
   const { isAuthenticated, isLoading } = useConvexAuth();
   const me = useQuery(api.users.me, isAuthenticated ? {} : "skip");
   const update = useMutation(api.users.updatePreferences);
+  const { signOut } = useAuthActions();
+  const router = useRouter();
   const [saved, setSaved] = useState<string | null>(null);
+  const [signingOut, setSigningOut] = useState(false);
 
   if (isLoading || (isAuthenticated && me === undefined)) return <Loading />;
   if (!isAuthenticated || !me) return <SignInPrompt what="settings" />;
@@ -287,6 +291,20 @@ export function SettingsView() {
           </Link>
           .
         </p>
+        <button
+          type="button"
+          onClick={async () => {
+            setSigningOut(true);
+            await signOut();
+            router.push("/");
+            router.refresh();
+          }}
+          className="btn btn-ghost mt-5 h-9 text-[0.6875rem]"
+          disabled={signingOut}
+          data-testid="sign-out"
+        >
+          {signingOut ? "Signing out…" : "Sign out"}
+        </button>
       </section>
 
       <p role="status" aria-live="polite" className="h-5 text-sm text-terminal">

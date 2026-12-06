@@ -312,6 +312,31 @@ body {
     border-color: var(--line);
   }
 
+  /* Header theme control: the sun sits in dark mode, the moon in light mode.
+     Both glyphs are present so the first paint is correct before hydration. */
+  .theme-toggle .theme-sun,
+  .theme-toggle .theme-moon {
+    transition: opacity 220ms ease, transform 220ms ease;
+  }
+  .theme-toggle .theme-moon {
+    opacity: 0;
+    transform: rotate(-90deg) scale(0.6);
+  }
+  [data-theme="light"] .theme-toggle .theme-sun {
+    opacity: 0;
+    transform: rotate(90deg) scale(0.6);
+  }
+  [data-theme="light"] .theme-toggle .theme-moon {
+    opacity: 1;
+    transform: rotate(0deg) scale(1);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .theme-toggle .theme-sun,
+    .theme-toggle .theme-moon {
+      transition: none;
+    }
+  }
+
   .panel {
     background: var(--surface);
     border: 1px solid var(--line);

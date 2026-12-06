@@ -30,15 +30,18 @@ test.describe("accounts, bookmarks and admin", () => {
 
     // Bookmark from a detail page and from a card (after the session has loaded).
     await page.goto("/tools/playwright");
-    await expect(page.getByTestId("user-menu")).toBeVisible();
-    await page.getByRole("button", { name: "Bookmark Playwright" }).first().click();
+    await expect(page.getByTestId("theme-toggle")).toBeVisible();
+    const savePlaywright = page.getByRole("button", { name: "Bookmark Playwright" }).first();
+    await expect(savePlaywright).toBeEnabled();
+    await savePlaywright.click();
     await expect(page.getByRole("button", { name: "Remove Playwright from bookmarks" }).first()).toBeVisible();
     // In-app navigation keeps the Convex socket open so the write is delivered.
     await page.getByRole("button", { name: "Categories" }).click();
     await page.getByRole("link", { name: /^Database/ }).first().click();
     await expect(page).toHaveURL(/\/category\/database$/);
-    await expect(page.getByTestId("user-menu")).toBeVisible();
-    await page.getByRole("button", { name: "Bookmark Neon", exact: true }).click();
+    const saveNeon = page.getByRole("button", { name: "Bookmark Neon", exact: true });
+    await expect(saveNeon).toBeEnabled();
+    await saveNeon.click();
     await expect(page.getByRole("button", { name: "Remove Neon from bookmarks" })).toBeVisible();
 
     // Navigate in-app (a full reload could drop the in-flight mutation's socket).
@@ -84,10 +87,12 @@ test.describe("accounts, bookmarks and admin", () => {
     await page.goto("/admin");
     await expect(page.getByTestId("admin-denied")).toBeVisible();
 
-    // Sign out.
-    await page.getByTestId("user-menu").click();
-    await page.getByRole("menuitem", { name: "Sign out" }).click();
-    await expect(page.getByRole("link", { name: "Sign in" })).toBeVisible();
+    // The header is account-free; sign out from Settings.
+    await page.goto("/settings");
+    await page.getByTestId("sign-out").click();
+    await expect(page).toHaveURL(/\/$/);
+    await expect(page.getByRole("link", { name: "Sign in" })).toHaveCount(0);
+    await expect(page.getByTestId("theme-toggle")).toBeVisible();
   });
 
   test("admin can create, edit, publish and delete a tool", async ({ page }) => {
