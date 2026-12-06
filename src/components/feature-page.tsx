@@ -30,7 +30,7 @@ export function FeaturePage({
   const feature = FEATURES.find((f) => f.href === href);
   if (!feature) throw new Error(`Unknown feature ${href}`);
   const related = FEATURES.filter((f) => f.group === feature.group && f.href !== href).slice(0, 4);
-  const accent = accentOverride ?? "#3ecf8e";
+  const accent = accentOverride ?? "#ff5a1f";
   const words = feature.title.split(" ");
   const accentWord = words.length > 1 ? words.pop() : undefined;
   const title = words.join(" ");
@@ -63,7 +63,7 @@ export function FeaturePage({
                 <li key={f.href}>
                   <Link
                     href={f.href}
-                    className="panel group flex h-full items-start gap-3 p-4 transition hover:-translate-y-0.5 hover:border-line-strong"
+                    className="panel group relative flex h-full items-start gap-3 overflow-hidden p-4 transition hover:-translate-y-0.5 hover:border-line-strong"
                   >
                     <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-line bg-surface-2 text-muted transition group-hover:text-terminal">
                       <FeatureIcon name={f.icon} size={16} />
@@ -72,6 +72,7 @@ export function FeaturePage({
                       <span className="block font-semibold group-hover:underline">{f.title}</span>
                       <span className="mt-1 block text-sm text-muted">{f.description}</span>
                     </span>
+                    <span className="rainbow-line absolute inset-x-0 bottom-0 h-0.5 opacity-70" aria-hidden="true" />
                   </Link>
                 </li>
               ))}

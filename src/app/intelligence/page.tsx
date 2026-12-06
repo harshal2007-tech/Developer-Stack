@@ -12,6 +12,8 @@ export const metadata: Metadata = {
   alternates: { canonical: "/intelligence" },
 };
 
+const GROUP_ACCENTS = ["#ff5a1f", "#6ea8ff", "#ff5c8a", "#b18cff"];
+
 export default function IntelligencePage() {
   return (
     <div>
@@ -20,7 +22,7 @@ export default function IntelligencePage() {
         title="Intelligence"
         accentWord="tools"
         intro="Everything you need to choose, combine and maintain a stack — grounded in the verified catalog and official documentation."
-        accent="#3ecf8e"
+        accent="#ff5a1f"
         stats={[
           { label: "Tools", value: String(FEATURES.length) },
           { label: "Groups", value: String(FEATURE_GROUPS.length) },
@@ -31,18 +33,19 @@ export default function IntelligencePage() {
       <div className="mx-auto max-w-[1440px] px-4 py-12 sm:px-8 xl:px-12">
         <div className="space-y-16">
           {FEATURE_GROUPS.map((g, index) => {
-            const accent = "#3ecf8e";
+            const accent = GROUP_ACCENTS[index % GROUP_ACCENTS.length];
             return (
               <section key={g.id} aria-labelledby={`group-${g.id}`}>
                 <div className="flex items-start gap-4">
                   <span
-                    className="label flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-line bg-surface-2 font-mono text-sm text-muted"
+                    className="label flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border font-mono text-sm"
+                    style={{ borderColor: `color-mix(in srgb, ${accent} 55%, var(--line))`, color: accent }}
                     aria-hidden="true"
                   >
                     {String(index + 1).padStart(2, "0")}
                   </span>
                   <div className="min-w-0 flex-1">
-                    <h2 id={`group-${g.id}`} className="flex items-center gap-2.5 font-display text-2xl font-bold sm:text-3xl">
+                    <h2 id={`group-${g.id}`} className="display-title flex items-center gap-2.5 text-2xl text-text sm:text-3xl">
                       <span className="h-2 w-2 rounded-full" style={{ background: accent }} aria-hidden="true" />
                       {g.title}
                     </h2>
@@ -51,16 +54,21 @@ export default function IntelligencePage() {
                   <span className="label mt-2 hidden text-[0.625rem] text-muted sm:block">{featuresIn(g.id).length} tools</span>
                 </div>
 
-                <div className="mt-5 border-t border-line" aria-hidden="true" />
+                <div className="rainbow-line mt-5 opacity-80" aria-hidden="true" />
 
                 <ul className="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
                   {featuresIn(g.id).map((f) => (
                     <li key={f.href}>
                       <Link
                         href={f.href}
-                        className="panel group flex h-full flex-col gap-4 p-6 transition hover:-translate-y-0.5 hover:border-line-strong hover:shadow-[var(--shadow-md)]"
+                        className="panel group relative flex h-full flex-col gap-4 overflow-hidden p-6 transition hover:-translate-y-0.5 hover:border-line-strong hover:shadow-[var(--shadow-md)]"
+                        style={{ borderTopColor: accent, borderTopWidth: 2 }}
                       >
-                        <span className="flex h-11 w-11 items-center justify-center rounded-lg border border-line bg-surface-2 text-muted transition group-hover:text-text">
+                        <span className="rainbow-line absolute inset-x-0 bottom-0 h-0.5 opacity-70" aria-hidden="true" />
+                        <span
+                          className="flex h-11 w-11 items-center justify-center rounded-lg border bg-surface-2 transition"
+                          style={{ color: accent, borderColor: `color-mix(in srgb, ${accent} 35%, var(--line))` }}
+                        >
                           <FeatureIcon name={f.icon} size={20} />
                         </span>
                         <span>

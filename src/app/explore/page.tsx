@@ -17,11 +17,12 @@ export default async function ExplorePage() {
   return (
     <div className="mx-auto max-w-[1440px] px-4 py-12 sm:px-8 xl:px-12">
       <p className="label flex items-center gap-2 text-muted">
-        <span className="h-1.5 w-1.5 rounded-full bg-terminal" aria-hidden="true" /> Home / Explore
+        <span className="h-1.5 w-1.5 rounded-full bg-primary" aria-hidden="true" /> Home / Explore
       </p>
-      <h1 className="mt-3 font-display text-4xl font-bold tracking-tight sm:text-6xl">
-        Explore all <span className="text-terminal">tools</span>
+      <h1 className="display-title mt-3 text-4xl text-text sm:text-6xl">
+        Explore all <span className="text-primary">tools</span>
       </h1>
+      <span className="rainbow-line-short mt-5 block" aria-hidden="true" />
       <p className="mt-4 max-w-2xl text-lg text-muted">
         {tools.length} verified tools across {categories.length} categories. Search by name, feature or use case, then narrow down by category,
         tool type and how you run it — pricing and open source are one click away above.

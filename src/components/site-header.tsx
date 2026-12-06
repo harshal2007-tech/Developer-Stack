@@ -65,13 +65,14 @@ export function SiteHeader({ categories }: { categories: NavCategory[] }) {
   const toggle = (m: Exclude<Menu, null>) => setMenu((v) => (v === m ? null : m));
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-ink/90 backdrop-blur">
+    <header className="sticky top-0 z-40 border-b border-line bg-ink/85 backdrop-blur-xl">
+      <div className="rainbow-line absolute inset-x-0 bottom-0 opacity-90" aria-hidden="true" />
       <a href="#main" className="label sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:bg-cta focus:p-2 focus:text-cta-ink">
         Skip to content
       </a>
-      <div className="mx-auto flex h-[72px] max-w-[1440px] items-center justify-between gap-4 px-4 sm:px-8 xl:px-12">
+      <div className="mx-auto flex h-[76px] max-w-[1440px] items-center justify-between gap-4 px-4 sm:px-8 xl:px-12">
         <Link href="/" className="group flex items-center gap-2.5" aria-label="Developer AI Stack home">
-          <BrandLockup nameClassName="hidden min-[360px]:inline" />
+          <BrandLockup size={36} nameClassName="hidden min-[360px]:inline text-[17px]" />
         </Link>
 
         <nav ref={navRef} className="hidden items-center gap-0.5 xl:flex" aria-label="Main">
@@ -160,7 +161,7 @@ export function SiteHeader({ categories }: { categories: NavCategory[] }) {
           <button
             type="button"
             onClick={openCommandPalette}
-            className="flex h-10 w-10 items-center justify-center rounded border border-line 2xl:hidden"
+            className="flex h-10 w-10 items-center justify-center rounded-md border border-line bg-surface-2 transition hover:border-primary hover:text-primary 2xl:hidden"
             aria-label="Search"
           >
             <Search size={17} aria-hidden="true" />
@@ -168,7 +169,7 @@ export function SiteHeader({ categories }: { categories: NavCategory[] }) {
           <UserMenu />
           <button
             type="button"
-            className="flex h-10 w-10 items-center justify-center rounded border border-line xl:hidden"
+            className="flex h-10 w-10 items-center justify-center rounded-md border border-line bg-surface-2 transition hover:border-primary xl:hidden"
             onClick={() => setMobileOpen((v) => !v)}
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav"
@@ -206,20 +207,22 @@ function MegaPanel({ children }: { children: ReactNode }) {
   return (
     <div className="absolute inset-x-0 top-full border-b border-line bg-surface shadow-[var(--shadow-md)]">
       <div className="mx-auto max-w-[1440px] px-4 py-5 sm:px-8 xl:px-12">{children}</div>
+      <div className="rainbow-line absolute inset-x-0 bottom-0 opacity-90" aria-hidden="true" />
     </div>
   );
 }
 
 const pill = (active: boolean) =>
   cn(
-    "flex h-9 items-center gap-1 rounded-md px-3 text-sm font-medium transition",
-    active ? "bg-surface-2 text-text" : "text-muted hover:bg-surface-2 hover:text-text",
+    "relative flex h-10 items-center gap-1 px-3 text-[0.8125rem] font-semibold tracking-[-0.01em] transition",
+    active ? "text-text" : "text-muted hover:text-text",
   );
 
 function MenuButton({ label, open, active, onClick }: { label: string; open: boolean; active: boolean; onClick: () => void }) {
   return (
     <button type="button" onClick={onClick} aria-expanded={open} aria-haspopup="true" className={pill(active)}>
       {label} <ChevronDown size={13} aria-hidden="true" className={cn("transition", open && "rotate-180")} />
+      {active ? <span className="absolute inset-x-3 bottom-0 h-0.5 bg-primary" aria-hidden="true" /> : null}
     </button>
   );
 }
@@ -228,6 +231,7 @@ function NavLink({ href, label, active }: { href: string; label: string; active:
   return (
     <Link href={href} aria-current={active ? "page" : undefined} className={pill(active)}>
       {label}
+      {active ? <span className="absolute inset-x-3 bottom-0 h-0.5 bg-primary" aria-hidden="true" /> : null}
     </Link>
   );
 }
@@ -245,7 +249,7 @@ function UserMenu() {
 
   if (!isAuthenticated) {
     return (
-      <Link href="/signin" className="btn btn-ghost h-9 px-3.5 text-[0.6875rem]" aria-label="Sign in">
+      <Link href="/signin" className="btn btn-primary h-9 px-3.5 text-[0.625rem]" aria-label="Sign in">
         <User size={15} aria-hidden="true" />
         <span className="hidden sm:inline">Sign in</span>
       </Link>
@@ -315,8 +319,8 @@ function MobileLink({ href, label, isActive }: { href: string; label: string; is
       href={href}
       aria-current={isActive(href) ? "page" : undefined}
       className={cn(
-        "label block rounded border px-3 py-3",
-        isActive(href) ? "border-line bg-surface-2 text-text" : "border-transparent text-text hover:bg-surface-2",
+        "label block rounded-md border px-3 py-3 transition",
+        isActive(href) ? "border-line bg-surface-2 text-primary" : "border-transparent text-text hover:bg-surface-2",
       )}
     >
       {label}
@@ -329,7 +333,7 @@ function MobileNav({ categories, isActive }: { categories: NavCategory[]; isActi
   const router = useRouter();
   const [q, setQ] = useState("");
   return (
-    <nav id="mobile-nav" className="max-h-[calc(100dvh-72px)] overflow-y-auto border-t border-line px-4 pb-6 pt-4 xl:hidden" aria-label="Mobile">
+    <nav id="mobile-nav" className="max-h-[calc(100dvh-76px)] overflow-y-auto border-t border-line px-4 pb-6 pt-4 xl:hidden" aria-label="Mobile">
       <form
         role="search"
         onSubmit={(e) => {

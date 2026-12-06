@@ -1,69 +1,84 @@
 @import "tailwindcss";
 
 /*
- * Design tokens. The default theme is a dark charcoal interface with graphite
- * surfaces; the white theme stays available from Settings. Category accents
- * are used sparingly (stripes, icon tiles, dots), never as large fills.
+ * Editorial signal system.
+ *
+ * Hackloop's black-and-cream editorial contrast, Freestack's colour-coded
+ * grid and Ghartakk's confident warmth, distilled into one product UI:
+ * warm near-black surfaces, oversized display type, bright category colour
+ * blocks and a single six-stop "rainbow" hairline that runs under cards and
+ * section rules. The light theme keeps the same structure on warm paper.
  */
 :root {
-  --ink: #0b0d0e;
-  --surface: #121518;
-  --surface-2: #181c20;
-  --line: #272c31;
-  --line-strong: #3a4148;
-  --text: #eef0f2;
-  --muted: #9aa2ac;
-  --paper: #121518;
-  --paper-ink: #eef0f2;
-  --paper-muted: #9aa2ac;
-  --paper-line: #272c31;
-  --primary: #3ecf8e;
-  --terminal: #3ecf8e;
-  --amber: #f5b544;
-  --coral: #f87171;
-  --sky: #7cc4f5;
-  --violet: #a78bfa;
-  --cta: #f1f3f4;
-  --cta-ink: #0b0d0e;
-  --ring: #7cc4f5;
-  --ok: #4ade80;
-  --warn: #fbbf24;
-  --bad: #f87171;
-  --info: #7cc4f5;
-  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.3);
-  --shadow-md: 0 8px 24px rgb(0 0 0 / 0.28);
-  --shadow-lg: 0 18px 48px rgb(0 0 0 / 0.38);
+  --ink: #08090a;
+  --surface: #0e0f11;
+  --surface-2: #151619;
+  --line: #26272b;
+  --line-strong: #3c3e44;
+  --text: #f4f1e8;
+  --muted: #99968e;
+  --paper: #0e0f11;
+  --paper-ink: #f4f1e8;
+  --paper-muted: #99968e;
+  --paper-line: #26272b;
+  --primary: #ff5a1f;
+  --terminal: #ff5a1f;
+  --signal: #d8ff3e;
+  --amber: #ffc53d;
+  --coral: #ff5c8a;
+  --sky: #6ea8ff;
+  --violet: #b18cff;
+  --cta: #ff5a1f;
+  --cta-ink: #09090a;
+  --ring: #d8ff3e;
+  --ok: #7ee787;
+  --warn: #ffc53d;
+  --bad: #ff6b6b;
+  --info: #6ea8ff;
+  --rainbow: linear-gradient(
+    90deg,
+    #ff5a1f 0%,
+    #ffc53d 20%,
+    #d8ff3e 40%,
+    #3ddbd9 60%,
+    #6ea8ff 80%,
+    #b18cff 100%
+  );
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.35);
+  --shadow-md: 0 10px 28px rgb(0 0 0 / 0.32);
+  --shadow-lg: 0 24px 60px rgb(0 0 0 / 0.45);
   color-scheme: dark;
 }
 
 [data-theme="light"] {
-  --ink: #ffffff;
-  --surface: #ffffff;
-  --surface-2: #f5f6f8;
-  --line: #e4e7ec;
-  --line-strong: #cfd4dc;
-  --text: #0f1115;
-  --muted: #5b6170;
-  --paper: #ffffff;
-  --paper-ink: #0f1115;
-  --paper-muted: #5b6170;
-  --paper-line: #eceef2;
-  --primary: #047857;
-  --terminal: #047857;
-  --amber: #b45309;
-  --coral: #d93036;
-  --sky: #0369a1;
+  --ink: #f7f4ec;
+  --surface: #fffdf8;
+  --surface-2: #f1ede3;
+  --line: #ddd7c9;
+  --line-strong: #c3bcab;
+  --text: #111110;
+  --muted: #625e55;
+  --paper: #fffdf8;
+  --paper-ink: #111110;
+  --paper-muted: #625e55;
+  --paper-line: #e6e0d3;
+  --primary: #d9480f;
+  --terminal: #d9480f;
+  --signal: #5c7400;
+  --amber: #a16207;
+  --coral: #c2255c;
+  --sky: #1d4ed8;
   --violet: #6d28d9;
-  --cta: #0f1115;
-  --cta-ink: #ffffff;
-  --ring: #2563eb;
+  --cta: #111110;
+  --cta-ink: #fffdf8;
+  --ring: #d9480f;
   --ok: #047857;
   --warn: #92400e;
   --bad: #b91c1c;
   --info: #0369a1;
-  --shadow-sm: 0 1px 2px rgb(15 17 21 / 0.06), 0 1px 3px rgb(15 17 21 / 0.06);
-  --shadow-md: 0 4px 12px rgb(15 17 21 / 0.06), 0 12px 32px rgb(15 17 21 / 0.08);
-  --shadow-lg: 0 8px 24px rgb(15 17 21 / 0.08), 0 24px 64px rgb(15 17 21 / 0.1);
+  --shadow-sm: 0 1px 2px rgb(17 17 16 / 0.06), 0 1px 3px rgb(17 17 16 / 0.06);
+  --shadow-md: 0 4px 12px rgb(17 17 16 / 0.06), 0 14px 34px rgb(17 17 16 / 0.08);
+  --shadow-lg: 0 8px 24px rgb(17 17 16 / 0.08), 0 24px 64px rgb(17 17 16 / 0.1);
   color-scheme: light;
 }
 
@@ -81,6 +96,7 @@
   --color-paper-line: var(--paper-line);
   --color-primary: var(--primary);
   --color-terminal: var(--terminal);
+  --color-signal: var(--signal);
   --color-amber: var(--amber);
   --color-coral: var(--coral);
   --color-sky: var(--sky);
@@ -92,23 +108,25 @@
   --color-bad: var(--bad);
   --color-info: var(--info);
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-space-grotesk), var(--font-inter), sans-serif;
+  --font-display: var(--font-bricolage), var(--font-inter), ui-sans-serif, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, monospace;
 }
 
 html {
   background: var(--ink);
   color: var(--text);
-  scroll-padding-top: 88px;
+  scroll-padding-top: 92px;
 }
 
 body {
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
 ::selection {
-  background: color-mix(in srgb, var(--primary) 30%, transparent);
+  background: var(--signal);
+  color: #09090a;
 }
 
 :focus-visible {
@@ -130,6 +148,15 @@ body {
     font-size: 0.6875rem;
   }
 
+  /* Editorial section titles. */
+  .display-title {
+    font-family: var(--font-display);
+    text-transform: uppercase;
+    font-weight: 800;
+    line-height: 0.92;
+    letter-spacing: -0.035em;
+  }
+
   .btn {
     display: inline-flex;
     align-items: center;
@@ -137,13 +164,13 @@ body {
     gap: 0.5rem;
     height: 2.75rem;
     padding: 0 1.25rem;
-    border-radius: 8px;
+    border-radius: 6px;
     font-family: var(--font-mono);
     font-size: 0.75rem;
     font-weight: 700;
     letter-spacing: 0.1em;
     text-transform: uppercase;
-    transition: transform 120ms ease, box-shadow 120ms ease, background 120ms ease, border-color 120ms ease;
+    transition: transform 120ms ease, box-shadow 120ms ease, background 120ms ease, border-color 120ms ease, color 120ms ease;
     white-space: nowrap;
   }
   .btn:disabled {
@@ -153,15 +180,18 @@ body {
   .btn-primary {
     background: var(--cta);
     color: var(--cta-ink);
+    border: 1px solid var(--cta);
     box-shadow: var(--shadow-sm);
   }
   .btn-primary:hover:not(:disabled) {
     transform: translateY(-1px);
+    background: color-mix(in srgb, var(--cta) 86%, var(--text));
     box-shadow: var(--shadow-md);
   }
   .btn-outline {
     border: 1px solid var(--line-strong);
     color: var(--text);
+    background: transparent;
   }
   .btn-outline:hover:not(:disabled) {
     background: var(--surface-2);
@@ -181,28 +211,43 @@ body {
     color: var(--coral);
   }
 
-  /* Tool cards: graphite surface with a thin accent stripe in the category colour. */
+  /* The signature: one six-colour hairline used under cards and rules. */
+  .rainbow-line {
+    height: 3px;
+    width: 100%;
+    background: var(--rainbow);
+  }
+  .rainbow-line-short {
+    height: 3px;
+    width: 5.5rem;
+    background: var(--rainbow);
+  }
+
+  /* Tool cards: a saturated category head over a graphite body, finished
+     with the rainbow hairline. */
   .paper-card {
     position: relative;
     background: var(--paper);
     color: var(--paper-ink);
-    border: 1px solid color-mix(in srgb, var(--accent, var(--line-strong)) 24%, var(--line));
-    border-radius: 12px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
     box-shadow: var(--shadow-sm);
-    transition: transform 150ms ease, box-shadow 150ms ease, border-color 150ms ease;
+    transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
   }
-  .paper-card::before {
+  .paper-card::after {
     content: "";
     position: absolute;
-    inset: 0 0 auto;
-    height: 3px;
-    border-radius: 12px 12px 0 0;
-    background: var(--accent, var(--line-strong));
+    inset: auto 0 0;
+    height: 2px;
+    border-radius: 0 0 10px 10px;
+    background: var(--rainbow);
+    opacity: 0.85;
+    pointer-events: none;
   }
   .paper-card:hover {
-    transform: translateY(-2px);
+    transform: translateY(-3px);
     box-shadow: var(--shadow-md);
-    border-color: color-mix(in srgb, var(--accent, var(--line-strong)) 45%, var(--line));
+    border-color: color-mix(in srgb, var(--accent, var(--line-strong)) 42%, var(--line));
   }
 
   /* Icon tile tinted with the surrounding --accent. */
@@ -226,52 +271,58 @@ body {
     color: color-mix(in srgb, var(--accent, var(--terminal)) 68%, var(--text));
   }
 
-  /* In dark mode a saturated category header would turn a grid into a
-     rainbow. Keep the identity in the stripe and tint, not a full fill. */
+  /* Category header block on every tool card. Black type keeps the bright
+     category palette legible in both themes. */
   .tool-card-head {
     background: var(--accent);
     color: #0b0b10;
+    border-bottom: 1px solid color-mix(in srgb, var(--accent) 55%, #000);
   }
-  [data-theme="dark"] .tool-card-head {
-    background: var(--surface-2);
-    color: var(--text);
-    border-bottom: 1px solid var(--line);
+  .tool-card-head .tool-card-logo {
+    background: rgb(255 255 255 / 0.5);
+    border-color: rgb(11 11 16 / 0.16);
+    color: #0b0b10;
   }
-  [data-theme="dark"] .tool-card-head .tool-card-kicker {
-    color: var(--muted);
+  .tool-card-head .tool-card-kicker {
+    color: rgb(11 11 16 / 0.72);
   }
-  [data-theme="dark"] .tool-card-head .tool-card-title {
-    color: var(--text);
+  .tool-card-head .tool-card-title {
+    color: #0b0b10;
   }
-  [data-theme="dark"] .tool-card-head .tool-card-logo {
-    border-color: color-mix(in srgb, var(--accent) 22%, var(--line));
-    background: var(--surface);
-    color: color-mix(in srgb, var(--accent) 62%, var(--text));
+  .tool-card-head button {
+    background: rgb(255 255 255 / 0.5);
+    border-color: rgb(11 11 16 / 0.16);
+    color: #0b0b10;
+  }
+  .tool-card-head button:hover {
+    background: rgb(255 255 255 / 0.78);
+    border-color: rgb(11 11 16 / 0.3);
+    color: #0b0b10;
   }
   [data-theme="dark"] .paper-card {
-    border-color: var(--line);
     background: var(--surface);
-  }
-  [data-theme="dark"] .paper-card::before {
-    background: color-mix(in srgb, var(--accent, var(--line-strong)) 48%, var(--line-strong));
   }
   [data-theme="dark"] .accent-tile {
     color: color-mix(in srgb, var(--accent) 70%, var(--text));
     background: color-mix(in srgb, var(--accent) 9%, var(--surface-2));
     border-color: color-mix(in srgb, var(--accent) 22%, var(--line));
   }
+  [data-theme="dark"] .chip {
+    background: var(--surface-2);
+    border-color: var(--line);
+  }
 
   .panel {
     background: var(--surface);
     border: 1px solid var(--line);
-    border-radius: 12px;
+    border-radius: 10px;
   }
 
   .field {
     width: 100%;
     height: 2.75rem;
     padding: 0 0.875rem;
-    border-radius: 8px;
+    border-radius: 6px;
     background: var(--surface);
     border: 1px solid var(--line);
     color: var(--text);
@@ -282,8 +333,8 @@ body {
   }
   .field:focus {
     outline: none;
-    border-color: var(--ring);
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--ring) 18%, transparent);
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 18%, transparent);
   }
   textarea.field {
     height: auto;
@@ -331,13 +382,53 @@ body {
   }
 }
 
-/* Subtle dotted grid behind heroes. */
+/* Editorial dot grid, warmed up with two restrained colour washes. */
 .grid-bg {
-  background-image: radial-gradient(color-mix(in srgb, var(--muted) 12%, transparent) 1px, transparent 1px);
-  background-size: 22px 22px;
+  background-image: radial-gradient(color-mix(in srgb, var(--muted) 13%, transparent) 1px, transparent 1px);
+  background-size: 24px 24px;
 }
 [data-theme="dark"] .grid-bg {
-  background-image: radial-gradient(color-mix(in srgb, var(--muted) 8%, transparent) 1px, transparent 1px);
+  background-image: radial-gradient(color-mix(in srgb, var(--text) 8%, transparent) 1px, transparent 1px);
+}
+
+.hero-wash {
+  background:
+    radial-gradient(52rem 30rem at 8% -6%, color-mix(in srgb, #ff5a1f 16%, transparent), transparent 68%),
+    radial-gradient(42rem 26rem at 92% 4%, color-mix(in srgb, #d8ff3e 9%, transparent), transparent 64%),
+    radial-gradient(36rem 24rem at 62% 110%, color-mix(in srgb, #6ea8ff 8%, transparent), transparent 70%);
+}
+[data-theme="light"] .hero-wash {
+  background:
+    radial-gradient(52rem 30rem at 8% -6%, color-mix(in srgb, #ff5a1f 12%, transparent), transparent 68%),
+    radial-gradient(42rem 26rem at 92% 4%, color-mix(in srgb, #d8ff3e 24%, transparent), transparent 64%);
+}
+
+/* Outline type for the oversized footer / background wordmarks. */
+.text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1px var(--line-strong);
+}
+
+/* Category ticker under the hero. */
+.marquee {
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 42s linear infinite;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -347,5 +438,8 @@ body {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+  .marquee-track {
+    animation: none !important;
   }
 }

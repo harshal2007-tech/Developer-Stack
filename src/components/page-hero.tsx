@@ -5,16 +5,16 @@ import { cn } from "@/lib/utils";
 export type Crumb = { href: string; label: string };
 
 /**
- * Colourful page header used across the app. Each page gets one accent
- * (category, feature group or product area) so the UI stays recognisable
- * without turning every surface into a rainbow.
+ * Editorial page header used across the app. Each page keeps one accent
+ * (category, feature group or product area), a short rainbow rule and
+ * oversized display type so the system reads as one publication.
  */
 export function PageHero({
   eyebrow,
   title,
   accentWord,
   intro,
-  accent = "#3ecf8e",
+  accent = "#ff5a1f",
   icon,
   crumbs = [],
   stats = [],
@@ -34,20 +34,23 @@ export function PageHero({
   className?: string;
 }) {
   return (
-    <section className={cn("relative overflow-hidden border-b border-line", className)} style={{ ["--accent" as string]: accent } as CSSProperties}>
-      <div className="absolute inset-x-0 top-0 h-px bg-line" aria-hidden="true" />
+    <section
+      className={cn("relative overflow-hidden border-b border-line", className)}
+      style={{ ["--accent" as string]: accent } as CSSProperties}
+    >
+      <div className="rainbow-line absolute inset-x-0 top-0 opacity-80" aria-hidden="true" />
       <div className="relative mx-auto max-w-[1440px] px-4 pb-11 pt-10 sm:px-8 xl:px-12">
         {crumbs.length ? (
           <nav aria-label="Breadcrumb" className="label flex flex-wrap items-center gap-1.5 text-muted">
             {crumbs.map((c, i) => (
               <span key={c.href} className="flex items-center gap-1.5">
-                {i > 0 ? <span aria-hidden="true">/</span> : null}
+                {i > 0 ? <span aria-hidden="true" className="text-line-strong">/</span> : null}
                 <Link href={c.href} className="hover:text-text">
                   {c.label}
                 </Link>
               </span>
             ))}
-            <span aria-hidden="true">/</span>
+            <span aria-hidden="true" className="text-line-strong">/</span>
             <span className="text-text">
               {title}
               {accentWord ? ` ${accentWord}` : ""}
@@ -55,18 +58,20 @@ export function PageHero({
           </nav>
         ) : null}
 
-        <div className="mt-5 flex flex-col gap-5 sm:flex-row sm:items-start sm:gap-6">
+        <div className={cn("flex flex-col gap-5 sm:flex-row sm:items-start sm:gap-6", crumbs.length ? "mt-7" : "mt-2")}>
           {icon ? (
-            <span
-              className="accent-tile h-14 w-14 shrink-0 rounded-xl"
-              aria-hidden="true"
-            >
+            <span className="accent-tile h-14 w-14 shrink-0 rounded-lg" aria-hidden="true">
               {icon}
             </span>
           ) : null}
           <div className="min-w-0">
-            {eyebrow ? <p className="label accent-text">{eyebrow}</p> : null}
-            <h1 className="mt-2 font-display text-4xl font-bold tracking-tight sm:text-6xl">
+            {eyebrow ? (
+              <p className="label flex items-center gap-2 accent-text">
+                <span className="h-1.5 w-1.5 rounded-full bg-current" aria-hidden="true" />
+                {eyebrow}
+              </p>
+            ) : null}
+            <h1 className="display-title mt-2 text-[2.6rem] text-text sm:text-6xl">
               {title}
               {accentWord ? (
                 <>
@@ -75,6 +80,7 @@ export function PageHero({
                 </>
               ) : null}
             </h1>
+            <span className="rainbow-line-short mt-5 block" aria-hidden="true" />
             {intro ? <p className="mt-4 max-w-3xl text-lg leading-relaxed text-muted">{intro}</p> : null}
           </div>
         </div>
@@ -82,13 +88,10 @@ export function PageHero({
         {stats.length ? (
           <dl className="mt-7 flex flex-wrap gap-2.5">
             {stats.map((s) => (
-              <div
-                key={s.label}
-                className="flex items-baseline gap-2 rounded-full border px-3.5 py-1.5"
-                style={{ borderColor: `${accent}44`, background: `${accent}0d` }}
-              >
+              <div key={s.label} className="flex items-baseline gap-2 rounded-md border border-line bg-surface px-3.5 py-2">
+                <span className="h-1.5 w-1.5 shrink-0 rounded-full" style={{ background: accent }} aria-hidden="true" />
                 <dt className="label text-[0.625rem] text-muted">{s.label}</dt>
-                <dd className="accent-text font-display text-sm font-bold">{s.value}</dd>
+                <dd className="font-display text-base font-bold text-text">{s.value}</dd>
               </div>
             ))}
           </dl>

@@ -41,7 +41,7 @@ export default async function WorkflowPage({ params }: PageProps<"/workflows/[id
               <span className="label inline-flex items-center gap-1.5 rounded-full border border-line bg-surface-2 px-2.5 py-1 text-[0.625rem] text-text">
                 <span
                   className="h-1.5 w-1.5 rounded-full"
-                  style={{ background: w.level === "Beginner" ? "#3ecf8e" : "#f5b544" }}
+                  style={{ background: w.level === "Beginner" ? "#7ee787" : "#ffc53d" }}
                   aria-hidden="true"
                 />
                 {w.level}

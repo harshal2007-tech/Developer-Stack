@@ -4,7 +4,7 @@
 
 <h1 align="center">Developer AI Stack</h1>
 
-<p align="center"><strong>Build on verified ground.</strong></p>
+<p align="center"><strong>Use smarter. Build better.</strong></p>
 
 <p align="center">
   A verified index of developer tools, open-source projects, AI models and MCP servers — with the evidence to choose between them.
@@ -24,7 +24,7 @@
 
 Developer AI Stack is a working directory for people choosing a modern stack. It combines a **400-tool catalog** with comparison, compatibility, cost, licence and maintenance tools, so a shortlist can be checked against official sources before it becomes architecture.
 
-The default theme is a warm graphite dark interface. The light theme is a first-class alternative. Both share the same six-item navigation: **Dashboard, Explore, Categories, Open Source, Build, Bookmarks**.
+The default theme is a warm near-black editorial interface with colour-coded cards and a six-stop rainbow hairline. The light theme is a first-class alternative. Both share the same six-item navigation: **Dashboard, Explore, Categories, Open Source, Build, Bookmarks**.
 
 ## What you can do
 
@@ -41,11 +41,11 @@ The default theme is a warm graphite dark interface. The light theme is a first-
 
 ## Design
 
-- **One accent, used sparingly.** Signal green marks actions, selected states and verification. In dark mode, category colour is limited to a thin stripe or icon tint; the light theme keeps its full-colour card headers.
-- **Graphite, not neon.** Dark surfaces use near-black warm graphite, quiet borders and restrained shadows. No gradient blobs or glow effects.
-- **A real brand mark.** Three stacked planes with a signal-green top layer, shared by the header, footer, favicon and Open Graph metadata.
-- **Readable in both themes.** Light mode keeps full-contrast text and dark-green accents; the theme switcher stays available in Settings and the command palette.
-- **Built for scanning.** Space Grotesk for display, Inter for body copy and JetBrains Mono for labels and technical values.
+- **Editorial, not template.** Warm near-black surfaces, cream type and oversized Bricolage Grotesque headlines give the product a publication-like voice. The light theme keeps the same structure on warm paper.
+- **Colour with a job.** Category colour blocks identify tools at a glance; signal orange marks actions and the lime highlight carries the slogan. A six-stop rainbow hairline runs under cards, section rules, the header and the footer.
+- **A real brand mark.** Three stacked planes with an orange top layer, shared by the header, footer, favicon and Open Graph metadata.
+- **Readable in both themes.** Light mode keeps full-contrast text and dark-orange accents; the theme switcher stays available in Settings and the command palette.
+- **Built for scanning.** Bricolage Grotesque for display, Inter for body copy and JetBrains Mono for labels and technical values.
 
 ## Screens
 
@@ -64,7 +64,7 @@ The default theme is a warm graphite dark interface. The light theme is a first-
 | Frontend | Next.js 16 (App Router, Cache Components), React 19, TypeScript, Tailwind CSS 4 |
 | Backend / database | Convex (queries, mutations, file storage) |
 | Auth | Convex Auth 2 (username + password) |
-| Design | Custom Tailwind design tokens (`src/app/globals.css`), Space Grotesk / Inter / JetBrains Mono, inline SVG brand system |
+| Design | Custom Tailwind design tokens (`src/app/globals.css`), Bricolage Grotesque / Inter / JetBrains Mono, inline SVG brand system |
 | Testing | Playwright (desktop + mobile projects) |
 | Hosting | Vercel (frontend) + Convex Cloud (backend) |
 

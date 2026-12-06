@@ -91,7 +91,7 @@ export const HOSTING_LABEL: Record<Hosting, string> = {
 
 export const SITE = {
   name: "Developer AI Stack",
-  tagline: "Build on verified ground.",
+  tagline: "Use smarter. Build better.",
   description:
     "Discover, compare and verify the tools, open-source projects, AI models and MCP servers you need to build, launch and scale professional applications.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",

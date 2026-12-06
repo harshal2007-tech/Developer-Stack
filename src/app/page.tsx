@@ -1,10 +1,12 @@
-import { ArrowRight, Check, Layers, Search } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Check, Layers, Search } from "lucide-react";
 import Link from "next/link";
 import { CategoryIcon } from "@/components/icons";
 import { SectionHeader } from "@/components/section-header";
 import { ToolCard, categoryMeta } from "@/components/tool-card";
 import { STACKS } from "@/data/stacks";
 import { getAllTools, getCategories, type ToolCardData } from "@/lib/catalog";
+
+const STACK_COLORS = ["#ff5a1f", "#d8ff3e", "#6ea8ff", "#ff5c8a", "#b18cff", "#ffc53d", "#3ddbd9"];
 
 export default async function HomePage() {
   const [categories, tools] = await Promise.all([getCategories(), getAllTools()]);
@@ -16,116 +18,193 @@ export default async function HomePage() {
   const saas = STACKS.find((s) => s.id === "saas")!;
   const previewLayers = saas.layers.filter((l) => l.role !== "Database").slice(0, 7);
   const stackLayers = STACKS.reduce((sum, s) => sum + s.layers.length, 0);
+  const openSource = tools.filter((t) => t.licenseType === "open_source").length;
 
   return (
     <>
       {/* ── Hero ─────────────────────────────────────────── */}
-      <section className="grid-bg relative overflow-hidden border-b border-line">
-        <div className="relative mx-auto grid max-w-[1440px] items-center gap-14 px-4 py-14 sm:px-8 lg:grid-cols-[1fr_430px] lg:py-20 xl:px-12">
-          <div>
-            <p className="label inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1.5 text-muted">
-              <span className="h-1.5 w-1.5 rounded-full bg-terminal" aria-hidden="true" />
-              Verified developer index · {tools.length} tools
-            </p>
-            <h1 className="mt-7 max-w-3xl font-display text-5xl font-bold leading-[0.98] tracking-[-0.04em] sm:text-6xl xl:text-[5.4rem]">
-              Build on{" "}
-              <br />
-              verified ground<span className="text-terminal">.</span>
-            </h1>
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">
-              Every tool is checked against official pricing, licenses and live GitHub data. Compare the options, then build a stack you can
-              defend.
-            </p>
-            <form
-              action="/explore"
-              role="search"
-              className="mt-8 flex max-w-2xl items-center gap-2 rounded-xl border border-line-strong bg-surface p-2 pl-4 shadow-[var(--shadow-md)] focus-within:border-text"
-            >
-              <Search size={18} className="shrink-0 text-muted" aria-hidden="true" />
-              <label htmlFor="hero-search" className="sr-only">
-                Search developer tools
-              </label>
-              <input
-                id="hero-search"
-                name="q"
-                type="search"
-                placeholder="Search developer tools, AI agents, platforms..."
-                className="focus-inset h-11 min-w-0 flex-1 bg-transparent text-base text-text placeholder:text-muted"
-              />
-              <button type="submit" className="btn btn-primary h-11 px-5">
-                Search
-              </button>
-            </form>
-            <div className="mt-5 flex flex-wrap gap-3">
-              <Link href="/explore" className="btn btn-primary h-11 px-5">
-                Explore tools <ArrowRight size={16} aria-hidden="true" />
-              </Link>
-              <Link href="/stack-builder" className="btn btn-outline h-11 px-5">
-                <Layers size={16} aria-hidden="true" /> Build my tech stack
-              </Link>
-            </div>
-            <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-xs text-muted">
-              {["Official pricing and licenses", "Live GitHub activity", "Sources linked on every tool"].map((item) => (
-                <li key={item} className="flex items-center gap-1.5">
-                  <Check size={13} className="text-terminal" aria-hidden="true" /> {item}
-                </li>
-              ))}
-            </ul>
-            <p className="mt-5 text-xs text-muted">
-              Press <kbd className="label rounded border border-line bg-surface px-1.5 py-0.5 text-[0.625rem]">Ctrl K</kbd> to search tools, workflows and
-              features.
-            </p>
-          </div>
+      <section className="hero-wash grid-bg relative overflow-hidden border-b border-line">
+        <div className="relative mx-auto max-w-[1440px] px-4 pb-14 pt-12 sm:px-8 lg:pb-16 lg:pt-16 xl:px-12">
+          <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_420px] lg:gap-10">
+            <div>
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+                <span className="label inline-flex items-center gap-2 rounded-full border border-line bg-surface/80 px-3 py-1.5 text-text">
+                  <span className="relative flex h-2 w-2" aria-hidden="true">
+                    <span className="absolute inline-flex h-full w-full rounded-full bg-signal opacity-30" />
+                    <span className="relative inline-flex h-2 w-2 rounded-full bg-signal" />
+                  </span>
+                  Live verified index
+                </span>
+                <span className="label text-muted">
+                  {tools.length} tools / {categories.length} categories
+                </span>
+              </div>
 
-          {/* Stack preview panel */}
-          <Link
-            href="/stack-builder?type=saas"
-            className="block overflow-hidden rounded-xl border border-t-2 border-line border-t-terminal bg-surface shadow-[var(--shadow-lg)] transition hover:-translate-y-0.5 hover:border-line-strong"
-            aria-label="View the recommended SaaS stack"
-          >
-            <div className="flex h-10 items-center gap-2 border-b border-line bg-surface-2 px-4">
-              <span className="h-2 w-2 rounded-full bg-line-strong" />
-              <span className="h-2 w-2 rounded-full bg-line-strong" />
-              <span className="h-2 w-2 rounded-full bg-line-strong" />
-              <span className="label ml-2 text-[0.625rem] text-muted">stack.recommend / saas</span>
-            </div>
-            <ul>
-              {previewLayers.map((layer, index) => {
-                const tool = bySlug.get(layer.tool);
-                return (
-                  <li key={layer.role} className="flex h-[50px] items-center justify-between gap-4 border-b border-line px-5 last:border-0">
-                    <span className="flex items-center gap-3">
-                      <span className="font-mono text-[0.625rem] text-muted">{String(index + 1).padStart(2, "0")}</span>
-                      <span className="label text-[0.625rem] text-muted">{layer.role}</span>
-                    </span>
-                    <span className="truncate font-display text-base font-bold">{tool?.name.replace(/ \(.*\)/, "") ?? layer.tool}</span>
+              <h1 className="display-title mt-6 text-[2.9rem] leading-[0.88] tracking-[-0.045em] sm:text-[5.2rem] xl:text-[6.6rem]">
+                Use smarter.{" "}
+                <br />
+                Build <span className="text-signal">better</span>
+                <span className="text-primary">.</span>
+              </h1>
+
+              <p className="mt-7 max-w-xl text-lg leading-relaxed text-muted">
+                Every tool is checked against official pricing, licenses and live GitHub data. Compare the options, then build a stack you can
+                defend.
+              </p>
+
+              <form
+                action="/explore"
+                role="search"
+                className="mt-8 flex max-w-2xl items-center gap-2 rounded-lg border border-line-strong bg-surface p-1.5 pl-4 shadow-[var(--shadow-md)] transition focus-within:border-primary"
+              >
+                <Search size={18} className="shrink-0 text-muted" aria-hidden="true" />
+                <label htmlFor="hero-search" className="sr-only">
+                  Search developer tools
+                </label>
+                <input
+                  id="hero-search"
+                  name="q"
+                  type="search"
+                  placeholder="Search developer tools, AI agents, platforms..."
+                  className="focus-inset h-11 min-w-0 flex-1 bg-transparent text-base text-text placeholder:text-muted"
+                />
+                <button type="submit" className="btn btn-primary h-11 px-5" aria-label="Search tools">
+                  <Search size={16} aria-hidden="true" className="sm:hidden" />
+                  <span className="hidden sm:inline">Search</span>
+                </button>
+              </form>
+
+              <div className="mt-4 flex flex-wrap gap-2.5">
+                <Link href="/explore" className="btn btn-outline h-11 px-5">
+                  Explore the index <ArrowRight size={16} aria-hidden="true" />
+                </Link>
+                <Link href="/stack-builder" className="btn btn-primary h-11 px-5">
+                  <Layers size={16} aria-hidden="true" /> Build my stack
+                </Link>
+              </div>
+
+              <dl className="mt-9 grid max-w-2xl grid-cols-3 divide-x divide-line border-y border-line">
+                {[
+                  { label: "Verified tools", value: tools.length },
+                  { label: "Categories", value: categories.length },
+                  { label: "Open source", value: openSource },
+                ].map((stat, i) => (
+                  <div key={stat.label} className={i === 0 ? "py-3 pr-4" : "px-4 py-3"}>
+                    <dt className="label text-[0.625rem] text-muted">{stat.label}</dt>
+                    <dd className="mt-1 font-display text-3xl font-extrabold tracking-tight text-text">{stat.value}</dd>
+                  </div>
+                ))}
+              </dl>
+
+              <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-xs text-muted">
+                {["Official pricing and licenses", "Live GitHub activity", "Sources linked on every tool"].map((item) => (
+                  <li key={item} className="flex items-center gap-1.5">
+                    <Check size={13} className="text-signal" aria-hidden="true" /> {item}
                   </li>
-                );
-              })}
-            </ul>
-            <div className="flex h-12 items-center justify-between border-t border-line bg-surface-2 px-5">
-              <span className="label text-[0.625rem] text-muted">Recommended · SaaS</span>
-              <span className="label text-[0.625rem] text-terminal">View stack →</span>
+                ))}
+              </ul>
             </div>
-          </Link>
+
+            {/* Stack preview panel */}
+            <div className="relative">
+              <span className="absolute -left-3 -top-4 z-10 -rotate-3 rounded-full border-2 border-ink bg-signal px-3.5 py-2 font-mono text-[0.625rem] font-bold uppercase tracking-[0.12em] text-ink shadow-[var(--shadow-md)]">
+                {tools.length}+ verified
+              </span>
+              <Link
+                href="/stack-builder?type=saas"
+                className="group block overflow-hidden rounded-xl border border-line bg-surface shadow-[var(--shadow-lg)] transition hover:-translate-y-1 hover:border-line-strong"
+                aria-label="View the recommended SaaS stack"
+              >
+                <div className="rainbow-line" aria-hidden="true" />
+                <div className="flex h-11 items-center justify-between gap-2 border-b border-line bg-surface-2 px-4">
+                  <span className="label text-[0.625rem] text-muted">stack.recommend / saas</span>
+                  <span className="label inline-flex items-center gap-1.5 text-[0.625rem] text-signal">
+                    <span className="h-1.5 w-1.5 rounded-full bg-signal" aria-hidden="true" /> Live
+                  </span>
+                </div>
+                <ul>
+                  {previewLayers.map((layer, index) => {
+                    const tool = bySlug.get(layer.tool);
+                    const dot = meta[tool?.categories[0] ?? ""]?.accent ?? STACK_COLORS[index % STACK_COLORS.length];
+                    return (
+                      <li key={layer.role} className="flex h-[52px] items-center justify-between gap-4 border-b border-line px-5 last:border-0">
+                        <span className="flex items-center gap-3">
+                          <span className="font-mono text-[0.625rem] text-muted">{String(index + 1).padStart(2, "0")}</span>
+                          <span className="h-1.5 w-1.5 rounded-full" style={{ background: dot }} aria-hidden="true" />
+                          <span className="label text-[0.625rem] text-muted">{layer.role}</span>
+                        </span>
+                        <span className="truncate font-display text-base font-bold">{tool?.name.replace(/ \(.*\)/, "") ?? layer.tool}</span>
+                      </li>
+                    );
+                  })}
+                </ul>
+                <div className="flex h-12 items-center justify-between border-t border-line bg-surface-2 px-5">
+                  <span className="label text-[0.625rem] text-muted">Recommended / SaaS</span>
+                  <span className="label inline-flex items-center gap-1 text-[0.625rem] text-primary">
+                    View stack <ArrowRight size={12} aria-hidden="true" className="transition group-hover:translate-x-0.5" />
+                  </span>
+                </div>
+              </Link>
+              <p className="mt-3 text-center text-[0.6875rem] text-muted">A real starting stack — every layer explained.</p>
+            </div>
+          </div>
+        </div>
+
+        {/* Category ticker */}
+        <div className="marquee relative border-t border-line bg-surface/60 py-3">
+          <div className="marquee-track" aria-hidden="true">
+            {[0, 1].map((copy) => (
+              <div key={copy} className="flex shrink-0 items-center">
+                {categories.map((c) => (
+                  <span key={`${copy}-${c.slug}`} className="flex items-center gap-2.5 px-5">
+                    <span className="h-2 w-2 rounded-full" style={{ background: c.accent }} />
+                    <span className="font-display text-sm font-bold uppercase tracking-[0.04em] text-text">{c.name}</span>
+                    <span className="font-mono text-[0.625rem] text-muted">{c.toolCount}</span>
+                  </span>
+                ))}
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
       <div className="mx-auto max-w-[1440px] px-4 sm:px-8 xl:px-12">
         {/* ── Categories ──────────────────────────────────── */}
-        <section className="py-12" aria-label="Browse by category">
-          <SectionHeader index="01" eyebrow="Browse by layer" title="Find the right category" href="/explore" linkLabel="All tools" />
-          <ul className="grid gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
-            {categories.map((c) => (
+        <section className="py-14" aria-label="Browse by category">
+          <SectionHeader index="01" eyebrow="Browse by layer" title="Find your category" href="/explore" linkLabel="All tools" />
+          <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {categories.map((c, index) => (
               <li key={c.slug}>
                 <Link
                   href={`/category/${c.slug}`}
-                  className="group flex h-full items-center gap-3 bg-surface px-4 py-3.5 transition hover:bg-surface-2"
+                  className="group relative flex h-full flex-col overflow-hidden rounded-lg border border-line bg-surface p-4 transition hover:-translate-y-0.5 hover:bg-surface-2 sm:p-5"
+                  style={{ ["--cat" as string]: c.accent }}
                 >
-                  <CategoryIcon name={c.icon} size={16} className="shrink-0 text-muted transition group-hover:text-terminal" />
-                  <span className="min-w-0 flex-1 truncate text-sm font-medium">{c.name}</span>
-                  <span className="label text-[0.625rem] text-muted">{c.toolCount}</span>
-                  <ArrowRight size={13} aria-hidden="true" className="text-muted opacity-0 transition group-hover:translate-x-0.5 group-hover:opacity-100" />
+                  <span className="absolute inset-x-0 top-0 h-1" style={{ background: c.accent }} aria-hidden="true" />
+                  <div className="flex items-start justify-between gap-3">
+                    <span
+                      className="flex h-11 w-11 items-center justify-center rounded-md border"
+                      style={{
+                        color: c.accent,
+                        borderColor: `color-mix(in srgb, ${c.accent} 35%, transparent)`,
+                        background: `color-mix(in srgb, ${c.accent} 12%, transparent)`,
+                      }}
+                    >
+                      <CategoryIcon name={c.icon} size={19} />
+                    </span>
+                    <span className="font-mono text-[0.625rem] text-muted">{String(index + 1).padStart(2, "0")}</span>
+                  </div>
+                  <h3 className="mt-5 font-display text-xl font-bold leading-tight tracking-tight text-text">{c.name}</h3>
+                  <div className="mt-auto flex items-center justify-between gap-3 pt-4">
+                    <span className="label text-[0.625rem] text-muted">{c.toolCount} tools</span>
+                    <ArrowUpRight
+                      size={16}
+                      aria-hidden="true"
+                      className="text-muted transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                      style={{ color: c.accent }}
+                    />
+                  </div>
+                  <span className="absolute inset-x-0 bottom-0 h-0.5 opacity-0 transition group-hover:opacity-100" style={{ background: c.accent }} aria-hidden="true" />
                 </Link>
               </li>
             ))}
@@ -135,40 +214,55 @@ export default async function HomePage() {
         <ToolRail index="02" eyebrow="Widely used" title="Popular tools" tools={popular} meta={meta} href="/explore" />
 
         {/* ── Build my stack ──────────────────────────────── */}
-        <section className="py-10" aria-labelledby="build-heading">
+        <section className="py-12" aria-labelledby="build-heading">
           <SectionHeader index="03" eyebrow="From idea to stack" title="Build my stack" href="/stack-builder" linkLabel="Open Stack Builder" />
-          <div className="panel overflow-hidden">
-            <div className="grid gap-8 p-6 sm:p-8 lg:grid-cols-[0.9fr_1.35fr] lg:items-start">
+          <div className="panel relative overflow-hidden">
+            <div className="rainbow-line" aria-hidden="true" />
+            <div className="grid gap-8 p-6 sm:p-8 lg:grid-cols-[0.85fr_1.35fr] lg:items-start">
               <div>
-                <h3 id="build-heading" className="font-display text-2xl font-bold">
-                  What are you building?
+                <p className="label text-primary">Start with what you are building</p>
+                <h3 id="build-heading" className="display-title mt-3 text-3xl text-text sm:text-4xl">
+                  Pick a starting point.
                 </h3>
-                <p className="mt-3 max-w-md text-sm leading-relaxed text-muted">
-                  Pick a starting point. Each stack explains every layer, why the tool was chosen, the alternatives, and what to verify before you
-                  commit.
+                <p className="mt-4 max-w-md text-sm leading-relaxed text-muted">
+                  Each stack explains every layer, why the tool was chosen, the alternatives, and what to verify before you commit.
                 </p>
                 <Link href="/stack-builder" className="btn btn-primary mt-6">
                   Build my tech stack <ArrowRight size={15} aria-hidden="true" />
                 </Link>
                 <p className="mt-4 text-xs text-muted">
-                  {STACKS.length} app types · {stackLayers} layers covered
+                  {STACKS.length} app types / {stackLayers} layers covered
                 </p>
               </div>
               <ul className="grid gap-2 sm:grid-cols-2">
-                {STACKS.map((s) => (
-                  <li key={s.id}>
-                    <Link
-                      href={`/stack-builder?type=${s.id}`}
-                      className="group flex h-full items-center justify-between gap-4 rounded-lg border border-line bg-surface-2 px-4 py-3.5 transition hover:border-line-strong hover:bg-surface"
-                    >
-                      <span className="min-w-0">
-                        <span className="block truncate text-sm font-semibold">{s.name}</span>
-                        <span className="label mt-0.5 block text-[0.625rem] text-muted">{s.layers.length} layers</span>
-                      </span>
-                      <ArrowRight size={14} aria-hidden="true" className="shrink-0 text-muted transition group-hover:translate-x-0.5 group-hover:text-text" />
-                    </Link>
-                  </li>
-                ))}
+                {STACKS.map((s, i) => {
+                  const color = STACK_COLORS[i % STACK_COLORS.length];
+                  return (
+                    <li key={s.id}>
+                      <Link
+                        href={`/stack-builder?type=${s.id}`}
+                        className="group flex h-full items-center gap-3.5 rounded-md border border-line bg-surface-2 px-3.5 py-3.5 transition hover:border-line-strong hover:bg-surface"
+                      >
+                        <span
+                          className="flex h-9 w-9 shrink-0 items-center justify-center rounded font-mono text-[0.625rem] font-bold text-ink"
+                          style={{ background: color }}
+                          aria-hidden="true"
+                        >
+                          {String(i + 1).padStart(2, "0")}
+                        </span>
+                        <span className="min-w-0 flex-1">
+                          <span className="block truncate text-sm font-semibold">{s.name}</span>
+                          <span className="label mt-0.5 block text-[0.625rem] text-muted">{s.layers.length} layers</span>
+                        </span>
+                        <ArrowUpRight
+                          size={15}
+                          aria-hidden="true"
+                          className="shrink-0 text-muted transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-text"
+                        />
+                      </Link>
+                    </li>
+                  );
+                })}
               </ul>
             </div>
             <div className="flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-line bg-surface-2 px-6 py-4 text-xs text-muted">
@@ -183,10 +277,11 @@ export default async function HomePage() {
                 Check readiness
               </Link>
             </div>
+            <div className="rainbow-line" aria-hidden="true" />
           </div>
         </section>
 
-        <div className="pb-14" />
+        <div className="pb-10" />
       </div>
     </>
   );
@@ -230,7 +325,7 @@ function ToolRail({
 }) {
   if (tools.length === 0) return null;
   return (
-    <section className="py-10">
+    <section className="py-12">
       <SectionHeader index={index} eyebrow={eyebrow} title={title} href={href} />
       <ul className="-mx-4 flex snap-x gap-6 overflow-x-auto px-4 pb-4 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 lg:grid-cols-4">
         {tools.map((tool) => (

@@ -18,7 +18,7 @@ export default async function StackBuilderPage() {
   return (
     <FeaturePage
       href="/stack-builder"
-      accent="#3ecf8e"
+      accent="#ff5a1f"
       intro="Tell us what you're building and what matters to you. Each layer gets a proven tool with the reason it was picked; requirements like open source or self-hosting swap in a matching alternative."
       stats={[
         { label: "App types", value: String(STACKS.length) },

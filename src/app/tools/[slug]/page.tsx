@@ -138,7 +138,8 @@ export default async function ToolPage({ params }: PageProps<"/tools/[slug]">) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
       <RecordView toolId={tool.id} />
 
-      <section className="border-b border-line" style={{ ["--accent" as string]: accent }}>
+      <section className="relative border-b border-line" style={{ ["--accent" as string]: accent }}>
+        <div className="rainbow-line absolute inset-x-0 top-0 opacity-80" aria-hidden="true" />
         <div className="mx-auto flex max-w-[1440px] flex-col gap-8 px-4 py-12 sm:px-8 lg:flex-row lg:items-center xl:px-12">
           <ToolLogo name={tool.name} logoUrl={tool.logoUrl} accent={accent} size={96} className="rounded-lg" />
           <div className="flex-1">

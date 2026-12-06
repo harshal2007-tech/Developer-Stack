@@ -14,8 +14,8 @@ export const metadata: Metadata = {
 };
 
 const LEVEL_TONE: Record<string, string> = {
-  Beginner: "#3ecf8e",
-  Intermediate: "#f5b544",
+  Beginner: "#7ee787",
+  Intermediate: "#ffc53d",
 };
 
 export default async function WorkflowsPage() {
@@ -26,7 +26,7 @@ export default async function WorkflowsPage() {
   return (
     <FeaturePage
       href="/workflows"
-      accent="#3ecf8e"
+      accent="#6ea8ff"
       eyebrow="Guided builds"
       crumbs={[{ href: "/", label: "Home" }]}
       intro="Pick what you're building. Each workflow lists what you need, the tools, the order of work, official docs, security checks and how to deploy."
@@ -43,7 +43,7 @@ export default async function WorkflowsPage() {
             <li key={w.id}>
               <Link
                 href={`/workflows/${w.id}`}
-                className="panel group flex h-full flex-col gap-4 p-6 transition hover:-translate-y-0.5 hover:border-line-strong hover:shadow-[var(--shadow-md)]"
+                className="panel group relative flex h-full flex-col gap-4 overflow-hidden p-6 transition hover:-translate-y-0.5 hover:border-line-strong hover:shadow-[var(--shadow-md)]"
                 data-testid="workflow-card"
               >
                 <div className="flex items-center justify-between gap-3">
@@ -71,6 +71,7 @@ export default async function WorkflowsPage() {
                 <span className="label accent-text mt-auto flex items-center gap-1.5 text-[0.625rem]">
                   {w.steps.length} steps <ArrowRight size={12} aria-hidden="true" className="transition group-hover:translate-x-0.5" />
                 </span>
+                <span className="rainbow-line absolute inset-x-0 bottom-0 h-0.5 opacity-70" aria-hidden="true" />
               </Link>
             </li>
           );

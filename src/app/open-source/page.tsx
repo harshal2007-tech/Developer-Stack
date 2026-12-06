@@ -22,7 +22,7 @@ export default async function OpenSourcePage() {
         title="Open Source"
         accentWord="Explorer"
         intro="Every project with a public GitHub repository — live stars, activity, releases and license data, with archived code flagged before you build on it."
-        accent="#3ecf8e"
+        accent="#3ddbd9"
         icon={<GitBranch size={24} />}
         crumbs={[{ href: "/", label: "Home" }]}
       />
