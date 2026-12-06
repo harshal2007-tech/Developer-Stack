@@ -16,8 +16,7 @@ function Loading() {
 
 function SignInPrompt({ what }: { what: string }) {
   return (
-    <div className="panel relative overflow-hidden border-t-2 border-t-[#fb7185] p-10 text-center">
-      <div className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-[#fb7185] opacity-10 blur-3xl" aria-hidden="true" />
+    <div className="panel p-10 text-center">
       <p className="font-display text-2xl font-bold">Sign in to see your {what}</p>
       <p className="mx-auto mt-2 max-w-md text-muted">Save tools and build a personal shortlist while you explore the catalog.</p>
       <Link href="/signin" className="btn btn-primary mt-6">
@@ -29,9 +28,8 @@ function SignInPrompt({ what }: { what: string }) {
 
 function Empty({ icon, title, body }: { icon: React.ReactNode; title: string; body: string }) {
   return (
-    <div className="panel relative overflow-hidden border-t-2 border-t-[#fb7185] px-6 py-16 text-center">
-      <div className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-[#fb7185] opacity-10 blur-3xl" aria-hidden="true" />
-      <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-xl border border-[#fb7185]/40 bg-[#fb7185]/10 text-[#fb7185]" aria-hidden="true">
+    <div className="panel px-6 py-16 text-center">
+      <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-xl border border-line bg-surface-2 text-muted" aria-hidden="true">
         {icon}
       </span>
       <p className="mt-4 font-display text-2xl font-bold">{title}</p>

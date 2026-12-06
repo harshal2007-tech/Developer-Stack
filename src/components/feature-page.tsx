@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { FEATURE_GROUP_ACCENT, FEATURES } from "@/data/features";
+import { FEATURES } from "@/data/features";
 import { FeatureIcon } from "./feature-icon";
 import { PageHero } from "./page-hero";
 
@@ -30,7 +30,7 @@ export function FeaturePage({
   const feature = FEATURES.find((f) => f.href === href);
   if (!feature) throw new Error(`Unknown feature ${href}`);
   const related = FEATURES.filter((f) => f.group === feature.group && f.href !== href).slice(0, 4);
-  const accent = accentOverride ?? FEATURE_GROUP_ACCENT[feature.group];
+  const accent = accentOverride ?? "#3ecf8e";
   const words = feature.title.split(" ");
   const accentWord = words.length > 1 ? words.pop() : undefined;
   const title = words.join(" ");
@@ -57,21 +57,15 @@ export function FeaturePage({
         {children}
         {related.length ? (
           <aside className="mt-20 border-t border-line pt-8" aria-label="Related tools">
-            <p className="label accent-text" style={{ ["--accent" as string]: accent }}>
-              Related tools
-            </p>
+            <p className="label text-muted">Related tools</p>
             <ul className={wide ? "mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4" : "mt-4 grid gap-3 sm:grid-cols-2"}>
               {related.map((f) => (
                 <li key={f.href}>
                   <Link
                     href={f.href}
-                    className="panel group flex h-full items-start gap-3 p-4 transition hover:-translate-y-0.5"
-                    style={{ borderTopColor: accent, borderTopWidth: 2 }}
+                    className="panel group flex h-full items-start gap-3 p-4 transition hover:-translate-y-0.5 hover:border-line-strong"
                   >
-                    <span
-                      className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-md border"
-                      style={{ color: accent, borderColor: `${accent}44`, background: `${accent}12` }}
-                    >
+                    <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-line bg-surface-2 text-muted transition group-hover:text-terminal">
                       <FeatureIcon name={f.icon} size={16} />
                     </span>
                     <span>

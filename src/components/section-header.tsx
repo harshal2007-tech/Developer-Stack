@@ -19,7 +19,8 @@ export function SectionHeader({
   return (
     <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
       <div>
-        <p className="label text-terminal">
+        <p className="label flex items-center gap-2 text-muted">
+          <span className="h-1 w-1 rounded-full bg-terminal" aria-hidden="true" />
           {index ? `[ ${index} ] ` : ""}
           {eyebrow}
         </p>

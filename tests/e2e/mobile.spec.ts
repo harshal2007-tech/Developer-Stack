@@ -15,15 +15,15 @@ test.describe("mobile", () => {
   test("filters toggle on small screens", async ({ page }) => {
     await page.goto("/category/frontend");
     await page.getByRole("button", { name: /Filters/ }).click();
-    await page.locator("#mobile-filters").getByRole("checkbox", { name: "Free forever", exact: true }).check();
-    await expect(page).toHaveURL(/price=free_forever/);
+    await page.locator("#mobile-filters").getByRole("checkbox", { name: "Framework or library", exact: true }).check();
+    await expect(page).toHaveURL(/kind=code/);
     const cards = page.getByTestId("tool-card");
     expect(await cards.count()).toBeGreaterThan(0);
   });
 
   test("search button opens the command palette", async ({ page }) => {
     await page.goto("/");
-    await page.getByRole("button", { name: "Search", exact: true }).click();
+    await page.getByRole("banner").getByRole("button", { name: "Search", exact: true }).click();
     await expect(page.getByTestId("command-palette")).toBeVisible();
     await page.getByTestId("palette-input").fill("supabase");
     await expect(page.getByTestId("palette-option").first()).toContainText("Supabase");

@@ -8,7 +8,7 @@ import { toolFacts } from "@/lib/facts";
 export const metadata: Metadata = {
   title: "Explore all developer tools",
   description:
-    "Search and filter every verified developer tool, open-source project, AI model and MCP server by category, pricing model, license and hosting.",
+    "Search every verified developer tool, open-source project, AI model and MCP server, then narrow by category, tool type, hosting and pricing.",
   alternates: { canonical: "/explore" },
 };
 
@@ -23,8 +23,8 @@ export default async function ExplorePage() {
         Explore all <span className="text-terminal">tools</span>
       </h1>
       <p className="mt-4 max-w-2xl text-lg text-muted">
-        {tools.length} verified tools across {categories.length} categories. Search by name, feature or use case, then narrow down by category and
-        license — pricing and open source are one click away above.
+        {tools.length} verified tools across {categories.length} categories. Search by name, feature or use case, then narrow down by category,
+        tool type and how you run it — pricing and open source are one click away above.
       </p>
       <div className="mt-10">
         <Suspense fallback={<p className="label text-muted">Loading tools…</p>}>

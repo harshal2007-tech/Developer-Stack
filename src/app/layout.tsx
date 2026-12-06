@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import { Suspense, type ReactNode } from "react";
+import { BrandLockup } from "@/components/brand";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { ThemeSync, themeBootScript } from "@/components/theme";
@@ -45,7 +46,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#0c0d0f" },
+    { media: "(prefers-color-scheme: dark)", color: "#0b0d0e" },
   ],
   width: "device-width",
   initialScale: 1,
@@ -89,10 +90,7 @@ function ShellFallback() {
   return (
     <div className="flex min-h-dvh flex-col">
       <div className="flex h-[72px] items-center gap-2.5 border-b border-line px-4 sm:px-8 xl:px-12">
-        <span className="flex h-[34px] w-[34px] items-center justify-center rounded-md bg-terminal font-mono text-sm font-bold text-ink">
-          &gt;_
-        </span>
-        <span className="font-display text-lg font-bold tracking-wide">DEVELOPER AI STACK</span>
+        <BrandLockup />
       </div>
       <div className="flex flex-1 items-center justify-center">
         <p className="label animate-pulse text-muted">Loading…</p>

@@ -21,15 +21,23 @@ import { useEffect, useRef, useState, type ReactNode, type RefObject } from "rea
 import { api } from "../../convex/_generated/api";
 import { FEATURE_GROUPS, FEATURES, featuresIn } from "@/data/features";
 import { cn } from "@/lib/utils";
+import { BrandLockup } from "./brand";
 import { CommandPalette, openCommandPalette } from "./command-palette";
 import { FeatureIcon } from "./feature-icon";
 import { CategoryIcon } from "./icons";
 
 export type NavCategory = { slug: string; name: string; icon: string; accent: string; toolCount: number };
 
-const FEATURE_PATHS = FEATURES.map((f) => f.href).filter((h) => !["/open-source", "/collections", "/stack-builder", "/workflows"].includes(h));
+/** The three concepts that share one top-level menu, plus the grouped tools. */
+const BUILD_LINKS = [
+  { href: "/stack-builder", title: "Stack Builder", description: "Plan a complete stack for what you're building.", icon: "layers" as const },
+  { href: "/workflows", title: "Workflows", description: "Follow a step-by-step build for common products.", icon: "route" as const },
+  { href: "/intelligence", title: "Intelligence", description: "Compare, price, check and maintain your choices.", icon: "badge-check" as const },
+];
 
-type Menu = "categories" | "intelligence" | null;
+const HIDDEN_FROM_BUILD = new Set(["/open-source", "/collections", "/stack-builder", "/workflows"]);
+
+type Menu = "categories" | "build" | null;
 
 export function SiteHeader({ categories }: { categories: NavCategory[] }) {
   const pathname = usePathname();
@@ -49,7 +57,11 @@ export function SiteHeader({ categories }: { categories: NavCategory[] }) {
 
   const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(href + "/"));
   const inCategory = pathname.startsWith("/category");
-  const inIntelligence = pathname === "/intelligence" || FEATURE_PATHS.some((h) => isActive(h));
+  const inBuild =
+    pathname === "/intelligence" ||
+    isActive("/stack-builder") ||
+    isActive("/workflows") ||
+    FEATURES.some((f) => !HIDDEN_FROM_BUILD.has(f.href) && isActive(f.href));
   const toggle = (m: Exclude<Menu, null>) => setMenu((v) => (v === m ? null : m));
 
   return (
@@ -58,21 +70,16 @@ export function SiteHeader({ categories }: { categories: NavCategory[] }) {
         Skip to content
       </a>
       <div className="mx-auto flex h-[72px] max-w-[1440px] items-center justify-between gap-4 px-4 sm:px-8 xl:px-12">
-        <Link href="/" className="flex items-center gap-2.5" aria-label="Developer AI Stack home">
-          <span className="flex h-[34px] w-[34px] items-center justify-center rounded-md bg-terminal font-mono text-sm font-bold text-ink">
-            &gt;_
-          </span>
-          <span className="font-display text-base font-bold tracking-wide sm:text-lg">DEVELOPER AI STACK</span>
+        <Link href="/" className="group flex items-center gap-2.5" aria-label="Developer AI Stack home">
+          <BrandLockup nameClassName="hidden min-[360px]:inline" />
         </Link>
 
         <nav ref={navRef} className="hidden items-center gap-0.5 xl:flex" aria-label="Main">
           <NavLink href="/" label="Dashboard" active={isActive("/")} />
           <NavLink href="/explore" label="Explore" active={isActive("/explore")} />
           <MenuButton label="Categories" open={menu === "categories"} active={inCategory} onClick={() => toggle("categories")} />
-          <NavLink href="/stack-builder" label="Stack Builder" active={isActive("/stack-builder")} />
           <NavLink href="/open-source" label="Open Source" active={isActive("/open-source")} />
-          <NavLink href="/workflows" label="Workflows" active={isActive("/workflows")} />
-          <MenuButton label="Intelligence" open={menu === "intelligence"} active={inIntelligence} onClick={() => toggle("intelligence")} />
+          <MenuButton label="Build" open={menu === "build"} active={inBuild} onClick={() => toggle("build")} />
           <NavLink href="/bookmarks" label="Bookmarks" active={isActive("/bookmarks")} />
 
           {menu === "categories" ? (
@@ -98,28 +105,50 @@ export function SiteHeader({ categories }: { categories: NavCategory[] }) {
             </MegaPanel>
           ) : null}
 
-          {menu === "intelligence" ? (
+          {menu === "build" ? (
             <MegaPanel>
-              <div className="grid gap-6 lg:grid-cols-4">
+              <div className="grid gap-2 sm:grid-cols-3">
+                {BUILD_LINKS.map((item) => (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    className="group flex items-start gap-3 rounded-lg border border-line bg-surface-2 p-3.5 transition hover:border-line-strong hover:bg-surface"
+                  >
+                    <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-line bg-surface text-muted transition group-hover:text-terminal">
+                      <FeatureIcon name={item.icon} size={17} />
+                    </span>
+                    <span className="min-w-0">
+                      <span className="block text-sm font-semibold">{item.title}</span>
+                      <span className="mt-0.5 block text-xs leading-relaxed text-muted">{item.description}</span>
+                    </span>
+                  </Link>
+                ))}
+              </div>
+
+              <div className="mt-5 grid gap-6 border-t border-line pt-5 lg:grid-cols-4">
                 {FEATURE_GROUPS.map((g) => (
                   <div key={g.id}>
                     <p className="label px-3 text-[0.625rem] text-muted">{g.title}</p>
                     <ul className="mt-2 space-y-0.5">
-                      {featuresIn(g.id).map((f) => (
-                        <li key={f.href}>
-                          <Link href={f.href} className="flex items-start gap-3 rounded-md px-3 py-2 hover:bg-surface-2">
-                            <FeatureIcon name={f.icon} size={16} className="mt-0.5 shrink-0 text-muted" />
-                            <span className="text-sm font-medium leading-snug">{f.title}</span>
-                          </Link>
-                        </li>
-                      ))}
+                      {featuresIn(g.id)
+                        .filter((f) => !HIDDEN_FROM_BUILD.has(f.href))
+                        .map((f) => (
+                          <li key={f.href}>
+                            <Link href={f.href} className="flex items-start gap-3 rounded-md px-3 py-2 hover:bg-surface-2">
+                              <FeatureIcon name={f.icon} size={15} className="mt-0.5 shrink-0 text-muted" />
+                              <span className="text-sm font-medium leading-snug">{f.title}</span>
+                            </Link>
+                          </li>
+                        ))}
                     </ul>
                   </div>
                 ))}
               </div>
-              <div className="mt-3 flex justify-end border-t border-line pt-3">
+
+              <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-line pt-4">
+                <p className="px-3 text-xs text-muted">{FEATURES.length} tools for planning, evaluating and running a stack.</p>
                 <Link href="/intelligence" className="label text-xs text-muted hover:text-text">
-                  What each tool does →
+                  How the intelligence tools work →
                 </Link>
               </div>
             </MegaPanel>
@@ -216,8 +245,9 @@ function UserMenu() {
 
   if (!isAuthenticated) {
     return (
-      <Link href="/signin" className="btn btn-ghost h-9 px-3.5 text-[0.6875rem]">
-        Sign in
+      <Link href="/signin" className="btn btn-ghost h-9 px-3.5 text-[0.6875rem]" aria-label="Sign in">
+        <User size={15} aria-hidden="true" />
+        <span className="hidden sm:inline">Sign in</span>
       </Link>
     );
   }
@@ -279,17 +309,23 @@ function MenuItem({ href, icon, label }: { href: string; icon: ReactNode; label:
   );
 }
 
-const MOBILE_LINKS = [
-  { href: "/", label: "Dashboard" },
-  { href: "/explore", label: "Explore" },
-  { href: "/stack-builder", label: "Stack Builder" },
-  { href: "/open-source", label: "Open Source" },
-  { href: "/workflows", label: "Workflows" },
-  { href: "/bookmarks", label: "Bookmarks" },
-];
+function MobileLink({ href, label, isActive }: { href: string; label: string; isActive: (href: string) => boolean }) {
+  return (
+    <Link
+      href={href}
+      aria-current={isActive(href) ? "page" : undefined}
+      className={cn(
+        "label block rounded border px-3 py-3",
+        isActive(href) ? "border-line bg-surface-2 text-text" : "border-transparent text-text hover:bg-surface-2",
+      )}
+    >
+      {label}
+    </Link>
+  );
+}
 
 function MobileNav({ categories, isActive }: { categories: NavCategory[]; isActive: (href: string) => boolean }) {
-  const [section, setSection] = useState<"categories" | "intelligence" | null>(null);
+  const [section, setSection] = useState<"categories" | "build" | null>(null);
   const router = useRouter();
   const [q, setQ] = useState("");
   return (
@@ -308,17 +344,12 @@ function MobileNav({ categories, isActive }: { categories: NavCategory[]; isActi
         <input id="mobile-search" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search tools, agents…" className="field" />
       </form>
       <ul className="space-y-1">
-        {MOBILE_LINKS.map((item) => (
-          <li key={item.href}>
-            <Link
-              href={item.href}
-              aria-current={isActive(item.href) ? "page" : undefined}
-              className={cn("label block rounded px-3 py-3", isActive(item.href) ? "bg-cta text-cta-ink" : "text-text hover:bg-surface-2")}
-            >
-              {item.label}
-            </Link>
-          </li>
-        ))}
+        <li>
+          <MobileLink href="/" label="Dashboard" isActive={isActive} />
+        </li>
+        <li>
+          <MobileLink href="/explore" label="Explore" isActive={isActive} />
+        </li>
         <li>
           <SectionToggle label="Categories" open={section === "categories"} onClick={() => setSection((s) => (s === "categories" ? null : "categories"))} />
           {section === "categories" ? (
@@ -326,11 +357,9 @@ function MobileNav({ categories, isActive }: { categories: NavCategory[]; isActi
               {categories.map((c) => (
                 <li key={c.slug}>
                   <Link href={`/category/${c.slug}`} className="flex items-center gap-3 rounded px-2 py-2.5 text-sm hover:bg-surface-2">
-                    <CategoryIcon name={c.icon} size={16} />
+                    <CategoryIcon name={c.icon} size={16} className="text-muted" />
                     <span className="flex-1">{c.name}</span>
-                    <span className="label text-[0.625rem]" style={{ color: c.accent }}>
-                      {c.toolCount}
-                    </span>
+                    <span className="label text-[0.625rem] text-muted">{c.toolCount}</span>
                   </Link>
                 </li>
               ))}
@@ -338,14 +367,21 @@ function MobileNav({ categories, isActive }: { categories: NavCategory[]; isActi
           ) : null}
         </li>
         <li>
-          <SectionToggle
-            label="Intelligence"
-            open={section === "intelligence"}
-            onClick={() => setSection((s) => (s === "intelligence" ? null : "intelligence"))}
-          />
-          {section === "intelligence" ? (
+          <MobileLink href="/open-source" label="Open Source" isActive={isActive} />
+        </li>
+        <li>
+          <SectionToggle label="Build" open={section === "build"} onClick={() => setSection((s) => (s === "build" ? null : "build"))} />
+          {section === "build" ? (
             <ul className="ml-3 border-l border-line pl-3">
-              {FEATURES.map((f) => (
+              {BUILD_LINKS.map((f) => (
+                <li key={f.href}>
+                  <Link href={f.href} className="flex items-center gap-3 rounded px-2 py-2.5 text-sm hover:bg-surface-2">
+                    <FeatureIcon name={f.icon} size={16} className="text-muted" />
+                    {f.title}
+                  </Link>
+                </li>
+              ))}
+              {FEATURES.filter((f) => !HIDDEN_FROM_BUILD.has(f.href)).map((f) => (
                 <li key={f.href}>
                   <Link href={f.href} className="flex items-center gap-3 rounded px-2 py-2.5 text-sm hover:bg-surface-2">
                     <FeatureIcon name={f.icon} size={16} className="text-muted" />
@@ -357,9 +393,7 @@ function MobileNav({ categories, isActive }: { categories: NavCategory[]; isActi
           ) : null}
         </li>
         <li>
-          <Link href="/about" className="label block rounded px-3 py-3 text-text hover:bg-surface-2">
-            About
-          </Link>
+          <MobileLink href="/bookmarks" label="Bookmarks" isActive={isActive} />
         </li>
       </ul>
     </nav>

@@ -35,13 +35,7 @@ export function PageHero({
 }) {
   return (
     <section className={cn("relative overflow-hidden border-b border-line", className)} style={{ ["--accent" as string]: accent } as CSSProperties}>
-      <div
-        className="absolute inset-x-0 top-0 h-1"
-        style={{ background: `linear-gradient(90deg, ${accent}, ${accent}55 45%, transparent 85%)` }}
-        aria-hidden="true"
-      />
-      <div className="pointer-events-none absolute -right-24 -top-28 h-80 w-80 rounded-full opacity-[0.12] blur-3xl" style={{ background: accent }} aria-hidden="true" />
-      <div className="pointer-events-none absolute -left-28 bottom-0 h-60 w-60 rounded-full opacity-[0.07] blur-3xl" style={{ background: accent }} aria-hidden="true" />
+      <div className="absolute inset-x-0 top-0 h-px bg-line" aria-hidden="true" />
       <div className="relative mx-auto max-w-[1440px] px-4 pb-11 pt-10 sm:px-8 xl:px-12">
         {crumbs.length ? (
           <nav aria-label="Breadcrumb" className="label flex flex-wrap items-center gap-1.5 text-muted">
@@ -64,8 +58,7 @@ export function PageHero({
         <div className="mt-5 flex flex-col gap-5 sm:flex-row sm:items-start sm:gap-6">
           {icon ? (
             <span
-              className="accent-text flex h-14 w-14 shrink-0 items-center justify-center rounded-xl border"
-              style={{ borderColor: `${accent}55`, background: `${accent}14` }}
+              className="accent-tile h-14 w-14 shrink-0 rounded-xl"
               aria-hidden="true"
             >
               {icon}

@@ -3,16 +3,17 @@ import { expect, test } from "@playwright/test";
 test.describe("public discovery", () => {
   test("homepage shows hero, categories and tool sections", async ({ page }) => {
     await page.goto("/");
-    await expect(page.getByRole("heading", { level: 1 })).toContainText("Build smarter.");
-    await expect(page.getByText("Discover technologies, compare your options")).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("Build on verified ground.");
+    await expect(page.getByText("Every tool is checked against official pricing")).toBeVisible();
     await expect(page.getByPlaceholder("Search developer tools, AI agents, platforms...")).toBeVisible();
     await expect(page.getByRole("link", { name: /Explore tools/i }).first()).toHaveAttribute("href", "/explore");
     await expect(page.getByRole("link", { name: /Build my tech stack/i }).first()).toHaveAttribute("href", "/stack-builder");
+    const categoryGrid = page.locator('section[aria-label="Browse by category"]');
     for (const name of ["Frontend", "Backend", "Security", "AI Agents", "Maintenance & Updates"]) {
-      await expect(page.getByRole("heading", { name, exact: true })).toBeVisible();
+      await expect(categoryGrid.getByText(name, { exact: true }).first()).toBeVisible();
     }
     await expect(page.getByRole("heading", { name: "Popular tools" })).toBeVisible();
-    await expect(page.getByRole("heading", { name: "Recommended for beginners" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Build my stack" })).toBeVisible();
   });
 
   test("hero search goes to explore with the query", async ({ page }) => {
@@ -47,10 +48,10 @@ test.describe("public discovery", () => {
     await expect(page).toHaveURL(/q=postgres/);
 
     await page.getByTestId("tool-search").fill("");
-    await page.getByRole("checkbox", { name: "Open source" }).check();
-    await expect(page).toHaveURL(/license=open_source/);
-    const openSource = await page.getByTestId("tool-card").count();
-    expect(openSource).toBeLessThan(total);
+    await page.getByRole("checkbox", { name: "Self-hosted" }).check();
+    await expect(page).toHaveURL(/host=self/);
+    const selfHosted = await page.getByTestId("tool-card").count();
+    expect(selfHosted).toBeLessThan(total);
     await expect(page.getByRole("heading", { name: "Firebase" })).toHaveCount(0);
   });
 
@@ -61,10 +62,11 @@ test.describe("public discovery", () => {
     await expect(page).toHaveURL(/view=free/);
     await expect(page.getByTestId("segment-free")).toHaveAttribute("aria-pressed", "true");
     // Free = usable free offering (free forever, free tier or freemium).
-    await expect(page.getByTestId("pricing-chip").filter({ hasText: /^(Paid|Free trial|Usage-based)$/ })).toHaveCount(0);
+    const results = page.getByTestId("tool-results");
+    await expect(results.getByTestId("pricing-chip").filter({ hasText: /^(Paid|Free trial|Usage-based)$/ })).toHaveCount(0);
     await page.getByTestId("segment-paid").click();
     await expect(page).toHaveURL(/view=paid/);
-    await expect(page.getByTestId("pricing-chip").filter({ hasText: "Free forever" })).toHaveCount(0);
+    await expect(results.getByTestId("pricing-chip").filter({ hasText: "Free forever" })).toHaveCount(0);
     // Open source combines with pricing: paid + open source = open-core tools.
     await page.getByTestId("segment-oss").click();
     await expect(page).toHaveURL(/oss=1/);

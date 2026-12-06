@@ -13,7 +13,10 @@ export const metadata: Metadata = {
   alternates: { canonical: "/workflows" },
 };
 
-const ACCENTS = ["#a78bfa", "#3ecf8e", "#7cc4f5", "#f5b544", "#fb7185", "#22d3ee"];
+const LEVEL_TONE: Record<string, string> = {
+  Beginner: "#3ecf8e",
+  Intermediate: "#f5b544",
+};
 
 export default async function WorkflowsPage() {
   const tools = await getSlimTools();
@@ -23,29 +26,29 @@ export default async function WorkflowsPage() {
   return (
     <FeaturePage
       href="/workflows"
-      accent="#a78bfa"
+      accent="#3ecf8e"
       eyebrow="Guided builds"
       crumbs={[{ href: "/", label: "Home" }]}
       intro="Pick what you're building. Each workflow lists what you need, the tools, the order of work, official docs, security checks and how to deploy."
       stats={[
         { label: "Workflows", value: String(WORKFLOWS.length) },
         { label: "Steps covered", value: String(steps) },
-        { label: "Levels", value: "Beginner → Advanced" },
+        { label: "Levels", value: "Beginner → Intermediate" },
       ]}
     >
       <ul className="grid gap-5 md:grid-cols-2 xl:grid-cols-3" data-testid="workflow-list">
-        {WORKFLOWS.map((w, index) => {
-          const accent = ACCENTS[index % ACCENTS.length];
+        {WORKFLOWS.map((w) => {
+          const tone = LEVEL_TONE[w.level] ?? "#9aa2ac";
           return (
             <li key={w.id}>
               <Link
                 href={`/workflows/${w.id}`}
-                className="panel group flex h-full flex-col gap-4 p-6 transition hover:-translate-y-0.5 hover:shadow-[var(--shadow-md)]"
-                style={{ borderTopColor: accent, borderTopWidth: 3, ["--accent" as string]: accent }}
+                className="panel group flex h-full flex-col gap-4 p-6 transition hover:-translate-y-0.5 hover:border-line-strong hover:shadow-[var(--shadow-md)]"
                 data-testid="workflow-card"
               >
                 <div className="flex items-center justify-between gap-3">
-                  <span className="label rounded-full px-2.5 py-1 text-[0.625rem] font-bold text-[#0b0b10]" style={{ background: accent }}>
+                  <span className="label inline-flex items-center gap-1.5 rounded-full border border-line bg-surface-2 px-2.5 py-1 text-[0.625rem] text-text">
+                    <span className="h-1.5 w-1.5 rounded-full" style={{ background: tone }} aria-hidden="true" />
                     {w.level}
                   </span>
                   <SavedWorkflowBadge id={w.id} />

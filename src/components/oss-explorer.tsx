@@ -95,6 +95,8 @@ export function OssExplorer({ initial, categories }: { initial: RepoRow[]; categ
     setVisible(PAGE);
   }
 
+  const categoryNames = useMemo(() => new Map(categories.map((c) => [c.slug, c.name])), [categories]);
+
   const totals = useMemo(
     () => ({
       repos: rows.length,
@@ -108,10 +110,10 @@ export function OssExplorer({ initial, categories }: { initial: RepoRow[]; categ
   return (
     <div>
       <dl className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <Stat label="Repositories tracked" value={totals.repos.toLocaleString("en-US")} accent="#3ecf8e" />
-        <Stat label="Combined GitHub stars" value={compactNumber(totals.stars)} accent="#7cc4f5" />
-        <Stat label="Pushed in the last 30 days" value={totals.recent.toLocaleString("en-US")} accent="#f5b544" />
-        <Stat label="Archived (flagged)" value={totals.archived.toLocaleString("en-US")} accent="#fb7185" />
+        <Stat label="Repositories tracked" value={totals.repos.toLocaleString("en-US")} />
+        <Stat label="Combined GitHub stars" value={compactNumber(totals.stars)} />
+        <Stat label="Pushed in the last 30 days" value={totals.recent.toLocaleString("en-US")} />
+        <Stat label="Archived (flagged)" value={totals.archived.toLocaleString("en-US")} />
       </dl>
       <p className="mt-3 flex flex-wrap items-center gap-x-2 text-xs text-muted" aria-live="polite">
         <Radio size={13} className={live ? "text-ok" : "text-muted"} aria-hidden="true" />
@@ -123,10 +125,7 @@ export function OssExplorer({ initial, categories }: { initial: RepoRow[]; categ
         ) : null}
       </p>
 
-      <div
-        className="panel mt-8 grid gap-3 p-4 md:grid-cols-2 xl:grid-cols-[2fr_repeat(4,1fr)]"
-        style={{ borderTopColor: "#3ecf8e", borderTopWidth: 2 }}
-      >
+      <div className="panel mt-8 grid gap-3 p-4 md:grid-cols-2 xl:grid-cols-[2fr_repeat(4,1fr)]">
         <label className="relative">
           <span className="sr-only">Search repositories</span>
           <Search size={16} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-muted" aria-hidden="true" />
@@ -214,7 +213,7 @@ export function OssExplorer({ initial, categories }: { initial: RepoRow[]; categ
               </thead>
               <tbody>
                 {filtered.slice(0, visible).map((r) => (
-                  <RepoTableRow key={r.slug} row={r} />
+                  <RepoTableRow key={r.slug} row={r} categoryNames={categoryNames} />
                 ))}
               </tbody>
             </table>
@@ -232,10 +231,11 @@ export function OssExplorer({ initial, categories }: { initial: RepoRow[]; categ
   );
 }
 
-function RepoTableRow({ row }: { row: Row }) {
+function RepoTableRow({ row, categoryNames }: { row: Row; categoryNames: Map<string, string> }) {
   const { repo, health } = row;
   const days = health.daysSincePush;
   const warn = repo.archived ? "archived" : days !== null && days > 365 ? "stale" : null;
+  const usedFor = row.categories.map((slug) => categoryNames.get(slug) ?? slug).slice(0, 3);
   return (
     <tr className={cn("border-b border-line align-top transition last:border-0 hover:bg-surface-2/60", warn && "bg-bad/5")} data-testid="oss-row">
       <td className="max-w-[360px] px-4 py-3">
@@ -246,11 +246,18 @@ function RepoTableRow({ row }: { row: Row }) {
           href={outboundHref(`https://github.com/${repo.fullName}`)}
           target="_blank"
           rel="noopener noreferrer"
-          className="ml-2 font-mono text-xs text-muted hover:text-text"
+          className="mt-0.5 block truncate font-mono text-xs text-muted hover:text-text"
+          title={repo.fullName}
         >
           {repo.fullName} ↗
         </a>
         <p className="mt-1 line-clamp-2 text-xs text-muted">{repo.description ?? row.tagline}</p>
+        {usedFor.length ? (
+          <p className="mt-1.5 flex flex-wrap items-baseline gap-x-2 gap-y-0.5 text-xs">
+            <span className="label text-[0.625rem] text-text">Used for:</span>
+            <span className="text-muted">{usedFor.join(" · ")}</span>
+          </p>
+        ) : null}
         <p className="mt-1.5 flex flex-wrap gap-1.5">
           {repo.language ? <span className="chip">{repo.language}</span> : null}
           {repo.goodFirstIssues ? (
@@ -312,11 +319,11 @@ function RepoTableRow({ row }: { row: Row }) {
   );
 }
 
-function Stat({ label, value, accent }: { label: string; value: string; accent: string }) {
+function Stat({ label, value }: { label: string; value: string }) {
   return (
-    <div className="panel px-5 py-4" style={{ borderTopColor: accent, borderTopWidth: 3, ["--accent" as string]: accent }}>
+    <div className="panel px-5 py-4">
       <dt className="label text-[0.625rem] text-muted">{label}</dt>
-      <dd className="accent-text mt-1 font-display text-3xl font-bold">{value}</dd>
+      <dd className="mt-1 font-display text-3xl font-bold">{value}</dd>
     </div>
   );
 }

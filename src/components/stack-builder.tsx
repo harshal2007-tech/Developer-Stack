@@ -27,8 +27,6 @@ import type { SlimTool } from "@/lib/slim";
 import { PRICING_MODEL_LABEL, cn, licenseLabel, outboundHref } from "@/lib/utils";
 import { ToolLogo } from "./tool-logo";
 
-const STACK_ACCENTS = ["#3ecf8e", "#7cc4f5", "#f5b544", "#fb7185", "#a78bfa", "#22d3ee", "#34d399"];
-
 const ICONS = {
   briefcase: Briefcase,
   layers: Layers,
@@ -79,10 +77,9 @@ export function StackBuilder({ stacks, tools }: { stacks: StackRecipe[]; tools: 
           <span className="label text-muted">What are you building?</span>
         </legend>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4" role="radiogroup">
-          {stacks.map((s, index) => {
+          {stacks.map((s) => {
             const Icon = ICONS[s.icon];
             const active = s.id === stack?.id;
-            const accent = STACK_ACCENTS[index % STACK_ACCENTS.length];
             return (
               <button
                 key={s.id}
@@ -90,13 +87,17 @@ export function StackBuilder({ stacks, tools }: { stacks: StackRecipe[]; tools: 
                 role="radio"
                 aria-checked={active}
                 onClick={() => setParams({ type: s.id }, true)}
-                className={cn("panel flex h-full flex-col items-start gap-3 p-5 text-left transition hover:-translate-y-0.5 hover:border-line-strong", active && "bg-surface-2")}
-                style={{ borderTopColor: accent, borderTopWidth: 3, boxShadow: active ? `0 0 0 1px ${accent}` : undefined }}
+                className={cn(
+                  "panel flex h-full flex-col items-start gap-3 p-5 text-left transition hover:-translate-y-0.5 hover:border-line-strong",
+                  active && "border-terminal/60 bg-surface-2",
+                )}
                 data-testid={`stack-option-${s.id}`}
               >
                 <span
-                  className="flex h-10 w-10 items-center justify-center rounded-lg border"
-                  style={{ color: accent, borderColor: `${accent}44`, background: `${accent}12` }}
+                  className={cn(
+                    "flex h-10 w-10 items-center justify-center rounded-lg border",
+                    active ? "border-terminal/40 bg-terminal/10 text-terminal" : "border-line bg-surface-2 text-muted",
+                  )}
                 >
                   <Icon size={20} aria-hidden="true" />
                 </span>
@@ -194,8 +195,7 @@ function StackResult({ stack, layers, hasConstraints }: { stack: StackRecipe; la
         {layers.map((layer, i) => (
           <li
             key={layer.role}
-            className="panel grid gap-5 border-l-[3px] p-5 md:grid-cols-[180px_1fr_auto] md:items-center"
-            style={{ borderLeftColor: layer.tool.accent, borderTopColor: layer.tool.accent, borderTopWidth: 1, ["--accent" as string]: layer.tool.accent }}
+            className="panel grid gap-5 border-l-[3px] border-l-line-strong p-5 md:grid-cols-[180px_1fr_auto] md:items-center"
             data-testid="stack-layer"
           >
             <div>
@@ -212,7 +212,7 @@ function StackResult({ stack, layers, hasConstraints }: { stack: StackRecipe; la
               <ToolLogo name={layer.tool.name} logoUrl={layer.tool.logoUrl} accent={layer.tool.accent} />
               <div className="min-w-0">
                 <p className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                  <Link href={`/tools/${layer.tool.slug}`} className="accent-text font-display text-xl font-bold hover:underline">
+                  <Link href={`/tools/${layer.tool.slug}`} className="font-display text-xl font-bold hover:underline">
                     {layer.tool.name}
                   </Link>
                   <span className="label rounded border border-line px-1.5 py-0.5 text-[0.625rem] text-muted">{PRICING_MODEL_LABEL[layer.tool.pricingModel]}</span>

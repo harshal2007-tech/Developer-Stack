@@ -43,11 +43,11 @@ export function ToolCard({
       style={{ ["--accent" as string]: accent }}
       data-testid="tool-card"
     >
-      <header className="flex items-center gap-3 p-4" style={{ background: accent }}>
-        <ToolLogo name={tool.name} logoUrl={tool.logoUrl} accent={accent} />
+      <header className="tool-card-head flex items-center gap-3 p-4">
+        <ToolLogo name={tool.name} logoUrl={tool.logoUrl} accent={accent} className="tool-card-logo" />
         <div className="min-w-0 flex-1">
-          <p className="label truncate text-[0.625rem] text-[#0b0b10]/85">{categoryLine}</p>
-          <h3 className="truncate font-display text-xl font-bold text-[#0b0b10]">
+          <p className="tool-card-kicker label truncate text-[0.625rem] text-[#0b0b10]/80">{categoryLine}</p>
+          <h3 className="tool-card-title truncate font-display text-xl font-bold text-[#0b0b10]">
             <Link href={`/tools/${tool.slug}`} className="hover:underline">
               {tool.name}
             </Link>

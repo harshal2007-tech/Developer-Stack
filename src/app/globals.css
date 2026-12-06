@@ -6,33 +6,33 @@
  * are used sparingly (stripes, icon tiles, dots), never as large fills.
  */
 :root {
-  --ink: #0c0d0f;
-  --surface: #141619;
-  --surface-2: #1b1e22;
-  --line: #262a30;
-  --line-strong: #363b43;
-  --text: #eceef1;
-  --muted: #9ba2ad;
-  --paper: #141619;
-  --paper-ink: #eceef1;
-  --paper-muted: #9ba2ad;
-  --paper-line: #262a30;
+  --ink: #0b0d0e;
+  --surface: #121518;
+  --surface-2: #181c20;
+  --line: #272c31;
+  --line-strong: #3a4148;
+  --text: #eef0f2;
+  --muted: #9aa2ac;
+  --paper: #121518;
+  --paper-ink: #eef0f2;
+  --paper-muted: #9aa2ac;
+  --paper-line: #272c31;
   --primary: #3ecf8e;
   --terminal: #3ecf8e;
   --amber: #f5b544;
   --coral: #f87171;
   --sky: #7cc4f5;
   --violet: #a78bfa;
-  --cta: #f1f3f5;
-  --cta-ink: #0c0d0f;
+  --cta: #f1f3f4;
+  --cta-ink: #0b0d0e;
   --ring: #7cc4f5;
   --ok: #4ade80;
   --warn: #fbbf24;
   --bad: #f87171;
   --info: #7cc4f5;
-  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.35);
-  --shadow-md: 0 10px 30px rgb(0 0 0 / 0.35);
-  --shadow-lg: 0 20px 60px rgb(0 0 0 / 0.45);
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.3);
+  --shadow-md: 0 8px 24px rgb(0 0 0 / 0.28);
+  --shadow-lg: 0 18px 48px rgb(0 0 0 / 0.38);
   color-scheme: dark;
 }
 
@@ -217,10 +217,48 @@ body {
     border: 1px solid color-mix(in srgb, var(--accent) 32%, transparent);
   }
   .accent-text {
-    color: var(--accent);
+    color: var(--accent, var(--terminal));
   }
   [data-theme="light"] .accent-text {
-    color: color-mix(in srgb, var(--accent) 55%, #000);
+    color: color-mix(in srgb, var(--accent, var(--terminal)) 55%, #000);
+  }
+  [data-theme="dark"] .accent-text {
+    color: color-mix(in srgb, var(--accent, var(--terminal)) 68%, var(--text));
+  }
+
+  /* In dark mode a saturated category header would turn a grid into a
+     rainbow. Keep the identity in the stripe and tint, not a full fill. */
+  .tool-card-head {
+    background: var(--accent);
+    color: #0b0b10;
+  }
+  [data-theme="dark"] .tool-card-head {
+    background: var(--surface-2);
+    color: var(--text);
+    border-bottom: 1px solid var(--line);
+  }
+  [data-theme="dark"] .tool-card-head .tool-card-kicker {
+    color: var(--muted);
+  }
+  [data-theme="dark"] .tool-card-head .tool-card-title {
+    color: var(--text);
+  }
+  [data-theme="dark"] .tool-card-head .tool-card-logo {
+    border-color: color-mix(in srgb, var(--accent) 22%, var(--line));
+    background: var(--surface);
+    color: color-mix(in srgb, var(--accent) 62%, var(--text));
+  }
+  [data-theme="dark"] .paper-card {
+    border-color: var(--line);
+    background: var(--surface);
+  }
+  [data-theme="dark"] .paper-card::before {
+    background: color-mix(in srgb, var(--accent, var(--line-strong)) 48%, var(--line-strong));
+  }
+  [data-theme="dark"] .accent-tile {
+    color: color-mix(in srgb, var(--accent) 70%, var(--text));
+    background: color-mix(in srgb, var(--accent) 9%, var(--surface-2));
+    border-color: color-mix(in srgb, var(--accent) 22%, var(--line));
   }
 
   .panel {
@@ -295,8 +333,11 @@ body {
 
 /* Subtle dotted grid behind heroes. */
 .grid-bg {
-  background-image: radial-gradient(color-mix(in srgb, var(--muted) 14%, transparent) 1px, transparent 1px);
+  background-image: radial-gradient(color-mix(in srgb, var(--muted) 12%, transparent) 1px, transparent 1px);
   background-size: 22px 22px;
+}
+[data-theme="dark"] .grid-bg {
+  background-image: radial-gradient(color-mix(in srgb, var(--muted) 8%, transparent) 1px, transparent 1px);
 }
 
 @media (prefers-reduced-motion: reduce) {

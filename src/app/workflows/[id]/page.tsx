@@ -31,8 +31,6 @@ export default async function WorkflowPage({ params }: PageProps<"/workflows/[id
   return (
     <div>
       <section className="relative overflow-hidden border-b border-line">
-        <div className="absolute inset-x-0 top-0 h-1 bg-[linear-gradient(90deg,#a78bfa,#a78bfa55_45%,transparent_85%)]" aria-hidden="true" />
-        <div className="pointer-events-none absolute -right-24 -top-28 h-80 w-80 rounded-full bg-[#a78bfa] opacity-[0.12] blur-3xl" aria-hidden="true" />
         <div className="relative mx-auto max-w-[1100px] px-4 pb-11 pt-10 sm:px-8">
           <nav aria-label="Breadcrumb" className="label text-muted">
             <Link href="/" className="hover:text-text">Home</Link> / <Link href="/workflows" className="hover:text-text">Workflows</Link> /{" "}
@@ -40,7 +38,14 @@ export default async function WorkflowPage({ params }: PageProps<"/workflows/[id
           </nav>
           <div className="mt-4 flex flex-wrap items-start justify-between gap-4">
             <div>
-              <span className="label rounded-full border border-violet/50 bg-violet/10 px-2.5 py-1 text-[0.625rem] text-violet">{w.level}</span>
+              <span className="label inline-flex items-center gap-1.5 rounded-full border border-line bg-surface-2 px-2.5 py-1 text-[0.625rem] text-text">
+                <span
+                  className="h-1.5 w-1.5 rounded-full"
+                  style={{ background: w.level === "Beginner" ? "#3ecf8e" : "#f5b544" }}
+                  aria-hidden="true"
+                />
+                {w.level}
+              </span>
               <h1 className="mt-3 font-display text-4xl font-bold tracking-tight sm:text-5xl">{w.title}</h1>
               <p className="mt-3 max-w-2xl text-lg text-muted">{w.summary}</p>
             </div>
@@ -117,7 +122,7 @@ export default async function WorkflowPage({ params }: PageProps<"/workflows/[id
             const tool = s.tool ? bySlug.get(s.tool) : undefined;
             return (
               <li key={s.title} className="panel flex gap-4 p-4">
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-violet/50 bg-violet/10 font-mono text-sm text-violet">{i + 1}</span>
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-line bg-surface-2 font-mono text-sm text-muted">{i + 1}</span>
                 <div className="min-w-0">
                   <p className="font-semibold">{s.title}</p>
                   <p className="mt-0.5 text-sm text-muted">{s.detail}</p>
@@ -159,7 +164,7 @@ export default async function WorkflowPage({ params }: PageProps<"/workflows/[id
         </ol>
       </Section>
 
-      <div className="panel mt-12 flex flex-col items-start justify-between gap-4 border-t-2 border-t-violet p-6 sm:flex-row sm:items-center">
+      <div className="panel mt-12 flex flex-col items-start justify-between gap-4 p-6 sm:flex-row sm:items-center">
         <p className="text-sm text-muted">Built it? Check what&apos;s still missing before launch.</p>
         <Link href={`/readiness?tools=${w.tools.map((t) => t.slug).join(",")}`} className="btn btn-outline">
           <ClipboardCheck size={15} aria-hidden="true" /> Readiness check
@@ -175,7 +180,7 @@ function Section({ n, title, children }: { n: string; title: string; children: R
   return (
     <section className="mt-12">
       <h2 className="flex items-baseline gap-3 font-display text-2xl font-bold">
-        <span className="font-mono text-sm text-violet">{n}</span> {title}
+        <span className="font-mono text-sm text-muted">{n}</span> {title}
       </h2>
       <div className="mt-4">{children}</div>
     </section>

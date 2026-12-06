@@ -91,7 +91,7 @@ function CompareTabs({ mode, slugs }: { mode: "compare" | "compatibility"; slugs
       <Link
         href={`/compare${slugs.length ? `?tools=${slugs.join(",")}` : ""}`}
         aria-current={mode === "compare" ? "page" : undefined}
-        className={cn(base, mode === "compare" ? "border-sky bg-sky/15 text-sky" : "border-line bg-surface text-muted hover:border-line-strong hover:text-text")}
+        className={cn(base, mode === "compare" ? "border-terminal/60 bg-terminal/10 text-terminal" : "border-line bg-surface text-muted hover:border-line-strong hover:text-text")}
       >
         Side by side
       </Link>
@@ -100,7 +100,7 @@ function CompareTabs({ mode, slugs }: { mode: "compare" | "compatibility"; slugs
         aria-current={mode === "compatibility" ? "page" : undefined}
         className={cn(
           base,
-          mode === "compatibility" ? "border-sky bg-sky/15 text-sky" : "border-line bg-surface text-muted hover:border-line-strong hover:text-text",
+          mode === "compatibility" ? "border-terminal/60 bg-terminal/10 text-terminal" : "border-line bg-surface text-muted hover:border-line-strong hover:text-text",
         )}
       >
         <Puzzle size={14} aria-hidden="true" /> Compatibility

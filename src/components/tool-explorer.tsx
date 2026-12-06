@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, CreditCard, GitBranch, Gift, LayoutGrid, RotateCcw, Scale, Search, SlidersHorizontal, X } from "lucide-react";
+import { Boxes, Check, CreditCard, GitBranch, Gift, LayoutGrid, RotateCcw, Search, Server, SlidersHorizontal, Sparkles, X } from "lucide-react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useDeferredValue, useEffect, useMemo, useState, type ReactNode } from "react";
 import type { ToolCardData } from "@/lib/catalog";
@@ -8,14 +8,10 @@ import type { ToolFacts } from "@/lib/facts";
 import { useNow } from "@/lib/use-now";
 import {
   FREE_TO_START,
-  HOSTING_LABEL,
-  KIND_LABEL,
-  LICENSE_TYPE_LABEL,
   PAID_MODELS,
   PRICING_MODEL_LABEL,
   cn,
   type Hosting,
-  type LicenseType,
   type PricingModel,
   type ToolKind,
 } from "@/lib/utils";
@@ -25,7 +21,19 @@ const PAGE_SIZE = 24;
 const RECENT_MS = 30 * 24 * 60 * 60 * 1000;
 const UPDATED_MS = 30 * 24 * 60 * 60 * 1000;
 
-const LICENSE_ORDER: LicenseType[] = ["open_source", "source_available", "proprietary", "unknown"];
+const KIND_FILTERS: { key: string; label: string; test: (kind: ToolKind) => boolean }[] = [
+  { key: "app", label: "App or platform", test: (k) => k === "product" || k === "platform" },
+  { key: "code", label: "Framework or library", test: (k) => k === "framework" || k === "library" || k === "runtime" },
+  { key: "model", label: "AI model", test: (k) => k === "model" },
+  { key: "mcp", label: "MCP server", test: (k) => k === "mcp_server" },
+  { key: "api", label: "API or CLI", test: (k) => k === "api" || k === "cli" },
+];
+
+const HOST_FILTERS: { key: string; label: string; test: (host: Hosting) => boolean }[] = [
+  { key: "managed", label: "Cloud / managed", test: (h) => h === "managed" },
+  { key: "self", label: "Self-hosted", test: (h) => h === "self_hosted" || h === "both" },
+  { key: "local", label: "Local / install", test: (h) => h === "local" || h === "library" },
+];
 
 type TraitCtx = { now: number | null; commercial: Set<string>; noCard: Set<string> };
 
@@ -33,7 +41,6 @@ type TraitCtx = { now: number | null; commercial: Set<string>; noCard: Set<strin
 const TRAITS: { key: string; label: string; quick?: true; test: (t: ToolCardData, ctx: TraitCtx) => boolean }[] = [
   { key: "beginner", label: "Beginner friendly", quick: true, test: (t) => t.beginnerFriendly },
   { key: "commercial", label: "Commercial use", quick: true, test: (t, c) => c.commercial.has(t.slug) },
-  { key: "self-hosted", label: "Self-hosted", quick: true, test: (t) => t.hosting === "self_hosted" || t.hosting === "both" },
   { key: "free-plan", label: "Free tier", quick: true, test: (t) => FREE_TO_START.has(t.pricingModel) },
   { key: "no-card", label: "No credit card", test: (t, c) => c.noCard.has(t.slug) },
   {
@@ -49,7 +56,6 @@ const TRAITS: { key: string; label: string; quick?: true; test: (t: ToolCardData
 
 const TRAIT_HELP: Record<string, string> = {
   commercial: "Every license the tool uses permits commercial use",
-  "self-hosted": "You can run it on your own servers",
   "free-plan": "Free forever, a free tier or freemium",
   "no-card": "Official pricing page says no card is needed",
   updated: "GitHub activity in the last 30 days",
@@ -89,7 +95,6 @@ function initialState(params: URLSearchParams) {
     view: (view === "free" || view === "paid" ? view : "") as View,
     oss,
     price,
-    license: new Set(readList(params, "license") as LicenseType[]),
     kind: new Set(readList(params, "kind")),
     host: new Set(readList(params, "host")),
     traits,
@@ -151,7 +156,6 @@ export function ToolExplorer({
   const [view, setView] = useState<View>(init.view);
   const [oss, setOss] = useState(init.oss);
   const [price, setPrice] = useState(init.price);
-  const [license, setLicense] = useState(init.license);
   const [kind, setKind] = useState(init.kind);
   const [host, setHost] = useState(init.host);
   const [traits, setTraits] = useState(init.traits);
@@ -168,7 +172,6 @@ export function ToolExplorer({
     if (view) next.set("view", view);
     if (oss) next.set("oss", "1");
     if (price.size) next.set("price", [...price].join(","));
-    if (license.size) next.set("license", [...license].join(","));
     if (kind.size) next.set("kind", [...kind].join(","));
     if (host.size) next.set("host", [...host].join(","));
     if (traits.size) next.set("traits", [...traits].join(","));
@@ -177,9 +180,9 @@ export function ToolExplorer({
     const qs = next.toString();
     if (qs !== params.toString()) router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false });
     // eslint-disable-next-line react-hooks/exhaustive-deps -- params is read only for comparison
-  }, [deferredQuery, view, oss, price, license, kind, host, traits, category, sort, pathname, router]);
+  }, [deferredQuery, view, oss, price, kind, host, traits, category, sort, pathname, router]);
 
-  const filterKey = [deferredQuery, view, oss, [...price], [...license], [...kind], [...host], [...traits], category, sort].join("|");
+  const filterKey = [deferredQuery, view, oss, [...price], [...kind], [...host], [...traits], category, sort].join("|");
   // Start from the first page whenever the result set changes (adjusting state
   // during render, as React recommends, instead of in an effect).
   const [lastKey, setLastKey] = useState(filterKey);
@@ -216,9 +219,8 @@ export function ToolExplorer({
       if (oss && tool.licenseType !== "open_source") continue;
       // Options inside one group are alternatives (OR); groups combine (AND).
       if (price.size && !price.has(tool.pricingModel)) continue;
-      if (license.size && !license.has(tool.licenseType)) continue;
-      if (kind.size && !(tool.kind && kind.has(tool.kind))) continue;
-      if (host.size && !(tool.hosting && host.has(tool.hosting))) continue;
+      if (kind.size && !(tool.kind && KIND_FILTERS.some((f) => kind.has(f.key) && f.test(tool.kind!)))) continue;
+      if (host.size && !(tool.hosting && HOST_FILTERS.some((f) => host.has(f.key) && f.test(tool.hosting!)))) continue;
       if (!activeTraits.every((t) => t.test(tool, ctx))) continue;
       const s = terms.length ? score(tool, terms) : 1;
       if (s > 0) scored.push({ tool, score: s });
@@ -231,7 +233,7 @@ export function ToolExplorer({
       return Number(b.tool.featured) - Number(a.tool.featured) || a.tool.name.localeCompare(b.tool.name);
     });
     return scored.map((s) => s.tool);
-  }, [inScope, deferredQuery, view, oss, price, license, kind, host, traits, sort, ctx]);
+  }, [inScope, deferredQuery, view, oss, price, kind, host, traits, sort, ctx]);
 
   // Quick chips with nothing to show in this scope are hidden, not shown empty.
   const quickTraits = useMemo(
@@ -254,7 +256,6 @@ export function ToolExplorer({
     setView("");
     setOss(false);
     setPrice(new Set());
-    setLicense(new Set());
     setKind(new Set());
     setHost(new Set());
     setTraits(new Set());
@@ -266,9 +267,16 @@ export function ToolExplorer({
     ...(view ? [{ key: "view", label: view === "free" ? "Free tools" : "Paid tools", remove: () => setView("") }] : []),
     ...(oss ? [{ key: "oss", label: "Open source", remove: () => setOss(false) }] : []),
     ...[...price].map((p) => ({ key: `p-${p}`, label: PRICING_MODEL_LABEL[p], remove: () => toggleIn(price, p, setPrice) })),
-    ...[...license].map((l) => ({ key: `l-${l}`, label: LICENSE_TYPE_LABEL[l], remove: () => toggleIn(license, l, setLicense) })),
-    ...[...kind].map((k) => ({ key: `k-${k}`, label: KIND_LABEL[k as ToolKind] ?? k, remove: () => toggleIn(kind, k, setKind) })),
-    ...[...host].map((h) => ({ key: `h-${h}`, label: HOSTING_LABEL[h as Hosting] ?? h, remove: () => toggleIn(host, h, setHost) })),
+    ...[...kind].map((k) => ({
+      key: `k-${k}`,
+      label: KIND_FILTERS.find((f) => f.key === k)?.label ?? k,
+      remove: () => toggleIn(kind, k, setKind),
+    })),
+    ...[...host].map((h) => ({
+      key: `h-${h}`,
+      label: HOST_FILTERS.find((f) => f.key === h)?.label ?? h,
+      remove: () => toggleIn(host, h, setHost),
+    })),
     ...[...traits].map((t) => ({
       key: `t-${t}`,
       label: TRAITS.find((x) => x.key === t)?.label ?? t,
@@ -277,14 +285,14 @@ export function ToolExplorer({
   ];
   const hasFilters = Boolean(query || category || sort !== "relevant" || activeChips.length);
   const showHighlights = Boolean(highlights) && !hasFilters;
-  const panelFilterCount = license.size + (category ? 1 : 0);
+  const panelFilterCount = kind.size + host.size + traits.size + (category ? 1 : 0);
 
   const filterPanel = (
     <div className="space-y-6">
       {categoryOptions ? (
         <fieldset>
           <legend className="label mb-3 flex items-center gap-2 text-muted">
-            <LayoutGrid size={13} className="text-terminal" aria-hidden="true" /> Category
+            <LayoutGrid size={13} aria-hidden="true" /> Category
           </legend>
           <select value={category} onChange={(e) => setCategory(e.target.value)} className="field" aria-label="Filter by category">
             <option value="">All categories</option>
@@ -296,14 +304,26 @@ export function ToolExplorer({
           </select>
         </fieldset>
       ) : null}
-      <FilterGroup legend="License" icon={<Scale size={13} className="text-[#f5b544]" aria-hidden="true" />}>
-        {LICENSE_ORDER.filter((l) => tools.some((t) => t.licenseType === l)).map((l) => (
-          <FilterCheckbox key={l} label={LICENSE_TYPE_LABEL[l]} checked={license.has(l)} onChange={() => toggleIn(license, l, setLicense)} />
+      <FilterGroup legend="Tool type" icon={<Boxes size={13} aria-hidden="true" />}>
+        {KIND_FILTERS.filter((f) => tools.some((t) => t.kind && f.test(t.kind))).map((f) => (
+          <FilterCheckbox key={f.key} label={f.label} checked={kind.has(f.key)} onChange={() => toggleIn(kind, f.key, setKind)} />
+        ))}
+      </FilterGroup>
+
+      <FilterGroup legend="How you run it" icon={<Server size={13} aria-hidden="true" />}>
+        {HOST_FILTERS.filter((f) => tools.some((t) => t.hosting && f.test(t.hosting))).map((f) => (
+          <FilterCheckbox key={f.key} label={f.label} checked={host.has(f.key)} onChange={() => toggleIn(host, f.key, setHost)} />
+        ))}
+      </FilterGroup>
+
+      <FilterGroup legend="Good for" icon={<Sparkles size={13} aria-hidden="true" />}>
+        {TRAITS.filter((t) => t.key === "beginner" || t.key === "ai").map((t) => (
+          <FilterCheckbox key={t.key} label={t.label} checked={traits.has(t.key)} onChange={() => toggleIn(traits, t.key, setTraits)} />
         ))}
       </FilterGroup>
 
       {hasFilters ? (
-        <button type="button" onClick={reset} className="btn btn-ghost w-full border-terminal/40 text-terminal">
+        <button type="button" onClick={reset} className="btn btn-ghost w-full">
           <RotateCcw size={13} aria-hidden="true" /> Clear all filters
         </button>
       ) : null}
@@ -312,8 +332,8 @@ export function ToolExplorer({
 
   return (
     <div>
-      {/* The three primary options: licence (open source) and pricing (free / paid) are separate. */}
-      <div role="group" aria-label={`Filter ${label} by license and pricing`} className="grid gap-3 sm:grid-cols-3" data-testid="segment-filters">
+      {/* The three primary options: open source and pricing stay visible above the results. */}
+      <div role="group" aria-label={`Filter ${label} by open source and pricing`} className="grid gap-3 sm:grid-cols-3" data-testid="segment-filters">
         <SegmentButton
           icon={<GitBranch size={18} aria-hidden="true" />}
           title="Open Source"
@@ -322,7 +342,6 @@ export function ToolExplorer({
           pressed={oss}
           onClick={() => setOss((v) => !v)}
           testId="segment-oss"
-          accent="#3ecf8e"
         />
         <SegmentButton
           icon={<Gift size={18} aria-hidden="true" />}
@@ -332,7 +351,6 @@ export function ToolExplorer({
           pressed={view === "free"}
           onClick={() => setView((v) => (v === "free" ? "" : "free"))}
           testId="segment-free"
-          accent="#7cc4f5"
         />
         <SegmentButton
           icon={<CreditCard size={18} aria-hidden="true" />}
@@ -342,7 +360,6 @@ export function ToolExplorer({
           pressed={view === "paid"}
           onClick={() => setView((v) => (v === "paid" ? "" : "paid"))}
           testId="segment-paid"
-          accent="#f5b544"
         />
       </div>
       {quickTraits.length ? (
@@ -375,15 +392,15 @@ export function ToolExplorer({
 
       <div className="mt-8 flex flex-col gap-8 lg:flex-row lg:items-start">
         <aside
-          className="panel hidden w-64 shrink-0 border-t-2 border-t-terminal p-5 lg:sticky lg:top-24 lg:block lg:max-h-[calc(100dvh-7rem)] lg:overflow-y-auto"
+          className="panel hidden w-64 shrink-0 p-5 lg:sticky lg:top-24 lg:block lg:max-h-[calc(100dvh-7rem)] lg:overflow-y-auto"
           aria-label="Filters"
         >
           <div className="mb-5 flex items-center justify-between gap-2">
             <p className="label flex items-center gap-2 text-text">
-              <SlidersHorizontal size={13} className="text-terminal" aria-hidden="true" /> Filters
+              <SlidersHorizontal size={13} aria-hidden="true" /> Filters
             </p>
             {panelFilterCount ? (
-              <span className="label rounded-full border border-terminal/40 bg-terminal/10 px-2 py-0.5 text-[0.625rem] text-terminal">{panelFilterCount}</span>
+              <span className="label rounded-full border border-line bg-surface-2 px-2 py-0.5 text-[0.625rem] text-muted">{panelFilterCount}</span>
             ) : null}
           </div>
           {filterPanel}
@@ -424,7 +441,7 @@ export function ToolExplorer({
           </div>
 
           {showFilters ? (
-            <div id="mobile-filters" className="panel mt-3 border-t-2 border-t-terminal p-5 lg:hidden">
+            <div id="mobile-filters" className="panel mt-3 p-5 lg:hidden">
               {filterPanel}
             </div>
           ) : null}
@@ -462,7 +479,7 @@ export function ToolExplorer({
             </div>
           ) : (
             <>
-              <ul className="mt-6 grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
+              <ul className="mt-6 grid gap-6 sm:grid-cols-2 xl:grid-cols-3" data-testid="tool-results">
                 {results.slice(0, visible).map((tool) => (
                   <li key={tool.id}>
                     <ToolCard tool={tool} categories={categories} focusCategory={focusCategory} />
@@ -492,7 +509,6 @@ function SegmentButton({
   pressed,
   onClick,
   testId,
-  accent,
 }: {
   icon: ReactNode;
   title: string;
@@ -501,7 +517,6 @@ function SegmentButton({
   pressed: boolean;
   onClick: () => void;
   testId: string;
-  accent: string;
 }) {
   return (
     <button
@@ -511,17 +526,16 @@ function SegmentButton({
       data-testid={testId}
       className={cn(
         "flex items-center gap-3 rounded-xl border p-4 text-left transition hover:-translate-y-0.5",
-        pressed ? "bg-surface-2 shadow-[var(--shadow-md)]" : "border-line bg-surface hover:bg-surface-2",
+        pressed
+          ? "border-terminal/60 bg-surface-2 shadow-[inset_0_3px_0_var(--terminal),var(--shadow-md)]"
+          : "border-line bg-surface hover:bg-surface-2",
       )}
-      style={{
-        borderColor: pressed ? accent : undefined,
-        boxShadow: pressed ? `inset 0 3px 0 ${accent}, var(--shadow-md)` : undefined,
-        ["--accent" as string]: accent,
-      }}
     >
       <span
-        className="accent-text flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border"
-        style={{ borderColor: `${accent}44`, background: `${accent}12` }}
+        className={cn(
+          "flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border",
+          pressed ? "border-terminal/40 bg-terminal/10 text-terminal" : "border-line bg-surface-2 text-muted",
+        )}
       >
         {icon}
       </span>
@@ -529,7 +543,7 @@ function SegmentButton({
         <span className="block font-display text-base font-bold">{title}</span>
         <span className="block truncate text-xs text-muted">{hint}</span>
       </span>
-      <span className="label accent-text text-sm">{count}</span>
+      <span className={cn("label text-sm", pressed ? "text-terminal" : "text-muted")}>{count}</span>
     </button>
   );
 }

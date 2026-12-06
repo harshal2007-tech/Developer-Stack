@@ -36,14 +36,6 @@ export type FeatureIconName =
   | "folder-heart"
   | "route";
 
-/** One accent per group, used by the hub, page headers and cards. */
-export const FEATURE_GROUP_ACCENT: Record<FeatureGroup, string> = {
-  plan: "#3ecf8e",
-  evaluate: "#7cc4f5",
-  operate: "#f5b544",
-  discover: "#fb7185",
-};
-
 export const FEATURE_GROUPS: { id: FeatureGroup; title: string; blurb: string }[] = [
   { id: "plan", title: "Plan a stack", blurb: "From requirements to a stack, diagram, costs and starter blueprint." },
   { id: "evaluate", title: "Evaluate tools", blurb: "Compare side by side and check evidence before you commit." },

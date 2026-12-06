@@ -1,24 +1,61 @@
-# Developer AI Stack
+<p align="center">
+  <img src="public/brand/logo.svg" width="72" height="72" alt="Developer AI Stack logo" />
+</p>
 
-**Everything You Need to Build Smarter.** A curated, verified discovery platform for the tools, platforms and AI agents behind every layer of a modern app:
+<h1 align="center">Developer AI Stack</h1>
 
-Discover → Choose → Build → Test → Secure → Deploy → Monitor → Maintain.
+<p align="center"><strong>Build on verified ground.</strong></p>
 
-**Live:** [developer-ai-stack.vercel.app](https://developer-ai-stack.vercel.app)
+<p align="center">
+  A verified index of developer tools, open-source projects, AI models and MCP servers — with the evidence to choose between them.
+</p>
 
-## Features
+<p align="center">
+  <a href="https://developer-ai-stack.vercel.app"><strong>Live site →</strong></a>
+  &nbsp;·&nbsp;
+  <a href="https://github.com/harshal2007-tech/DeveloperAI-Stack">GitHub</a>
+  &nbsp;·&nbsp;
+  <a href="https://developer-ai-stack.vercel.app/explore">Explore the catalog</a>
+</p>
 
-- **18 categories, 400 verified tools.** Every category has at least 11 tools, and each tool can be listed in several relevant categories.
-- **Build workflows.** Step-by-step stacks for real products, with the tools, security checks and deployment steps for each stage.
-- **Compare & Compatibility.** Put up to four tools side by side on pricing, licensing, hosting, GitHub activity and trade-offs, then switch to the compatibility view to check officially documented integrations and overlapping roles.
-- **Category pages and tool detail pages.** Detail pages include overview, features, use cases, advantages, limitations, alternatives, related tools and official links.
-- **Search and filters.** Full-text search across names, descriptions, tags, features and use cases. Open Source / Free / Paid segments sit above the results; the sidebar keeps the two decisions that matter most — category and license — while quick chips cover beginner friendly, commercial use, self-hosting and free tiers. Every view has shareable URL state.
-- **Build My Tech Stack.** Recommended stacks for 7 app types, with the reason for each pick, alternatives and compatibility notes.
-- **Light and dark themes.** Dark is the default; the light theme keeps the same layout with contrast-aware text and accents, and the theme switch stays available in Settings and the command palette.
-- **Accounts.** Username/password sign-in (Convex Auth, refresh token in an httpOnly cookie), bookmarks, recently viewed history (can be turned off), profile, and theme and privacy settings.
-- **Admin dashboard.** Add, edit, delete, publish and feature tools, verify links, upload logos and manage categories. Admin rights are checked on the server in every Convex function.
-- **SEO.** Per-page metadata, Open Graph, JSON-LD, sitemap and robots.
-- **Security.** CSP, HSTS, frame and referrer policies, https-only outbound links, and server-side input validation.
+![Developer AI Stack homepage](docs/screenshots/home-dark.png)
+
+## What it is
+
+Developer AI Stack is a working directory for people choosing a modern stack. It combines a **400-tool catalog** with comparison, compatibility, cost, licence and maintenance tools, so a shortlist can be checked against official sources before it becomes architecture.
+
+The default theme is a warm graphite dark interface. The light theme is a first-class alternative. Both share the same six-item navigation: **Dashboard, Explore, Categories, Open Source, Build, Bookmarks**.
+
+## What you can do
+
+| Area | What it gives you |
+| --- | --- |
+| **Explore** | Search 400 tools across 18 categories. Filter by category, tool type, how you run it and who it is good for; open source, free and paid views stay one click away. Every view has a shareable URL. |
+| **Compare** | Put up to four tools side by side on pricing, licence, hosting, GitHub activity and trade-offs. Switch to the compatibility tab to check documented integrations and overlapping roles. |
+| **Stack Architect** | Pick an app type and optional constraints (open source, self-hosted, beginner friendly, budget). Get a layer-by-layer stack with the reason for each pick, alternatives and compatibility notes. |
+| **Workflows** | Eight guided builds with the tools, order of work, security checks, deployment steps and links to official docs. |
+| **Open Source Explorer** | Every project with a public GitHub repository: live stars, freshness, releases, licence, health and a clear **Used for** label, with archived code flagged first. |
+| **Intelligence** | Cost calculator, migration assistant, stack health monitor, licence awareness, production readiness and the other evaluation tools in one place. |
+| **Accounts** | Username/password sign-in, bookmarks, recently viewed history (optional), profile, theme and privacy settings. |
+| **Admin** | Add, edit, publish and feature tools, verify links, upload logos and manage categories. Permissions are checked server-side in every Convex function. |
+
+## Design
+
+- **One accent, used sparingly.** Signal green marks actions, selected states and verification. In dark mode, category colour is limited to a thin stripe or icon tint; the light theme keeps its full-colour card headers.
+- **Graphite, not neon.** Dark surfaces use near-black warm graphite, quiet borders and restrained shadows. No gradient blobs or glow effects.
+- **A real brand mark.** Three stacked planes with a signal-green top layer, shared by the header, footer, favicon and Open Graph metadata.
+- **Readable in both themes.** Light mode keeps full-contrast text and dark-green accents; the theme switcher stays available in Settings and the command palette.
+- **Built for scanning.** Space Grotesk for display, Inter for body copy and JetBrains Mono for labels and technical values.
+
+## Screens
+
+| Explore | Open Source | Stack Architect |
+| --- | --- | --- |
+| ![Explore filters and tool cards](docs/screenshots/explore-dark.png) | ![Open Source Explorer](docs/screenshots/open-source-dark.png) | ![Stack Architect app types](docs/screenshots/stack-builder-dark.png) |
+
+<p align="center">
+  <img src="docs/screenshots/home-mobile.png" width="340" alt="Developer AI Stack on mobile" />
+</p>
 
 ## Stack
 
@@ -27,11 +64,11 @@ Discover → Choose → Build → Test → Secure → Deploy → Monitor → Mai
 | Frontend | Next.js 16 (App Router, Cache Components), React 19, TypeScript, Tailwind CSS 4 |
 | Backend / database | Convex (queries, mutations, file storage) |
 | Auth | Convex Auth 2 (username + password) |
-| Design | OpenPencil (`design/developer-ai-stack.op`, exports in `design/exports/`); dark-first UI, light theme, contrast-aware category accents |
+| Design | Custom Tailwind design tokens (`src/app/globals.css`), Space Grotesk / Inter / JetBrains Mono, inline SVG brand system |
 | Testing | Playwright (desktop + mobile projects) |
 | Hosting | Vercel (frontend) + Convex Cloud (backend) |
 
-Catalog content lives in `convex/data/*.ts` and is loaded with `npm run seed`. Public pages read it through cached server functions (`src/lib/catalog.ts`). Admin edits invalidate that cache through `src/app/admin/actions.ts`.
+Catalog content lives in `convex/data/*.ts` and is loaded with `npm run seed`. Public pages read it through cached server functions in `src/lib/catalog.ts`; admin edits invalidate that cache through `src/app/admin/actions.ts`.
 
 ## Local development
 
@@ -72,6 +109,17 @@ To have Vercel deploy Convex too, add a Convex production deploy key as `CONVEX_
 
 On networks with broken IPv6, Node-based CLIs can time out. Run `set NODE_OPTIONS=--dns-result-order=ipv4first` first.
 
+## Project structure
+
+```
+src/app/            routes, metadata, redirects and global styles
+src/components/     header, brand mark, explorer, cards and feature UI
+src/data/           features, workflows, stacks and licence data
+src/lib/            catalog reads, verification helpers and intelligence logic
+convex/             schema, queries, mutations, auth and seed data
+docs/screenshots/   README images
+```
+
 ## Content accuracy
 
-Descriptions are original summaries written from official sites and documentation. "Open source" is shown only for OSI-approved licenses. Pricing labels describe the model (Free, Freemium, Paid), not prices. Popularity is never invented: "Popular tools" are editor's picks and community rankings use real bookmark counts.
+Descriptions are original summaries written from official sites and documentation. “Open source” is shown only for OSI-approved licences. Pricing labels describe the model (free, freemium, paid), not prices. Popularity is never invented: “Popular tools” are editor’s picks, and community rankings use real bookmark counts. Every tool keeps its official links and last-verified date.

@@ -17,7 +17,7 @@ export default async function Page() {
         title="My"
         accentWord="bookmarks"
         intro="Every tool you saved while exploring, ready when you need it."
-        accent="#fb7185"
+        accent="#3ecf8e"
         icon={<Bookmark size={24} />}
         crumbs={[{ href: "/", label: "Home" }]}
       />
