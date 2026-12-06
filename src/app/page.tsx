@@ -44,7 +44,6 @@ export default async function HomePage() {
                 Use smarter.{" "}
                 <br />
                 Build <span className="text-signal">better</span>
-                <span className="text-primary">.</span>
               </h1>
 
               <p className="mt-7 max-w-xl text-lg leading-relaxed text-muted">
