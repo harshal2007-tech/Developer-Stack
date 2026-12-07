@@ -123,6 +123,33 @@ test.describe("public discovery", () => {
     await expect(page).toHaveURL(/\/tools\/vercel$/);
   });
 
+  test("tool cards expose a share action", async ({ page }) => {
+    await page.goto("/explore");
+    const card = page.getByTestId("tool-card").first();
+    const share = card.getByTestId("share-button");
+    await expect(share).toBeVisible();
+    await expect(share).toHaveAttribute("aria-label", /^Share /);
+    const insideCard = await share.evaluate((el) => {
+      const cardEl = el.closest('[data-testid="tool-card"]');
+      return Boolean(cardEl) && el.getBoundingClientRect().right <= cardEl!.getBoundingClientRect().right;
+    });
+    expect(insideCard).toBe(true);
+
+    await page.goto("/tools/supabase");
+    await expect(page.getByRole("button", { name: "Share Supabase" })).toBeVisible();
+  });
+
+  test("animated spectrum rule is limited to dashboard, build and category pages", async ({ page }) => {
+    for (const path of ["/", "/stack-builder", "/category/frontend"]) {
+      await page.goto(path);
+      await expect(page.locator("header .spectrum-line"), path).toHaveCount(1);
+    }
+    for (const path of ["/explore", "/tools/supabase", "/about"]) {
+      await page.goto(path);
+      await expect(page.locator("header .spectrum-line"), path).toHaveCount(0);
+    }
+  });
+
   test("unknown tool shows the 404 page", async ({ page }) => {
     await page.goto("/tools/definitely-not-a-tool");
     await expect(page.getByRole("heading", { name: "Not found" })).toBeVisible();

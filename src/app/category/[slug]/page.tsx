@@ -40,7 +40,6 @@ export default async function CategoryPage({ params }: PageProps<"/category/[slu
   const meta = categoryMeta(categories);
   const palette = meta[slug];
   const accent = palette?.accent ?? category.accent;
-  const accent2 = palette?.accent2 ?? accent;
   const inCategory = tools.filter((t) => t.categories.includes(slug));
   const byPopularity = [...inCategory].sort((a, b) => Number(b.featured) - Number(a.featured) || stars(b) - stars(a) || a.name.localeCompare(b.name));
   const popular = byPopularity.slice(0, 4);
@@ -56,7 +55,7 @@ export default async function CategoryPage({ params }: PageProps<"/category/[slu
     <>
       <section
         className="border-b border-line"
-        style={{ ["--accent" as string]: accent, ["--accent-2" as string]: accent2 }}
+        style={{ ["--accent" as string]: accent }}
       >
         <div className="category-rule" aria-hidden="true" />
         <div className="mx-auto max-w-[1440px] px-4 pb-10 pt-8 sm:px-8 sm:pt-12 xl:px-12">
@@ -82,8 +81,8 @@ export default async function CategoryPage({ params }: PageProps<"/category/[slu
                   Repository-editing agents, terminal UIs and LLM utilities that pipe into shell scripts.
                 </p>
               </div>
-              <div className="rounded-md border border-line bg-surface p-3.5" style={{ borderTopColor: accent2, borderTopWidth: 3 }}>
-                <p className="label text-[0.625rem]" style={{ color: `color-mix(in srgb, ${accent2} 72%, #111110)` }}>
+              <div className="rounded-md border border-line bg-surface p-3.5" style={{ borderTopColor: accent, borderTopWidth: 3 }}>
+                <p className="label text-[0.625rem]" style={{ color: `color-mix(in srgb, ${accent} 72%, #111110)` }}>
                   On the desktop
                 </p>
                 <p className="mt-1 text-sm leading-relaxed text-muted">

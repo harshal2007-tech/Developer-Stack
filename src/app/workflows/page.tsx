@@ -69,7 +69,7 @@ export default async function WorkflowsPage() {
                 <span className="label accent-text mt-auto flex items-center gap-1.5 text-[0.625rem]">
                   {w.steps.length} steps <ArrowRight size={12} aria-hidden="true" className="transition group-hover:translate-x-0.5" />
                 </span>
-                <span className="rainbow-line absolute inset-x-0 bottom-0 h-0.5 opacity-70" aria-hidden="true" />
+
               </Link>
             </li>
           );

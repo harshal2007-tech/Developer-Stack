@@ -70,7 +70,7 @@ export function DomainOffers({ onShowRepositories }: { onShowRepositories: () =>
         {offers.map((offer) => (
           <li key={offer.id}>
             <article className="panel relative flex h-full flex-col overflow-hidden p-5">
-              <span className="rainbow-line absolute inset-x-0 top-0 opacity-60" aria-hidden="true" />
+              <span className="absolute inset-x-0 top-0 h-0.5 bg-primary" aria-hidden="true" />
               <div className="flex items-start justify-between gap-3">
                 <span
                   className="accent-tile h-10 w-10 rounded-lg"

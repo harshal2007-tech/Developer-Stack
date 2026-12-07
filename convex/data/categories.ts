@@ -1,7 +1,7 @@
 // Category definitions. `icon` is a lucide-react icon name rendered by the UI.
-// Colours are paired Sanzo Wada combinations from colors.elwyn.co: the primary
-// drives the category wash and rules, the secondary is used as the companion
-// tone in cards and category markers.
+// Colours are paired Sanzo Wada combinations from colors.elwyn.co, deepened for
+// contrast on warm paper. The primary drives the category wash and rules; the
+// companion tone is reserved for small markers and logo tiles.
 export type CategorySeed = {
   slug: string;
   name: string;
@@ -22,7 +22,7 @@ export const CATEGORIES: CategorySeed[] = [
     intro:
       "Frameworks, build tools, styling systems and component libraries for building fast, accessible interfaces — plus AI builders that generate frontend code for you.",
     icon: "layout-template",
-    accent: "#1C4286",
+    accent: "#163A75",
     order: 1,
   },
   {
@@ -33,7 +33,7 @@ export const CATEGORIES: CategorySeed[] = [
     intro:
       "Backend-as-a-service platforms, app hosting and server tooling that handle data, APIs, auth and business logic so you can ship faster.",
     icon: "server",
-    accent: "#1A7444",
+    accent: "#12603A",
     order: 2,
   },
   {
@@ -44,7 +44,7 @@ export const CATEGORIES: CategorySeed[] = [
     intro:
       "Design tools for wireframing, prototyping and handing off interfaces, including AI tools that turn prompts into editable UI.",
     icon: "pen-tool",
-    accent: "#F27291",
+    accent: "#C94F6D",
     order: 3,
   },
   {
@@ -55,7 +55,7 @@ export const CATEGORIES: CategorySeed[] = [
     intro:
       "Test runners, browser automation, API clients, visual regression and load testing tools that catch bugs before your users do.",
     icon: "flask-conical",
-    accent: "#C56127",
+    accent: "#A84A18",
     order: 4,
   },
   {
@@ -66,7 +66,7 @@ export const CATEGORIES: CategorySeed[] = [
     intro:
       "Static analysis, dependency and container scanning, secret detection and dynamic testing tools that help you ship code without known vulnerabilities.",
     icon: "shield-check",
-    accent: "#CC1236",
+    accent: "#A80E2C",
     order: 5,
   },
   {
@@ -77,7 +77,7 @@ export const CATEGORIES: CategorySeed[] = [
     intro:
       "Hosting platforms and cloud providers for putting frontends, APIs, containers and databases into production.",
     icon: "rocket",
-    accent: "#00978D",
+    accent: "#00756D",
     order: 6,
   },
   {
@@ -88,7 +88,7 @@ export const CATEGORIES: CategorySeed[] = [
     intro:
       "Relational, document, key-value and serverless databases — managed and self-hosted — for storing your application's data.",
     icon: "database",
-    accent: "#B73F74",
+    accent: "#96305D",
     order: 7,
   },
   {
@@ -99,7 +99,7 @@ export const CATEGORIES: CategorySeed[] = [
     intro:
       "Hosted identity platforms and open-source auth libraries for sign-up, sign-in, sessions, SSO and user management.",
     icon: "key-round",
-    accent: "#F37420",
+    accent: "#C85A0A",
     order: 8,
   },
   {
@@ -110,7 +110,7 @@ export const CATEGORIES: CategorySeed[] = [
     intro:
       "Tools to design, document, test and manage APIs, connect services with workflow automation, and send or receive webhooks and payments.",
     icon: "plug",
-    accent: "#40456A",
+    accent: "#303552",
     order: 9,
   },
   {
@@ -121,7 +121,7 @@ export const CATEGORIES: CategorySeed[] = [
     intro:
       "AI coding agents and assistants that write, edit, explain and review code — in your editor, terminal or browser.",
     icon: "bot",
-    accent: "#A36AA5",
+    accent: "#844F88",
     order: 10,
   },
   {
@@ -132,7 +132,7 @@ export const CATEGORIES: CategorySeed[] = [
     intro:
       "Platforms, frameworks and model APIs for building chatbots, support agents and LLM-powered conversational workflows.",
     icon: "message-square",
-    accent: "#0093A5",
+    accent: "#007A8A",
     order: 11,
   },
   {
@@ -143,7 +143,7 @@ export const CATEGORIES: CategorySeed[] = [
     intro:
       "Error tracking, metrics, logs, tracing, uptime and product analytics tools that show you what's happening in production.",
     icon: "activity",
-    accent: "#006EB8",
+    accent: "#005A99",
     order: 12,
   },
   {
@@ -154,7 +154,7 @@ export const CATEGORIES: CategorySeed[] = [
     intro:
       "Automated dependency updates, CI pipelines, release and changelog tooling and code-health checks that keep a project healthy over time.",
     icon: "refresh-cw",
-    accent: "#6B7140",
+    accent: "#555A2E",
     order: 13,
   },
   {
@@ -165,7 +165,7 @@ export const CATEGORIES: CategorySeed[] = [
     intro:
       "Open-weight model families, hosted model APIs and the engines that run them — locally or in production. Licenses differ: some weights are OSI-licensed, others carry usage restrictions.",
     icon: "brain-circuit",
-    accent: "#501345",
+    accent: "#3D0B35",
     order: 14,
   },
   {
@@ -176,7 +176,7 @@ export const CATEGORIES: CategorySeed[] = [
     intro:
       "The Model Context Protocol ecosystem: official reference servers, vendor MCP servers for databases, browsers and clouds, SDKs for building your own, and tools for testing them.",
     icon: "cable",
-    accent: "#4F4086",
+    accent: "#3B2F6B",
     order: 15,
   },
   {
@@ -187,7 +187,7 @@ export const CATEGORIES: CategorySeed[] = [
     intro:
       "Two ways to put AI to work on your machine: terminal agents that edit a repository and run commands, and desktop apps for local chat, models and agent workflows. The list also includes small LLM utilities you can pipe into shell scripts.",
     icon: "terminal",
-    accent: "#DA525D",
+    accent: "#B8323E",
     order: 16,
   },
   {
@@ -198,7 +198,7 @@ export const CATEGORIES: CategorySeed[] = [
     intro:
       "The everyday toolkit: code editors, Git and code hosting, package managers, monorepo build systems, terminals and documentation site generators.",
     icon: "wrench",
-    accent: "#34454C",
+    accent: "#26343A",
     order: 17,
   },
   {
@@ -209,7 +209,7 @@ export const CATEGORIES: CategorySeed[] = [
     intro:
       "Groundwork is where a stack starts: free, reputable places to learn, official documentation, open curricula, university courses, roadmaps, practice platforms and student developer benefits.",
     icon: "graduation-cap",
-    accent: "#C19F2C",
+    accent: "#8A6A0A",
     order: 18,
   },
 ];

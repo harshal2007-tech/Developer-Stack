@@ -54,7 +54,7 @@ export default function IntelligencePage() {
                   <span className="label mt-2 hidden text-[0.625rem] text-muted sm:block">{featuresIn(g.id).length} tools</span>
                 </div>
 
-                <div className="rainbow-line mt-5 opacity-80" aria-hidden="true" />
+                <div className="mt-5 h-0.5 w-24 bg-primary" aria-hidden="true" />
 
                 <ul className="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
                   {featuresIn(g.id).map((f) => (
@@ -64,7 +64,7 @@ export default function IntelligencePage() {
                         className="panel group relative flex h-full flex-col gap-4 overflow-hidden p-6 transition hover:-translate-y-0.5 hover:border-line-strong hover:shadow-[var(--shadow-md)]"
                         style={{ borderTopColor: accent, borderTopWidth: 2 }}
                       >
-                        <span className="rainbow-line absolute inset-x-0 bottom-0 h-0.5 opacity-70" aria-hidden="true" />
+
                         <span
                           className="flex h-11 w-11 items-center justify-center rounded-lg border bg-surface-2 transition"
                           style={{ color: accent, borderColor: `color-mix(in srgb, ${accent} 35%, var(--line))` }}

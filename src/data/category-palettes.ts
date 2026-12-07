@@ -1,6 +1,7 @@
-// Paired category colours adapted from Sanzo Wada's combinations on
-// colors.elwyn.co. The primary is the category's public colour; the secondary
-// is its companion tone, used sparingly on rules, markers and card edges.
+// Category colour pairs adapted from Sanzo Wada's combinations on
+// colors.elwyn.co, deepened for stronger contrast on warm paper. The primary
+// is the category's public colour; the companion tone appears only in small
+// markers and logo tiles. Card rules always use the primary, never a split.
 //
 // The seed in convex/data/categories.ts carries the same primary values so
 // API consumers see the same colour. Unknown/admin-created categories fall
@@ -8,24 +9,24 @@
 export type CategoryPalette = { accent: string; accent2: string };
 
 export const CATEGORY_PALETTES: Record<string, CategoryPalette> = {
-  frontend: { accent: "#1C4286", accent2: "#FFDD00" },
-  backend: { accent: "#1A7444", accent2: "#1C4286" },
-  "ui-ux-design": { accent: "#F27291", accent2: "#FBE6A0" },
-  "testing-qa": { accent: "#C56127", accent2: "#B2B73E" },
-  security: { accent: "#CC1236", accent2: "#005B8D" },
-  deployment: { accent: "#00978D", accent2: "#B5B1D8" },
-  database: { accent: "#B73F74", accent2: "#005B8D" },
-  authentication: { accent: "#F37420", accent2: "#111314" },
-  "api-integration": { accent: "#40456A", accent2: "#A7D4E4" },
-  "ai-agents": { accent: "#A36AA5", accent2: "#66629C" },
-  "ai-chatbots": { accent: "#0093A5", accent2: "#D96629" },
-  monitoring: { accent: "#006EB8", accent2: "#A7D4E4" },
-  maintenance: { accent: "#6B7140", accent2: "#D6B43E" },
-  "ai-models": { accent: "#501345", accent2: "#C7D14F" },
-  "mcp-servers": { accent: "#4F4086", accent2: "#C0A9B3" },
-  "ai-cli": { accent: "#DA525D", accent2: "#00B49B" },
-  "developer-tools": { accent: "#34454C", accent2: "#7A4456" },
-  learning: { accent: "#C19F2C", accent2: "#B5DECC" },
+  frontend: { accent: "#163A75", accent2: "#C99700" },
+  backend: { accent: "#12603A", accent2: "#245A8D" },
+  "ui-ux-design": { accent: "#C94F6D", accent2: "#B08A2E" },
+  "testing-qa": { accent: "#A84A18", accent2: "#7C8126" },
+  security: { accent: "#A80E2C", accent2: "#00507A" },
+  deployment: { accent: "#00756D", accent2: "#6F6A9E" },
+  database: { accent: "#96305D", accent2: "#00507A" },
+  authentication: { accent: "#C85A0A", accent2: "#1A1C1E" },
+  "api-integration": { accent: "#303552", accent2: "#3F7C8C" },
+  "ai-agents": { accent: "#844F88", accent2: "#4F4B7A" },
+  "ai-chatbots": { accent: "#007A8A", accent2: "#B34A16" },
+  monitoring: { accent: "#005A99", accent2: "#3F7C8C" },
+  maintenance: { accent: "#555A2E", accent2: "#A8871A" },
+  "ai-models": { accent: "#3D0B35", accent2: "#8A932E" },
+  "mcp-servers": { accent: "#3B2F6B", accent2: "#8C6F7A" },
+  "ai-cli": { accent: "#B8323E", accent2: "#007D6C" },
+  "developer-tools": { accent: "#26343A", accent2: "#5E3242" },
+  learning: { accent: "#8A6A0A", accent2: "#3E7A66" },
 };
 
 export function categoryPalette(slug: string, fallback: string): CategoryPalette {

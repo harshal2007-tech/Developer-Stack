@@ -23,7 +23,7 @@ export function SiteFooter({ categories }: { categories: FooterCategory[] }) {
   const features = FEATURED.map((href) => FEATURES.find((f) => f.href === href)).filter((f) => f !== undefined);
   return (
     <footer className="relative border-t border-line bg-surface-2">
-      <div className="rainbow-line absolute inset-x-0 top-0" aria-hidden="true" />
+      <div className="absolute inset-x-0 top-0 h-[3px] bg-primary" aria-hidden="true" />
       <div className="mx-auto max-w-[1440px] px-4 pt-14 sm:px-8 xl:px-12">
         <div className="flex flex-col gap-8 border-b border-line pb-12 lg:flex-row lg:items-end lg:justify-between">
           <p className="display-title max-w-4xl text-[2.6rem] leading-[0.9] sm:text-6xl lg:text-[5.2rem]">
@@ -84,7 +84,7 @@ export function SiteFooter({ categories }: { categories: FooterCategory[] }) {
             Links verified against official sources
           </Link>
         </div>
-        <div className="rainbow-line h-1.5" aria-hidden="true" />
+        <div className="h-1.5 bg-primary" aria-hidden="true" />
       </div>
     </footer>
   );

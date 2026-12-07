@@ -26,7 +26,7 @@ export function SectionHeader({
           {eyebrow}
         </p>
         <h2 className="display-title mt-3 text-[2.1rem] text-text sm:text-[2.85rem]">{title}</h2>
-        <span className="rainbow-line-short mt-4 block" aria-hidden="true" />
+        <span className="mt-4 block h-1 w-24 bg-primary" aria-hidden="true" />
         {children}
       </div>
       {href ? (

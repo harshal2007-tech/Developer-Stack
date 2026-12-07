@@ -18,6 +18,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
+import { ShareButton } from "@/components/share-button";
 import { ToolCard, categoryMeta } from "@/components/tool-card";
 import { ToolLogo } from "@/components/tool-logo";
 import { getCategories, getSlugs, getTool, type ToolDetail } from "@/lib/catalog";
@@ -139,7 +140,7 @@ export default async function ToolPage({ params }: PageProps<"/tools/[slug]">) {
         className="relative border-b border-line"
         style={{ ["--accent" as string]: accent, ["--accent-2" as string]: accent2 }}
       >
-        <div className="rainbow-line absolute inset-x-0 top-0 opacity-80" aria-hidden="true" />
+        <div className="category-rule absolute inset-x-0 top-0" aria-hidden="true" />
         <div className="mx-auto flex max-w-[1440px] flex-col gap-8 px-4 py-12 sm:px-8 lg:flex-row lg:items-center xl:px-12">
           <ToolLogo name={tool.name} logoUrl={tool.logoUrl} accent={accent} size={96} className="rounded-lg" />
           <div className="flex-1">
@@ -185,6 +186,7 @@ export default async function ToolPage({ params }: PageProps<"/tools/[slug]">) {
                 <Shuffle size={15} aria-hidden="true" /> Similar
               </Link>
             </div>
+            <ShareButton title={tool.name} path={`/tools/${tool.slug}`} className="w-full" />
           </div>
         </div>
       </section>

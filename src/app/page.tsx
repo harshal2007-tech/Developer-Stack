@@ -140,7 +140,7 @@ export default async function HomePage() {
                 className="group block overflow-hidden rounded-xl border border-line bg-surface shadow-[var(--shadow-lg)] transition hover:-translate-y-1 hover:border-line-strong"
                 aria-label="View the recommended SaaS stack"
               >
-                <div className="rainbow-line" aria-hidden="true" />
+                <div className="h-[3px] bg-primary" aria-hidden="true" />
                 <div className="flex h-11 items-center justify-between gap-2 border-b border-line bg-surface-2 px-4">
                   <span className="label text-[0.625rem] text-muted">stack.recommend / saas</span>
                   <span className="label inline-flex items-center gap-1.5 text-[0.625rem] text-signal">
@@ -215,17 +215,16 @@ export default async function HomePage() {
                 <li key={c.slug}>
                   <Link
                     href={`/category/${c.slug}`}
-                    className="group relative flex h-full flex-col overflow-hidden rounded-lg border border-line bg-surface p-4 transition hover:-translate-y-0.5 hover:bg-surface-2 sm:p-5"
+                    className="category-card group relative flex h-full flex-col rounded-lg p-4 sm:p-5"
                     style={{ ["--accent" as string]: accent, ["--accent-2" as string]: accent2 }}
                   >
-                    <span className="category-rule absolute inset-x-0 top-0" aria-hidden="true" />
                     <div className="flex items-start justify-between gap-3">
                       <span className="accent-tile h-11 w-11 rounded-md">
                         <CategoryIcon name={c.icon} size={19} />
                       </span>
                       <span className="flex items-center gap-2">
                         <span className="h-2 w-2 rounded-full" style={{ background: accent2 }} aria-hidden="true" />
-                        <span className="font-mono text-[0.625rem] text-muted">{String(index + 1).padStart(2, "0")}</span>
+                        <span className="font-mono text-[0.625rem]" style={{ color: accent }}>{String(index + 1).padStart(2, "0")}</span>
                       </span>
                     </div>
                     <h3 className="mt-5 font-display text-xl font-bold leading-tight tracking-tight text-text">{c.name}</h3>
@@ -238,11 +237,6 @@ export default async function HomePage() {
                         style={{ color: accent }}
                       />
                     </div>
-                    <span
-                      className="absolute inset-x-0 bottom-0 h-1 opacity-0 transition group-hover:opacity-100"
-                      style={{ background: `linear-gradient(90deg, ${accent} 0 64%, ${accent2} 64% 100%)` }}
-                      aria-hidden="true"
-                    />
                   </Link>
                 </li>
               );
@@ -256,7 +250,7 @@ export default async function HomePage() {
         <section className="py-12" aria-labelledby="build-heading">
           <SectionHeader icon={<Layers size={13} aria-hidden="true" />} eyebrow="From idea to stack" title="Build my stack" href="/stack-builder" linkLabel="Open Stack Builder" />
           <div className="panel relative overflow-hidden">
-            <div className="rainbow-line" aria-hidden="true" />
+            <div className="h-[3px] bg-primary" aria-hidden="true" />
             <div className="grid gap-8 p-6 sm:p-8 lg:grid-cols-[0.85fr_1.35fr] lg:items-start">
               <div>
                 <p className="label text-primary">Start with what you are building</p>
@@ -321,7 +315,7 @@ export default async function HomePage() {
                 Check readiness
               </Link>
             </div>
-            <div className="rainbow-line" aria-hidden="true" />
+            <div className="h-[3px] bg-primary" aria-hidden="true" />
           </div>
         </section>
 

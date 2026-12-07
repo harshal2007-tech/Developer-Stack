@@ -26,6 +26,7 @@ type Menu = "categories" | "build" | null;
 
 export function SiteHeader({ categories }: { categories: NavCategory[] }) {
   const pathname = usePathname();
+  const showSpectrum = pathname === "/" || pathname === "/stack-builder" || pathname.startsWith("/category/");
   const [mobileOpen, setMobileOpen] = useState(false);
   const [menu, setMenu] = useState<Menu>(null);
   const navRef = useRef<HTMLElement>(null);
@@ -51,7 +52,7 @@ export function SiteHeader({ categories }: { categories: NavCategory[] }) {
 
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-ink backdrop-blur-xl">
-      <div className="rainbow-line absolute inset-x-0 bottom-0 opacity-90" aria-hidden="true" />
+      {showSpectrum ? <div className="spectrum-line absolute inset-x-0 bottom-0" aria-hidden="true" /> : null}
       <a href="#main" className="label sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:bg-cta focus:p-2 focus:text-cta-ink">
         Skip to content
       </a>
@@ -186,7 +187,6 @@ function MegaPanel({ children }: { children: ReactNode }) {
   return (
     <div className="absolute inset-x-0 top-full border-b border-line bg-surface shadow-[var(--shadow-md)]">
       <div className="mx-auto max-w-[1440px] px-4 py-5 sm:px-8 xl:px-12">{children}</div>
-      <div className="rainbow-line absolute inset-x-0 bottom-0 opacity-90" aria-hidden="true" />
     </div>
   );
 }

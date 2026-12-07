@@ -5,6 +5,7 @@ import { TrustBadge } from "@/lib/trust";
 import { RelativeTime } from "@/lib/use-now";
 import { PRICING_MODEL_LABEL, cn, compactNumber, licenseLabel, outboundHref } from "@/lib/utils";
 import { categoryPalette } from "@/data/category-palettes";
+import { ShareButton } from "./share-button";
 import { ToolLogo } from "./tool-logo";
 
 export type CategoryMeta = Record<string, { name: string; shortName: string; accent: string; accent2: string }>;
@@ -116,14 +117,15 @@ export function ToolCard({
             href={outboundHref(tool.officialUrl)}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn btn-primary h-10 flex-1 px-3 text-[0.6875rem]"
+            className="btn btn-primary h-10 min-w-0 flex-1 px-2 text-[0.625rem]"
             aria-label={`Visit the official ${tool.name} website (opens in a new tab)`}
           >
-            Visit website ↗
+            Visit ↗
           </a>
-          <Link href={`/tools/${tool.slug}`} className="btn btn-outline h-10 flex-1 px-3 text-[0.6875rem]">
+          <Link href={`/tools/${tool.slug}`} className="btn btn-outline h-10 min-w-0 flex-1 px-2 text-[0.625rem]">
             Learn more
           </Link>
+          <ShareButton title={tool.name} path={`/tools/${tool.slug}`} compact />
         </div>
       </div>
     </article>

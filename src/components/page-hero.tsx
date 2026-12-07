@@ -6,7 +6,7 @@ export type Crumb = { href: string; label: string };
 
 /**
  * Editorial page header used across the app. Each page keeps one accent
- * (category, feature group or product area), a short rainbow rule and
+ * (category, feature group or product area), a short solid accent rule and
  * oversized display type so the system reads as one publication.
  */
 export function PageHero({
@@ -38,7 +38,6 @@ export function PageHero({
       className={cn("relative overflow-hidden border-b border-line", className)}
       style={{ ["--accent" as string]: accent } as CSSProperties}
     >
-      <div className="rainbow-line absolute inset-x-0 top-0 opacity-80" aria-hidden="true" />
       <div className="relative mx-auto max-w-[1440px] px-4 pb-11 pt-10 sm:px-8 xl:px-12">
         {crumbs.length ? (
           <nav aria-label="Breadcrumb" className="label flex flex-wrap items-center gap-1.5 text-muted">
@@ -80,7 +79,7 @@ export function PageHero({
                 </>
               ) : null}
             </h1>
-            <span className="rainbow-line-short mt-5 block" aria-hidden="true" />
+            <span className="category-rule mt-5 block h-1 w-28" aria-hidden="true" />
             {intro ? <p className="mt-4 max-w-3xl text-lg leading-relaxed text-muted">{intro}</p> : null}
           </div>
         </div>

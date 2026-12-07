@@ -207,7 +207,7 @@ function StackResult({ stack, layers, hasConstraints }: { stack: StackRecipe; la
               data-testid="stack-layer"
             >
               <div className="flex items-center gap-2 md:block">
-                <p className="label text-muted">{layer.role}</p>
+                <p className="label" style={{ color: palette.accent }}>{layer.role}</p>
                 {layer.swapped ? (
                   <p className="label flex items-center gap-1 text-[0.625rem] text-ok md:mt-1">
                     <Repeat size={11} aria-hidden="true" /> Adapted
@@ -215,7 +215,7 @@ function StackResult({ stack, layers, hasConstraints }: { stack: StackRecipe; la
                 ) : null}
               </div>
               <div className="flex min-w-0 items-start gap-4">
-                <ToolLogo name={layer.tool.name} logoUrl={layer.tool.logoUrl} accent={palette.accent2} size={44} />
+                <ToolLogo name={layer.tool.name} logoUrl={layer.tool.logoUrl} accent={palette.accent} size={44} />
                 <div className="min-w-0">
                   <p className="flex flex-wrap items-center gap-x-3 gap-y-1">
                     <Link href={`/tools/${layer.tool.slug}`} className="font-display text-xl font-bold hover:underline">

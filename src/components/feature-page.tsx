@@ -72,7 +72,6 @@ export function FeaturePage({
                       <span className="block font-semibold group-hover:underline">{f.title}</span>
                       <span className="mt-1 block text-sm text-muted">{f.description}</span>
                     </span>
-                    <span className="rainbow-line absolute inset-x-0 bottom-0 h-0.5 opacity-70" aria-hidden="true" />
                   </Link>
                 </li>
               ))}

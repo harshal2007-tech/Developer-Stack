@@ -22,7 +22,7 @@ export default async function ExplorePage() {
       <h1 className="display-title mt-3 text-4xl text-text sm:text-6xl">
         Explore all <span className="text-primary">tools</span>
       </h1>
-      <span className="rainbow-line-short mt-5 block" aria-hidden="true" />
+      <span className="mt-5 block h-1 w-28 bg-primary" aria-hidden="true" />
       <p className="mt-4 max-w-2xl text-lg text-muted">
         {tools.length} verified tools across {categories.length} categories. Search by name, feature or use case, then narrow down by category,
         tool type and how you run it — pricing and open source are one click away above.

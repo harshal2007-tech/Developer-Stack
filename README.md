@@ -24,13 +24,13 @@
 
 Developer AI Stack is a working directory for people choosing a modern stack. It combines a **400-tool catalog** with comparison, compatibility, cost, licence and maintenance tools, so a shortlist can be checked against official sources before it becomes architecture.
 
-The interface is **light-only**: warm paper surfaces, oversized Bricolage Grotesque headlines and a category colour system built from paired Sanzo Wada combinations. Every category has a primary colour and a companion tone; tool cards, category headers and navigation markers reuse the same pair. There is no dark mode and no public account layer. The six-item navigation is **Dashboard, Explore, Categories, Open Source, Build, About**.
+The interface is **light-only**: warm paper surfaces, oversized Bricolage Grotesque headlines and a category colour system built from paired Sanzo Wada combinations, deepened for contrast. Every category has a primary colour and a companion tone; tool cards, category headers and navigation markers reuse the same pair, and each card is closed by one solid category rule rather than a split colour. A slow spectrum rule is reserved for the Dashboard, Stack Architect and category pages. There is no dark mode and no public account layer. The six-item navigation is **Dashboard, Explore, Categories, Open Source, Build, About**.
 
 ## What you can do
 
 | Area | What it gives you |
 | --- | --- |
-| **Explore** | Search 400 tools across 18 categories. Filter by category, tool type, how you run it and who it is good for; open source, free and paid views stay one click away. Every view has a shareable URL. |
+| **Explore** | Search 400 tools across 18 categories. Filter by category, tool type, how you run it and who it is good for; open source, free and paid views stay one click away. Every view has a shareable URL, and every tool card has a native share / copy-link action. |
 | **Compare** | Put up to four tools side by side on pricing, licence, hosting, GitHub activity and trade-offs. Switch to the compatibility tab to check documented integrations and overlapping roles. |
 | **Stack Architect** | Pick an app type and optional constraints (open source, self-hosted, beginner friendly, budget). Get a layer-by-layer stack with the reason for each pick, alternatives and compatibility notes. Layers are identified by tool logos, not step numbers. |
 | **Workflows** | Eight guided builds with the tools, order of work, security checks, deployment steps and links to official docs. |
@@ -42,7 +42,8 @@ The interface is **light-only**: warm paper surfaces, oversized Bricolage Grotes
 ## Design
 
 - **Editorial, not template.** Warm paper surfaces, ink type and oversized Bricolage Grotesque headlines give the product a publication-like voice. The layout is built mobile-first and checked at 320–430px as well as on desktop.
-- **Category colour with a job.** Each category owns a primary and companion colour from paired Sanzo Wada combinations. The primary drives the card wash and top rule; the companion appears in the two-tone bottom rule, category dots and small markers. The same pair follows the tool from its card to its detail page.
+- **Category colour with a job.** Each category owns a deepened primary and companion colour from paired Sanzo Wada combinations. The primary drives the card wash and both card rules; the companion appears only in small markers and logo tiles. The same pair follows every tool in that category, from its card to its detail page.
+- **One moving rule, used sparingly.** A slow six-colour spectrum line sits under the header only on the Dashboard, Stack Architect and category pages. Other pages use a single accent rule, so the motion stays special.
 - **A real brand mark.** Three stacked planes with an orange top layer, shared by the header, footer and favicon.
 - **One light theme.** No theme switcher, no saved dark preference and no flash of the wrong palette. `color-scheme: light` is declared at the root.
 - **Built for scanning.** Bricolage Grotesque for display, Inter for body copy and JetBrains Mono for labels and technical values.
