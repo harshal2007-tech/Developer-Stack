@@ -12,6 +12,7 @@ const DISCOVER = [
   { href: "/explore?view=paid", label: "Paid tools" },
   { href: "/open-source", label: "Open source" },
   { href: "/explore?traits=beginner", label: "For beginners" },
+  { href: "/bookmarks", label: "Bookmarks" },
   { href: "/intelligence", label: "Intelligence tools" },
   { href: "/about", label: "About" },
   { href: "/trust", label: "Trust & verification" },

@@ -5,6 +5,7 @@ import { TrustBadge } from "@/lib/trust";
 import { RelativeTime } from "@/lib/use-now";
 import { PRICING_MODEL_LABEL, cn, compactNumber, licenseLabel, outboundHref } from "@/lib/utils";
 import { categoryPalette } from "@/data/category-palettes";
+import { BookmarkButton } from "./bookmark-button";
 import { ShareButton } from "./share-button";
 import { ToolLogo } from "./tool-logo";
 
@@ -59,6 +60,7 @@ export function ToolCard({
             </Link>
           </h3>
         </div>
+        <BookmarkButton slug={tool.slug} name={tool.name} />
       </header>
       <div className="flex flex-1 flex-col gap-3 p-[1.125rem]">
         <p className="text-sm leading-relaxed text-paper-ink">{tool.tagline}</p>

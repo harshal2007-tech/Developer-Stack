@@ -3,16 +3,16 @@ import { ADMIN_PASSWORD, signInAsAdmin } from "./helpers";
 
 test.describe("account-free site and admin", () => {
   test("removed account pages return 404", async ({ request }) => {
-    for (const path of ["/signin", "/signup", "/bookmarks", "/history", "/profile", "/settings", "/collections"]) {
+    for (const path of ["/signin", "/signup", "/history", "/profile", "/settings", "/collections"]) {
       const res = await request.get(path);
       expect(res.status(), path).toBe(404);
     }
   });
 
-  test("tool pages carry no account or theme controls", async ({ page }) => {
+  test("tool pages carry bookmarks but no account or theme controls", async ({ page }) => {
     await page.goto("/tools/neon");
     await expect(page.getByRole("heading", { level: 1, name: "Neon" })).toBeVisible();
-    await expect(page.getByRole("button", { name: /Bookmark/ })).toHaveCount(0);
+    await expect(page.getByRole("button", { name: "Bookmark Neon" })).toBeVisible();
     await expect(page.getByTestId("theme-toggle")).toHaveCount(0);
     await expect(page.getByRole("link", { name: "Sign in" })).toHaveCount(0);
     await expect(page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Bookmarks" })).toHaveCount(0);

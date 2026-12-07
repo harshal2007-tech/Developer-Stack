@@ -18,6 +18,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
+import { BookmarkButton } from "@/components/bookmark-button";
 import { ShareButton } from "@/components/share-button";
 import { ToolCard, categoryMeta } from "@/components/tool-card";
 import { ToolLogo } from "@/components/tool-logo";
@@ -186,7 +187,19 @@ export default async function ToolPage({ params }: PageProps<"/tools/[slug]">) {
                 <Shuffle size={15} aria-hidden="true" /> Similar
               </Link>
             </div>
-            <ShareButton title={tool.name} path={`/tools/${tool.slug}`} className="w-full" />
+            <div className="grid grid-cols-2 gap-3">
+              <BookmarkButton
+                slug={tool.slug}
+                name={tool.name}
+                variant="full"
+                className="h-10 px-2 text-[0.6875rem]"
+              />
+              <ShareButton
+                title={tool.name}
+                path={`/tools/${tool.slug}`}
+                className="h-10 px-2 text-[0.6875rem]"
+              />
+            </div>
           </div>
         </div>
       </section>

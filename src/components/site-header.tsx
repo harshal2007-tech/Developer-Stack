@@ -1,11 +1,12 @@
 "use client";
 
-import { ChevronDown, Menu, X } from "lucide-react";
+import { Bookmark, ChevronDown, Menu, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode, type RefObject } from "react";
 import { FEATURE_GROUPS, FEATURES, featuresIn } from "@/data/features";
 import { categoryPalette } from "@/data/category-palettes";
+import { useBookmarkSlugs } from "@/lib/bookmarks";
 import { cn } from "@/lib/utils";
 import { BrandLockup } from "./brand";
 import { FeatureIcon } from "./feature-icon";
@@ -27,6 +28,7 @@ type Menu = "categories" | "build" | null;
 export function SiteHeader({ categories }: { categories: NavCategory[] }) {
   const pathname = usePathname();
   const showSpectrum = pathname === "/" || pathname === "/stack-builder" || pathname.startsWith("/category/");
+  const bookmarks = useBookmarkSlugs();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [menu, setMenu] = useState<Menu>(null);
   const navRef = useRef<HTMLElement>(null);
@@ -147,6 +149,24 @@ export function SiteHeader({ categories }: { categories: NavCategory[] }) {
         </nav>
 
         <div className="flex items-center gap-2">
+          <Link
+            href="/bookmarks"
+            aria-current={isActive("/bookmarks") ? "page" : undefined}
+            aria-label={bookmarks.length ? `Bookmarks, ${bookmarks.length} saved` : "Bookmarks"}
+            title={bookmarks.length ? `${bookmarks.length} saved tools` : "Bookmarks"}
+            className={cn(
+              "flex h-10 w-10 items-center justify-center gap-2 rounded-md border bg-surface-2 transition hover:border-primary min-[440px]:w-auto min-[440px]:px-3",
+              isActive("/bookmarks") ? "border-primary text-primary" : "border-line text-text",
+            )}
+          >
+            <Bookmark size={16} aria-hidden="true" className={bookmarks.length ? "fill-current" : undefined} />
+            <span className="hidden text-xs font-semibold min-[440px]:inline">Bookmarks</span>
+            {bookmarks.length ? (
+              <span className="label hidden h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1.5 text-[0.5625rem] text-cta-ink min-[440px]:inline-flex">
+                {bookmarks.length}
+              </span>
+            ) : null}
+          </Link>
           <button
             type="button"
             className="flex h-10 w-10 items-center justify-center rounded-md border border-line bg-surface-2 transition hover:border-primary xl:hidden"
@@ -160,7 +180,7 @@ export function SiteHeader({ categories }: { categories: NavCategory[] }) {
         </div>
       </div>
 
-      {mobileOpen ? <MobileNav categories={categories} isActive={isActive} /> : null}
+      {mobileOpen ? <MobileNav categories={categories} isActive={isActive} bookmarkCount={bookmarks.length} /> : null}
     </header>
   );
 }
@@ -230,7 +250,15 @@ function MobileLink({ href, label, isActive }: { href: string; label: string; is
   );
 }
 
-function MobileNav({ categories, isActive }: { categories: NavCategory[]; isActive: (href: string) => boolean }) {
+function MobileNav({
+  categories,
+  isActive,
+  bookmarkCount,
+}: {
+  categories: NavCategory[];
+  isActive: (href: string) => boolean;
+  bookmarkCount: number;
+}) {
   const [section, setSection] = useState<"categories" | "build" | null>(null);
   const router = useRouter();
   const [q, setQ] = useState("");
@@ -255,6 +283,9 @@ function MobileNav({ categories, isActive }: { categories: NavCategory[]; isActi
         </li>
         <li>
           <MobileLink href="/explore" label="Explore" isActive={isActive} />
+        </li>
+        <li>
+          <MobileLink href="/bookmarks" label={bookmarkCount ? `Bookmarks (${bookmarkCount})` : "Bookmarks"} isActive={isActive} />
         </li>
         <li>
           <SectionToggle label="Categories" open={section === "categories"} onClick={() => setSection((s) => (s === "categories" ? null : "categories"))} />

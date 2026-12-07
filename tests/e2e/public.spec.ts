@@ -129,6 +129,7 @@ test.describe("public discovery", () => {
     const share = card.getByTestId("share-button");
     await expect(share).toBeVisible();
     await expect(share).toHaveAttribute("aria-label", /^Share /);
+    await expect(card.getByTestId("bookmark-button")).toBeVisible();
     const insideCard = await share.evaluate((el) => {
       const cardEl = el.closest('[data-testid="tool-card"]');
       return Boolean(cardEl) && el.getBoundingClientRect().right <= cardEl!.getBoundingClientRect().right;
@@ -137,6 +138,26 @@ test.describe("public discovery", () => {
 
     await page.goto("/tools/supabase");
     await expect(page.getByRole("button", { name: "Share Supabase" })).toBeVisible();
+  });
+
+  test("bookmarks persist in the browser and appear on the bookmarks page", async ({ page }) => {
+    await page.goto("/tools/supabase");
+    await page.getByRole("button", { name: "Bookmark Supabase" }).click();
+    await expect(page.getByRole("button", { name: "Remove Supabase from bookmarks" })).toHaveAttribute("aria-pressed", "true");
+    await expect(page.locator("header").getByRole("link", { name: "Bookmarks, 1 saved" })).toBeVisible();
+
+    await page.goto("/bookmarks");
+    await expect(page.getByTestId("bookmark-count")).toContainText("1 saved tool");
+    const card = page.getByTestId("tool-card");
+    await expect(card).toHaveCount(1);
+    await expect(card.getByRole("heading", { name: "Supabase" })).toBeVisible();
+
+    await page.reload();
+    await expect(page.getByTestId("bookmark-count")).toContainText("1 saved tool");
+
+    await card.getByTestId("bookmark-button").click();
+    await expect(page.getByText("No bookmarks yet")).toBeVisible();
+    await expect(page.locator("header").getByRole("link", { name: "Bookmarks", exact: true })).toBeVisible();
   });
 
   test("animated spectrum rule is limited to dashboard, build and category pages", async ({ page }) => {
