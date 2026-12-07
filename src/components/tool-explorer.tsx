@@ -333,7 +333,7 @@ export function ToolExplorer({
   return (
     <div>
       {/* The three primary options: open source and pricing stay visible above the results. */}
-      <div role="group" aria-label={`Filter ${label} by open source and pricing`} className="grid gap-3 sm:grid-cols-3" data-testid="segment-filters">
+      <div role="group" aria-label={`Filter ${label} by open source and pricing`} className="grid grid-cols-1 gap-3 sm:grid-cols-3" data-testid="segment-filters">
         <SegmentButton
           icon={<GitBranch size={18} aria-hidden="true" />}
           title="Open Source"
@@ -421,7 +421,7 @@ export function ToolExplorer({
                 data-testid="tool-search"
               />
             </label>
-            <div className="flex gap-3">
+            <div className="flex flex-wrap gap-3">
               <button
                 type="button"
                 onClick={() => setShowFilters((v) => !v)}
@@ -431,7 +431,7 @@ export function ToolExplorer({
               >
                 <SlidersHorizontal size={15} aria-hidden="true" /> Filters{panelFilterCount ? ` (${panelFilterCount})` : ""}
               </button>
-              <select value={sort} onChange={(e) => setSort(e.target.value as SortKey)} className="field w-auto min-w-44" aria-label="Sort tools">
+              <select value={sort} onChange={(e) => setSort(e.target.value as SortKey)} className="field w-auto min-w-0 flex-1 sm:min-w-44 sm:flex-none" aria-label="Sort tools">
                 <option value="relevant">Most relevant</option>
                 <option value="az">A–Z</option>
                 <option value="stars">Most GitHub stars</option>
@@ -479,7 +479,7 @@ export function ToolExplorer({
             </div>
           ) : (
             <>
-              <ul className="mt-6 grid gap-6 sm:grid-cols-2 xl:grid-cols-3" data-testid="tool-results">
+              <ul className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-3" data-testid="tool-results">
                 {results.slice(0, visible).map((tool) => (
                   <li key={tool.id}>
                     <ToolCard tool={tool} categories={categories} focusCategory={focusCategory} />

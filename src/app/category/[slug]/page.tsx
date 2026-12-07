@@ -131,7 +131,7 @@ export default async function CategoryPage({ params }: PageProps<"/category/[slu
             <ul className="mt-5 flex flex-wrap gap-3">
               {stacksUsing.map((s) => (
                 <li key={s.id}>
-                  <Link href={`/stack-builder?type=${s.id}`} className="btn btn-ghost">
+                  <Link href={`/stack-builder?type=${s.id}`} className="btn btn-ghost h-auto min-h-11 max-w-full whitespace-normal py-2.5 text-left">
                     {s.name} →
                   </Link>
                 </li>
