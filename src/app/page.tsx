@@ -1,12 +1,38 @@
-import { ArrowRight, ArrowUpRight, Check, Layers, Search } from "lucide-react";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Bot,
+  Briefcase,
+  Check,
+  Layers,
+  LayoutDashboard,
+  LayoutGrid,
+  Search,
+  ShoppingCart,
+  Smartphone,
+  Star,
+  Users,
+} from "lucide-react";
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { CategoryIcon } from "@/components/icons";
 import { SectionHeader } from "@/components/section-header";
 import { ToolCard, categoryMeta } from "@/components/tool-card";
+import { ToolLogo } from "@/components/tool-logo";
 import { STACKS } from "@/data/stacks";
 import { getAllTools, getCategories, type ToolCardData } from "@/lib/catalog";
 
-const STACK_COLORS = ["#ff5a1f", "#d8ff3e", "#6ea8ff", "#ff5c8a", "#b18cff", "#ffc53d", "#3ddbd9"];
+const STACK_COLORS = ["#1C4286", "#1A7444", "#F27291", "#C56127", "#00978D", "#B73F74", "#4F4086"];
+
+const STACK_ICONS = {
+  briefcase: Briefcase,
+  layers: Layers,
+  cart: ShoppingCart,
+  bot: Bot,
+  users: Users,
+  smartphone: Smartphone,
+  dashboard: LayoutDashboard,
+} as const;
 
 export default async function HomePage() {
   const [categories, tools] = await Promise.all([getCategories(), getAllTools()]);
@@ -40,7 +66,7 @@ export default async function HomePage() {
                 </span>
               </div>
 
-              <h1 className="display-title mt-6 text-[2.9rem] leading-[0.88] tracking-[-0.045em] sm:text-[5.2rem] xl:text-[6.6rem]">
+              <h1 className="display-title mt-6 text-[2.55rem] leading-[0.9] tracking-[-0.04em] min-[380px]:text-[2.9rem] sm:text-[5.2rem] sm:leading-[0.88] sm:tracking-[-0.045em] xl:text-[6.6rem]">
                 Use smarter{" "}
                 <br />
                 Build <span className="text-signal">better</span>
@@ -106,7 +132,7 @@ export default async function HomePage() {
 
             {/* Stack preview panel */}
             <div className="relative">
-              <span className="absolute -left-3 -top-4 z-10 -rotate-3 rounded-full border-2 border-ink bg-signal px-3.5 py-2 font-mono text-[0.625rem] font-bold uppercase tracking-[0.12em] text-ink shadow-[var(--shadow-md)]">
+              <span className="absolute left-3 -top-4 z-10 -rotate-3 rounded-full border-2 border-text/20 bg-signal px-3.5 py-2 font-mono text-[0.625rem] font-bold uppercase tracking-[0.12em] text-ink shadow-[var(--shadow-md)] sm:-left-3">
                 {tools.length}+ verified
               </span>
               <Link
@@ -124,15 +150,20 @@ export default async function HomePage() {
                 <ul>
                   {previewLayers.map((layer, index) => {
                     const tool = bySlug.get(layer.tool);
-                    const dot = meta[tool?.categories[0] ?? ""]?.accent ?? STACK_COLORS[index % STACK_COLORS.length];
+                    const accent = meta[tool?.categories[0] ?? ""]?.accent ?? STACK_COLORS[index % STACK_COLORS.length];
                     return (
-                      <li key={layer.role} className="flex h-[52px] items-center justify-between gap-4 border-b border-line px-5 last:border-0">
-                        <span className="flex items-center gap-3">
-                          <span className="font-mono text-[0.625rem] text-muted">{String(index + 1).padStart(2, "0")}</span>
-                          <span className="h-1.5 w-1.5 rounded-full" style={{ background: dot }} aria-hidden="true" />
-                          <span className="label text-[0.625rem] text-muted">{layer.role}</span>
+                      <li key={layer.role} className="flex min-h-[56px] items-center gap-3 border-b border-line px-4 py-2 last:border-0 sm:px-5">
+                        <ToolLogo
+                          name={tool?.name.replace(/ \(.*\)/, "") ?? layer.tool}
+                          logoUrl={tool?.logoUrl ?? null}
+                          accent={accent}
+                          size={28}
+                          className="rounded"
+                        />
+                        <span className="label min-w-0 flex-1 truncate text-[0.625rem] text-muted">{layer.role}</span>
+                        <span className="max-w-[46%] truncate text-right font-display text-sm font-bold sm:text-base">
+                          {tool?.name.replace(/ \(.*\)/, "") ?? layer.tool}
                         </span>
-                        <span className="truncate font-display text-base font-bold">{tool?.name.replace(/ \(.*\)/, "") ?? layer.tool}</span>
                       </li>
                     );
                   })}
@@ -154,13 +185,17 @@ export default async function HomePage() {
           <div className="marquee-track" aria-hidden="true">
             {[0, 1].map((copy) => (
               <div key={copy} className="flex shrink-0 items-center">
-                {categories.map((c) => (
-                  <span key={`${copy}-${c.slug}`} className="flex items-center gap-2.5 px-5">
-                    <span className="h-2 w-2 rounded-full" style={{ background: c.accent }} />
-                    <span className="font-display text-sm font-bold uppercase tracking-[0.04em] text-text">{c.name}</span>
-                    <span className="font-mono text-[0.625rem] text-muted">{c.toolCount}</span>
-                  </span>
-                ))}
+                {categories.map((c) => {
+                  const { accent, accent2 } = meta[c.slug] ?? { accent: c.accent, accent2: c.accent };
+                  return (
+                    <span key={`${copy}-${c.slug}`} className="flex items-center gap-2.5 px-5">
+                      <span className="h-2 w-2 rounded-full" style={{ background: accent }} />
+                      <span className="h-1 w-1 rounded-full" style={{ background: accent2 }} aria-hidden="true" />
+                      <span className="font-display text-sm font-bold uppercase tracking-[0.04em] text-text">{c.name}</span>
+                      <span className="font-mono text-[0.625rem] text-muted">{c.toolCount}</span>
+                    </span>
+                  );
+                })}
               </div>
             ))}
           </div>
@@ -170,51 +205,56 @@ export default async function HomePage() {
       <div className="mx-auto max-w-[1440px] px-4 sm:px-8 xl:px-12">
         {/* ── Categories ──────────────────────────────────── */}
         <section className="py-14" aria-label="Browse by category">
-          <SectionHeader index="01" eyebrow="Browse by layer" title="Find your category" href="/explore" linkLabel="All tools" />
+          <SectionHeader icon={<LayoutGrid size={13} aria-hidden="true" />} eyebrow="Browse by layer" title="Find your category" href="/explore" linkLabel="All tools" />
           <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {categories.map((c, index) => (
-              <li key={c.slug}>
-                <Link
-                  href={`/category/${c.slug}`}
-                  className="group relative flex h-full flex-col overflow-hidden rounded-lg border border-line bg-surface p-4 transition hover:-translate-y-0.5 hover:bg-surface-2 sm:p-5"
-                  style={{ ["--cat" as string]: c.accent }}
-                >
-                  <span className="absolute inset-x-0 top-0 h-1" style={{ background: c.accent }} aria-hidden="true" />
-                  <div className="flex items-start justify-between gap-3">
+            {categories.map((c, index) => {
+              const palette = meta[c.slug];
+              const accent = palette?.accent ?? c.accent;
+              const accent2 = palette?.accent2 ?? accent;
+              return (
+                <li key={c.slug}>
+                  <Link
+                    href={`/category/${c.slug}`}
+                    className="group relative flex h-full flex-col overflow-hidden rounded-lg border border-line bg-surface p-4 transition hover:-translate-y-0.5 hover:bg-surface-2 sm:p-5"
+                    style={{ ["--accent" as string]: accent, ["--accent-2" as string]: accent2 }}
+                  >
+                    <span className="category-rule absolute inset-x-0 top-0" aria-hidden="true" />
+                    <div className="flex items-start justify-between gap-3">
+                      <span className="accent-tile h-11 w-11 rounded-md">
+                        <CategoryIcon name={c.icon} size={19} />
+                      </span>
+                      <span className="flex items-center gap-2">
+                        <span className="h-2 w-2 rounded-full" style={{ background: accent2 }} aria-hidden="true" />
+                        <span className="font-mono text-[0.625rem] text-muted">{String(index + 1).padStart(2, "0")}</span>
+                      </span>
+                    </div>
+                    <h3 className="mt-5 font-display text-xl font-bold leading-tight tracking-tight text-text">{c.name}</h3>
+                    <div className="mt-auto flex items-center justify-between gap-3 pt-4">
+                      <span className="label text-[0.625rem] text-muted">{c.toolCount} tools</span>
+                      <ArrowUpRight
+                        size={16}
+                        aria-hidden="true"
+                        className="transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                        style={{ color: accent }}
+                      />
+                    </div>
                     <span
-                      className="flex h-11 w-11 items-center justify-center rounded-md border"
-                      style={{
-                        color: c.accent,
-                        borderColor: `color-mix(in srgb, ${c.accent} 35%, transparent)`,
-                        background: `color-mix(in srgb, ${c.accent} 12%, transparent)`,
-                      }}
-                    >
-                      <CategoryIcon name={c.icon} size={19} />
-                    </span>
-                    <span className="font-mono text-[0.625rem] text-muted">{String(index + 1).padStart(2, "0")}</span>
-                  </div>
-                  <h3 className="mt-5 font-display text-xl font-bold leading-tight tracking-tight text-text">{c.name}</h3>
-                  <div className="mt-auto flex items-center justify-between gap-3 pt-4">
-                    <span className="label text-[0.625rem] text-muted">{c.toolCount} tools</span>
-                    <ArrowUpRight
-                      size={16}
+                      className="absolute inset-x-0 bottom-0 h-1 opacity-0 transition group-hover:opacity-100"
+                      style={{ background: `linear-gradient(90deg, ${accent} 0 64%, ${accent2} 64% 100%)` }}
                       aria-hidden="true"
-                      className="text-muted transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                      style={{ color: c.accent }}
                     />
-                  </div>
-                  <span className="absolute inset-x-0 bottom-0 h-0.5 opacity-0 transition group-hover:opacity-100" style={{ background: c.accent }} aria-hidden="true" />
-                </Link>
-              </li>
-            ))}
+                  </Link>
+                </li>
+              );
+            })}
           </ul>
         </section>
 
-        <ToolRail index="02" eyebrow="Widely used" title="Popular tools" tools={popular} meta={meta} href="/explore" />
+        <ToolRail icon={<Star size={13} aria-hidden="true" />} eyebrow="Widely used" title="Popular tools" tools={popular} meta={meta} href="/explore" />
 
         {/* ── Build my stack ──────────────────────────────── */}
         <section className="py-12" aria-labelledby="build-heading">
-          <SectionHeader index="03" eyebrow="From idea to stack" title="Build my stack" href="/stack-builder" linkLabel="Open Stack Builder" />
+          <SectionHeader icon={<Layers size={13} aria-hidden="true" />} eyebrow="From idea to stack" title="Build my stack" href="/stack-builder" linkLabel="Open Stack Builder" />
           <div className="panel relative overflow-hidden">
             <div className="rainbow-line" aria-hidden="true" />
             <div className="grid gap-8 p-6 sm:p-8 lg:grid-cols-[0.85fr_1.35fr] lg:items-start">
@@ -236,6 +276,7 @@ export default async function HomePage() {
               <ul className="grid gap-2 sm:grid-cols-2">
                 {STACKS.map((s, i) => {
                   const color = STACK_COLORS[i % STACK_COLORS.length];
+                  const Icon = STACK_ICONS[s.icon];
                   return (
                     <li key={s.id}>
                       <Link
@@ -243,11 +284,15 @@ export default async function HomePage() {
                         className="group flex h-full items-center gap-3.5 rounded-md border border-line bg-surface-2 px-3.5 py-3.5 transition hover:border-line-strong hover:bg-surface"
                       >
                         <span
-                          className="flex h-9 w-9 shrink-0 items-center justify-center rounded font-mono text-[0.625rem] font-bold text-ink"
-                          style={{ background: color }}
+                          className="flex h-9 w-9 shrink-0 items-center justify-center rounded border"
+                          style={{
+                            color,
+                            background: `color-mix(in srgb, ${color} 10%, var(--surface))`,
+                            borderColor: `color-mix(in srgb, ${color} 30%, var(--line))`,
+                          }}
                           aria-hidden="true"
                         >
-                          {String(i + 1).padStart(2, "0")}
+                          <Icon size={18} />
                         </span>
                         <span className="min-w-0 flex-1">
                           <span className="block truncate text-sm font-semibold">{s.name}</span>
@@ -308,14 +353,14 @@ function diverse(tools: ToolCardData[], categoryOrder: string[], n: number) {
 }
 
 function ToolRail({
-  index,
+  icon,
   eyebrow,
   title,
   tools,
   meta,
   href,
 }: {
-  index: string;
+  icon?: ReactNode;
   eyebrow: string;
   title: string;
   tools: ToolCardData[];
@@ -325,7 +370,7 @@ function ToolRail({
   if (tools.length === 0) return null;
   return (
     <section className="py-12">
-      <SectionHeader index={index} eyebrow={eyebrow} title={title} href={href} />
+      <SectionHeader icon={icon} eyebrow={eyebrow} title={title} href={href} />
       <ul className="-mx-4 flex snap-x gap-6 overflow-x-auto px-4 pb-4 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 lg:grid-cols-4">
         {tools.map((tool) => (
           <li key={tool.id} className="w-[290px] shrink-0 snap-start sm:w-auto">

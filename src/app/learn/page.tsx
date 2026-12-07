@@ -8,9 +8,9 @@ import { getSlimTools } from "@/lib/catalog";
 import { PRICING_MODEL_LABEL, displayHost, outboundHref } from "@/lib/utils";
 
 export const metadata: Metadata = {
-  title: "Learning Hub",
+  title: "Groundwork",
   description:
-    "Free learning paths for web development, frontend, backend, AI engineering, DevOps and security — linking free courses with each tool's official docs.",
+    "Free learning paths for web development, frontend, backend, AI engineering, DevOps and security, linking free courses with each tool's official docs.",
   alternates: { canonical: "/learn" },
 };
 
@@ -32,7 +32,7 @@ export default async function LearnPage() {
         </>
       }
     >
-      <nav aria-label="Learning paths" className="flex flex-wrap gap-2">
+      <nav aria-label="Groundwork paths" className="flex flex-wrap gap-2">
         {LEARNING_PATHS.map((p) => (
           <a key={p.id} href={`#${p.id}`} className="chip hover:border-line-strong">
             {p.title}
@@ -88,7 +88,7 @@ export default async function LearnPage() {
 
       <section className="mt-16" aria-labelledby="all-learning">
         <h2 id="all-learning" className="font-display text-2xl font-bold">
-          All learning resources
+          All groundwork resources
         </h2>
         <p className="mt-1 text-muted">{learning.length} free and freemium courses, references and programs in the catalog.</p>
         <ul className="mt-5 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">

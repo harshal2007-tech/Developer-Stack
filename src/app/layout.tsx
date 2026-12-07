@@ -4,7 +4,6 @@ import { Suspense, type ReactNode } from "react";
 import { BrandLockup } from "@/components/brand";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
-import { ThemeSync, themeBootScript } from "@/components/theme";
 import { getCategories } from "@/lib/catalog";
 import { ConvexAuthNextjsServerProvider } from "@/lib/convexAuth";
 import { SITE } from "@/lib/utils";
@@ -44,10 +43,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f7f4ec" },
-    { media: "(prefers-color-scheme: dark)", color: "#08090a" },
-  ],
+  themeColor: "#f7f4ec",
   width: "device-width",
   initialScale: 1,
 };
@@ -63,17 +59,12 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
   }));
 
   return (
-    <html lang="en" data-theme="dark" className={`${inter.variable} ${bricolage.variable} ${jetbrains.variable}`} suppressHydrationWarning>
-      <head>
-        {/* Constant script (no user input) that sets the theme before first paint. */}
-        <script dangerouslySetInnerHTML={{ __html: themeBootScript }} />
-      </head>
+    <html lang="en" className={`${inter.variable} ${bricolage.variable} ${jetbrains.variable}`}>
       <body className="flex min-h-dvh flex-col">
         {/* The auth provider reads the session cookie, so with Cache Components
             it renders inside a Suspense boundary. Catalog data stays cached. */}
         <Suspense fallback={<ShellFallback />}>
           <ConvexAuthNextjsServerProvider>
-            <ThemeSync />
             <SiteHeader categories={navCategories} />
             <main id="main" className="flex-1">
               {children}

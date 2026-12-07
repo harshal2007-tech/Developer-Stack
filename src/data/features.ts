@@ -166,19 +166,11 @@ export const FEATURES: Feature[] = [
   },
   {
     href: "/learn",
-    title: "Learning Hub",
-    description: "Learning paths that link free courses with the official getting-started docs of each tool.",
+    title: "Groundwork",
+    description: "Free courses, official docs and roadmaps, organized into paths you can follow.",
     icon: "graduation-cap",
     group: "discover",
-    keywords: ["learn", "course", "tutorial", "docs", "roadmap"],
-  },
-  {
-    href: "/collections",
-    title: "Collections & Saved Stacks",
-    description: "Group tools into your own collections and keep the stacks you design. Requires a free account.",
-    icon: "folder-heart",
-    group: "discover",
-    keywords: ["save", "list", "favorites", "my stacks"],
+    keywords: ["learn", "course", "tutorial", "docs", "roadmap", "groundwork"],
   },
 ];
 

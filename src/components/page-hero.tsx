@@ -14,7 +14,7 @@ export function PageHero({
   title,
   accentWord,
   intro,
-  accent = "#ff5a1f",
+  accent = "#c2410c",
   icon,
   crumbs = [],
   stats = [],

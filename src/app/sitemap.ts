@@ -7,8 +7,7 @@ import { SITE } from "@/lib/utils";
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const { tools, categories } = await getSlugs();
   const base = SITE.url.replace(/\/$/, "");
-  // Collections are private to each user, so they're left out.
-  const features = FEATURES.map((f) => f.href).filter((h) => h !== "/collections");
+  const features = FEATURES.map((f) => f.href);
   const staticPages = ["", "/explore", "/intelligence", "/about", ...features].map((path) => ({
     url: `${base}${path}`,
     changeFrequency: "weekly" as const,

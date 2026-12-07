@@ -4,10 +4,10 @@ import type { ToolCardData } from "@/lib/catalog";
 import { TrustBadge } from "@/lib/trust";
 import { RelativeTime } from "@/lib/use-now";
 import { PRICING_MODEL_LABEL, cn, compactNumber, licenseLabel, outboundHref } from "@/lib/utils";
-import { BookmarkButton } from "./bookmark-button";
+import { categoryPalette } from "@/data/category-palettes";
 import { ToolLogo } from "./tool-logo";
 
-export type CategoryMeta = Record<string, { name: string; shortName: string; accent: string }>;
+export type CategoryMeta = Record<string, { name: string; shortName: string; accent: string; accent2: string }>;
 
 export function ToolCard({
   tool,
@@ -25,7 +25,9 @@ export function ToolCard({
     focusCategory && tool.categories.includes(focusCategory)
       ? [focusCategory, ...tool.categories.filter((c) => c !== focusCategory)]
       : tool.categories;
-  const accent = categories[ordered[0]]?.accent ?? "#94A3B8";
+  const primary = categories[ordered[0]];
+  const accent = primary?.accent ?? "#94A3B8";
+  const accent2 = primary?.accent2 ?? accent;
   const categoryLine = ordered
     .slice(0, 2)
     .map((c) => categories[c]?.shortName ?? c)
@@ -40,20 +42,22 @@ export function ToolCard({
   return (
     <article
       className={cn("paper-card flex h-full flex-col overflow-hidden", className)}
-      style={{ ["--accent" as string]: accent }}
+      style={{ ["--accent" as string]: accent, ["--accent-2" as string]: accent2 }}
       data-testid="tool-card"
     >
       <header className="tool-card-head flex items-center gap-3 p-4">
         <ToolLogo name={tool.name} logoUrl={tool.logoUrl} accent={accent} className="tool-card-logo" />
         <div className="min-w-0 flex-1">
-          <p className="tool-card-kicker label truncate text-[0.625rem] text-[#0b0b10]/80">{categoryLine}</p>
-          <h3 className="tool-card-title truncate font-display text-xl font-bold text-[#0b0b10]">
+          <p className="tool-card-kicker label flex items-center gap-1.5 truncate text-[0.625rem]">
+            <span className="h-1.5 w-1.5 shrink-0 rounded-full" style={{ background: accent2 }} aria-hidden="true" />
+            <span className="truncate">{categoryLine}</span>
+          </p>
+          <h3 className="tool-card-title truncate font-display text-xl font-bold">
             <Link href={`/tools/${tool.slug}`} className="hover:underline">
               {tool.name}
             </Link>
           </h3>
         </div>
-        <BookmarkButton toolId={tool.id} toolName={tool.name} />
       </header>
       <div className="flex flex-1 flex-col gap-3 p-[1.125rem]">
         <p className="text-sm leading-relaxed text-paper-ink">{tool.tagline}</p>
@@ -117,10 +121,7 @@ export function ToolCard({
           >
             Visit website ↗
           </a>
-          <Link
-            href={`/tools/${tool.slug}`}
-            className="btn btn-outline h-10 flex-1 px-3 text-[0.6875rem]"
-          >
+          <Link href={`/tools/${tool.slug}`} className="btn btn-outline h-10 flex-1 px-3 text-[0.6875rem]">
             Learn more
           </Link>
         </div>
@@ -133,6 +134,9 @@ export function categoryMeta(
   categories: { slug: string; name: string; shortName: string; accent: string }[],
 ): CategoryMeta {
   return Object.fromEntries(
-    categories.map((c) => [c.slug, { name: c.name, shortName: c.shortName, accent: c.accent }]),
+    categories.map((c) => {
+      const palette = categoryPalette(c.slug, c.accent);
+      return [c.slug, { name: c.name, shortName: c.shortName, accent: palette.accent, accent2: palette.accent2 }];
+    }),
   );
 }

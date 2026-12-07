@@ -1,6 +1,5 @@
 "use client";
 
-import { useConvexAuth, useMutation } from "convex/react";
 import {
   ArrowUpRight,
   Bot,
@@ -9,18 +8,18 @@ import {
   Layers,
   LayoutDashboard,
   Repeat,
-  Save,
   ShoppingCart,
+  SlidersHorizontal,
   Smartphone,
   TriangleAlert,
   Users,
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { useMemo, useState } from "react";
-import { api } from "../../convex/_generated/api";
+import { useMemo } from "react";
 import type { StackRecipe } from "@/data/stacks";
 import { FAMILY_LABEL, licensesIn } from "@/data/licenses";
+import { categoryPalette } from "@/data/category-palettes";
 import { NO_CONSTRAINTS, architect, type Constraints } from "@/lib/intel/architect";
 import { analyzeCompatibility } from "@/lib/intel/compatibility";
 import type { SlimTool } from "@/lib/slim";
@@ -73,7 +72,9 @@ export function StackBuilder({ stacks, tools }: { stacks: StackRecipe[]; tools: 
     <div>
       <fieldset>
         <legend className="mb-4 flex items-center gap-2">
-          <span className="label rounded border border-terminal/40 bg-terminal/10 px-2 py-0.5 text-[0.625rem] text-terminal">01</span>
+          <span className="flex h-6 w-6 items-center justify-center rounded border border-terminal/30 bg-terminal/10 text-terminal">
+            <Layers size={13} aria-hidden="true" />
+          </span>
           <span className="label text-muted">What are you building?</span>
         </legend>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4" role="radiogroup">
@@ -111,7 +112,9 @@ export function StackBuilder({ stacks, tools }: { stacks: StackRecipe[]; tools: 
 
       <fieldset className="mt-10">
         <legend className="mb-4 flex items-center gap-2">
-          <span className="label rounded border border-line bg-surface-2 px-2 py-0.5 text-[0.625rem] text-muted">02</span>
+          <span className="flex h-6 w-6 items-center justify-center rounded border border-line bg-surface-2 text-muted">
+            <SlidersHorizontal size={13} aria-hidden="true" />
+          </span>
           <span className="label text-muted">Your requirements (optional)</span>
         </legend>
         <div className="flex flex-wrap gap-2">
@@ -179,7 +182,9 @@ function StackResult({ stack, layers, hasConstraints }: { stack: StackRecipe; la
   return (
     <section className="mt-14" aria-live="polite" aria-labelledby="stack-title">
       <p className="label flex items-center gap-2 text-muted">
-        <span className="rounded border border-terminal/40 bg-terminal/10 px-2 py-0.5 text-[0.625rem] text-terminal">03</span>
+        <span className="flex h-6 w-6 items-center justify-center rounded border border-terminal/30 bg-terminal/10 text-terminal">
+          <Check size={13} aria-hidden="true" />
+        </span>
         Your recommended stack
       </p>
       <h2 id="stack-title" className="mt-2 font-display text-3xl font-bold sm:text-4xl">
@@ -192,67 +197,69 @@ function StackResult({ stack, layers, hasConstraints }: { stack: StackRecipe; la
       ) : null}
 
       <ol className="mt-8 space-y-4">
-        {layers.map((layer, i) => (
-          <li
-            key={layer.role}
-            className="panel grid gap-5 border-l-[3px] border-l-line-strong p-5 md:grid-cols-[180px_1fr_auto] md:items-center"
-            data-testid="stack-layer"
-          >
-            <div>
-              <p className="label text-muted">
-                {String(i + 1).padStart(2, "0")} · {layer.role}
-              </p>
-              {layer.swapped ? (
-                <p className="label mt-1 flex items-center gap-1 text-[0.625rem] text-ok">
-                  <Repeat size={11} aria-hidden="true" /> Adapted
-                </p>
-              ) : null}
-            </div>
-            <div className="flex items-start gap-4">
-              <ToolLogo name={layer.tool.name} logoUrl={layer.tool.logoUrl} accent={layer.tool.accent} />
-              <div className="min-w-0">
-                <p className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                  <Link href={`/tools/${layer.tool.slug}`} className="font-display text-xl font-bold hover:underline">
-                    {layer.tool.name}
-                  </Link>
-                  <span className="label rounded border border-line px-1.5 py-0.5 text-[0.625rem] text-muted">{PRICING_MODEL_LABEL[layer.tool.pricingModel]}</span>
-                  <span className="label rounded border border-line px-1.5 py-0.5 text-[0.625rem] text-muted">
-                    {layer.tool.license ?? licenseLabel(layer.tool.licenseType, layer.tool.kind)}
-                  </span>
-                </p>
-                <p className="mt-1.5 text-[0.9375rem] leading-relaxed text-muted">{layer.why}</p>
-                {layer.fixedNote ? <p className="mt-1.5 text-sm text-muted">{layer.fixedNote}</p> : null}
-                {layer.unmet.length ? (
-                  <p className="mt-1.5 flex items-center gap-1.5 text-sm text-warn">
-                    <TriangleAlert size={13} aria-hidden="true" /> No catalog option for this layer is {layer.unmet.join(" and ")}.
-                  </p>
-                ) : null}
-                {layer.alternatives.length ? (
-                  <p className="mt-2 text-sm text-muted">
-                    <span className="label text-[0.625rem]">Alternatives: </span>
-                    {layer.alternatives.map((alt, j, arr) => (
-                      <span key={alt.slug}>
-                        <Link href={`/tools/${alt.slug}`} className="text-text underline-offset-2 hover:underline">
-                          {alt.name}
-                        </Link>
-                        {j < arr.length - 1 ? ", " : ""}
-                      </span>
-                    ))}
+        {layers.map((layer) => {
+          const palette = categoryPalette(layer.tool.category, layer.tool.accent);
+          return (
+            <li
+              key={layer.role}
+              className="panel grid gap-4 border-l-[3px] border-l-line-strong p-4 sm:p-5 md:grid-cols-[180px_1fr_auto] md:items-center"
+              style={{ borderLeftColor: palette.accent }}
+              data-testid="stack-layer"
+            >
+              <div className="flex items-center gap-2 md:block">
+                <p className="label text-muted">{layer.role}</p>
+                {layer.swapped ? (
+                  <p className="label flex items-center gap-1 text-[0.625rem] text-ok md:mt-1">
+                    <Repeat size={11} aria-hidden="true" /> Adapted
                   </p>
                 ) : null}
               </div>
-            </div>
-            <a
-              href={outboundHref(layer.tool.officialUrl)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn btn-ghost h-10 px-3 text-[0.6875rem]"
-              aria-label={`Visit ${layer.tool.name} (opens in a new tab)`}
-            >
-              Visit <ArrowUpRight size={14} aria-hidden="true" />
-            </a>
-          </li>
-        ))}
+              <div className="flex min-w-0 items-start gap-4">
+                <ToolLogo name={layer.tool.name} logoUrl={layer.tool.logoUrl} accent={palette.accent2} size={44} />
+                <div className="min-w-0">
+                  <p className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                    <Link href={`/tools/${layer.tool.slug}`} className="font-display text-xl font-bold hover:underline">
+                      {layer.tool.name}
+                    </Link>
+                    <span className="label rounded border border-line px-1.5 py-0.5 text-[0.625rem] text-muted">{PRICING_MODEL_LABEL[layer.tool.pricingModel]}</span>
+                    <span className="label rounded border border-line px-1.5 py-0.5 text-[0.625rem] text-muted">
+                      {layer.tool.license ?? licenseLabel(layer.tool.licenseType, layer.tool.kind)}
+                    </span>
+                  </p>
+                  <p className="mt-1.5 text-[0.9375rem] leading-relaxed text-muted">{layer.why}</p>
+                  {layer.fixedNote ? <p className="mt-1.5 text-sm text-muted">{layer.fixedNote}</p> : null}
+                  {layer.unmet.length ? (
+                    <p className="mt-1.5 flex items-center gap-1.5 text-sm text-warn">
+                      <TriangleAlert size={13} aria-hidden="true" /> No catalog option for this layer is {layer.unmet.join(" and ")}.
+                    </p>
+                  ) : null}
+                  {layer.alternatives.length ? (
+                    <p className="mt-2 text-sm text-muted">
+                      <span className="label text-[0.625rem]">Alternatives: </span>
+                      {layer.alternatives.map((alt, j, arr) => (
+                        <span key={alt.slug}>
+                          <Link href={`/tools/${alt.slug}`} className="text-text underline-offset-2 hover:underline">
+                            {alt.name}
+                          </Link>
+                          {j < arr.length - 1 ? ", " : ""}
+                        </span>
+                      ))}
+                    </p>
+                  ) : null}
+                </div>
+              </div>
+              <a
+                href={outboundHref(layer.tool.officialUrl)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-ghost h-10 px-3 text-[0.6875rem]"
+                aria-label={`Visit ${layer.tool.name} (opens in a new tab)`}
+              >
+                Visit <ArrowUpRight size={14} aria-hidden="true" />
+              </a>
+            </li>
+          );
+        })}
       </ol>
 
       <div className="mt-8 grid gap-4 lg:grid-cols-2">
@@ -304,54 +311,7 @@ function StackResult({ stack, layers, hasConstraints }: { stack: StackRecipe; la
         <Link href={`/health${qs}`} className="btn btn-ghost">
           Check health
         </Link>
-        <SaveStack name={stack.name} layers={layers.map((l) => ({ role: l.role, toolSlug: l.tool.slug }))} tier={stack.id} />
       </div>
     </section>
-  );
-}
-
-function SaveStack({ name, layers, tier }: { name: string; layers: { role: string; toolSlug: string }[]; tier: string }) {
-  const { isAuthenticated } = useConvexAuth();
-  const save = useMutation(api.collections.saveStack);
-  const pathname = usePathname();
-  const params = useSearchParams();
-  const [status, setStatus] = useState<string | null>(null);
-  if (!isAuthenticated) {
-    const next = `${pathname}?${params.toString()}`;
-    return (
-      <Link href={`/signin?next=${encodeURIComponent(next)}`} className="btn btn-ghost">
-        <Save size={15} aria-hidden="true" /> Sign in to save
-      </Link>
-    );
-  }
-  return (
-    <span className="flex items-center gap-3">
-      <button
-        type="button"
-        className="btn btn-ghost"
-        onClick={async () => {
-          try {
-            await save({ name, layers, tier });
-            setStatus("Saved");
-          } catch (err) {
-            setStatus((err as { data?: { message?: string } }).data?.message ?? "Could not save the stack.");
-          }
-        }}
-      >
-        <Save size={15} aria-hidden="true" /> Save stack
-      </button>
-      <span role="status" aria-live="polite" className="text-sm text-muted">
-        {status === "Saved" ? (
-          <>
-            Saved —{" "}
-            <Link href="/collections" className="underline underline-offset-2">
-              view your stacks
-            </Link>
-          </>
-        ) : (
-          status
-        )}
-      </span>
-    </span>
   );
 }

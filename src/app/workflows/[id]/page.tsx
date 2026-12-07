@@ -2,7 +2,6 @@ import { ArrowUpRight, BookOpen, ClipboardCheck, Layers, ShieldAlert } from "luc
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { SaveWorkflowButton } from "@/components/save-workflow";
 import { ToolLogo } from "@/components/tool-logo";
 import { WORKFLOWS, workflowById } from "@/data/workflows";
 import { getSlimTools } from "@/lib/catalog";
@@ -50,7 +49,6 @@ export default async function WorkflowPage({ params }: PageProps<"/workflows/[id
               <p className="mt-3 max-w-2xl text-lg text-muted">{w.summary}</p>
             </div>
             <div className="flex flex-wrap gap-3">
-              <SaveWorkflowButton id={w.id} title={w.title} />
               {w.stack ? (
                 <Link href={`/stack-builder?type=${w.stack}`} className="btn btn-primary">
                   <Layers size={15} aria-hidden="true" /> Open in Stack Builder

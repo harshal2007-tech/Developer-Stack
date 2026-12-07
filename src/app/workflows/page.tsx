@@ -2,7 +2,6 @@ import { ArrowRight } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { FeaturePage } from "@/components/feature-page";
-import { SavedWorkflowBadge } from "@/components/save-workflow";
 import { ToolLogo } from "@/components/tool-logo";
 import { WORKFLOWS } from "@/data/workflows";
 import { getSlimTools } from "@/lib/catalog";
@@ -51,7 +50,6 @@ export default async function WorkflowsPage() {
                     <span className="h-1.5 w-1.5 rounded-full" style={{ background: tone }} aria-hidden="true" />
                     {w.level}
                   </span>
-                  <SavedWorkflowBadge id={w.id} />
                 </div>
                 <div>
                   <h2 className="font-display text-xl font-bold">{w.title}</h2>

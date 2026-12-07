@@ -16,53 +16,54 @@ for (let i = 0; i < 60; i++) {
 
 const browser = await chromium.launch();
 
-async function shoot({ path, file, ready, viewport, mobile = false, light = false }) {
+async function shoot({ path, file, ready, viewport, mobile = false, beforeShot }) {
   const context = await browser.newContext({
     viewport,
-    colorScheme: "dark",
+    colorScheme: "light",
+    reducedMotion: "reduce",
     isMobile: mobile,
     hasTouch: mobile,
     deviceScaleFactor: 1,
   });
-  await context.addInitScript(() => {
-    try {
-      localStorage.setItem("das-theme", "dark");
-    } catch {
-      // Storage can be unavailable.
-    }
-  });
   const page = await context.newPage();
   await page.goto(`${base}${path}`, { waitUntil: "domcontentloaded" });
   if (ready) await page.waitForSelector(ready, { timeout: 30_000 });
+  if (beforeShot) await beforeShot(page);
   await page.evaluate(() => document.fonts.ready);
-  if (light) {
-    await page.getByTestId("theme-toggle").click();
-    await page.waitForTimeout(400);
-  }
   await page.waitForTimeout(900);
   await page.screenshot({ path: `docs/screenshots/${file}` });
   await context.close();
   console.log(`captured ${file}`);
 }
 
-await shoot({ path: "/", file: "home-dark.png", ready: "h1", viewport: { width: 1440, height: 950 } });
-await shoot({ path: "/", file: "home-light.png", ready: "h1", viewport: { width: 1440, height: 950 }, light: true });
+await shoot({ path: "/", file: "home.png", ready: "h1", viewport: { width: 1440, height: 950 } });
 await shoot({
   path: "/explore",
-  file: "explore-dark.png",
+  file: "explore.png",
   ready: "[data-testid=tool-card]",
   viewport: { width: 1440, height: 950 },
 });
 await shoot({
   path: "/open-source",
-  file: "open-source-dark.png",
+  file: "open-source.png",
   ready: "[data-testid=oss-row]",
   viewport: { width: 1440, height: 950 },
 });
 await shoot({
-  path: "/stack-builder",
-  file: "stack-builder-dark.png",
-  ready: "h1",
+  path: "/stack-builder?type=saas",
+  file: "stack-builder.png",
+  ready: "[data-testid=stack-layer]",
+  viewport: { width: 1440, height: 950 },
+  beforeShot: async (page) => {
+    // The type picker sits above the recommended stack; frame the layers.
+    await page.getByText("Your recommended stack", { exact: true }).evaluate((el) => el.scrollIntoView({ block: "start" }));
+    await page.evaluate(() => window.scrollBy(0, -20));
+  },
+});
+await shoot({
+  path: "/category/ai-cli",
+  file: "ai-cli.png",
+  ready: "[data-testid=tool-card]",
   viewport: { width: 1440, height: 950 },
 });
 await shoot({

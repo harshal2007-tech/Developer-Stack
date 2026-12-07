@@ -30,7 +30,7 @@ export function FeaturePage({
   const feature = FEATURES.find((f) => f.href === href);
   if (!feature) throw new Error(`Unknown feature ${href}`);
   const related = FEATURES.filter((f) => f.group === feature.group && f.href !== href).slice(0, 4);
-  const accent = accentOverride ?? "#ff5a1f";
+  const accent = accentOverride ?? "#c2410c";
   const words = feature.title.split(" ");
   const accentWord = words.length > 1 ? words.pop() : undefined;
   const title = words.join(" ");

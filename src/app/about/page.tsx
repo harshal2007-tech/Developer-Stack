@@ -40,7 +40,7 @@ export default async function AboutPage() {
           <li>Descriptions are written in our own words from each product&apos;s official site and documentation.</li>
           <li>&ldquo;Open source&rdquo; is only shown for projects under an OSI-approved license. Source-available licenses such as BSL, FSL or SSPL are noted on the tool page instead.</li>
           <li>Pricing labels describe the pricing model (Free, Freemium, Paid), not exact prices, which change often. Always confirm on the vendor&apos;s pricing page.</li>
-          <li>We never show invented popularity numbers. &ldquo;Popular tools&rdquo; are editor&apos;s picks, and community rankings use real bookmark counts.</li>
+          <li>We never show invented popularity numbers. &ldquo;Popular tools&rdquo; are editor&rsquo;s picks, ranked from editorial judgement and live GitHub activity.</li>
         </ul>
         <h2 className="pt-6 font-display text-2xl font-bold">Independence</h2>
         <p className="leading-relaxed text-muted">

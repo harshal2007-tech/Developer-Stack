@@ -673,7 +673,7 @@ export const OPS_LEARN_TOOLS: NewToolSeed[] = [
     alternatives: ["docusaurus", "starlight"], tags: ["documentation", "mkdocs", "python"],
   }),
 
-  // ── Learning & resources ─────────────────────────────────
+  // ── Groundwork ───────────────────────────────────────────
   oss({
     slug: "mdn-web-docs", name: "MDN Web Docs", tagline: "The reference for web technologies.",
     description: "MDN Web Docs documents HTML, CSS, JavaScript and Web APIs with guides, references, browser compatibility data and a learning curriculum.",

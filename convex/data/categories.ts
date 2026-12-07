@@ -1,4 +1,7 @@
 // Category definitions. `icon` is a lucide-react icon name rendered by the UI.
+// Colours are paired Sanzo Wada combinations from colors.elwyn.co: the primary
+// drives the category wash and rules, the secondary is used as the companion
+// tone in cards and category markers.
 export type CategorySeed = {
   slug: string;
   name: string;
@@ -19,7 +22,7 @@ export const CATEGORIES: CategorySeed[] = [
     intro:
       "Frameworks, build tools, styling systems and component libraries for building fast, accessible interfaces — plus AI builders that generate frontend code for you.",
     icon: "layout-template",
-    accent: "#60A5FA",
+    accent: "#1C4286",
     order: 1,
   },
   {
@@ -30,7 +33,7 @@ export const CATEGORIES: CategorySeed[] = [
     intro:
       "Backend-as-a-service platforms, app hosting and server tooling that handle data, APIs, auth and business logic so you can ship faster.",
     icon: "server",
-    accent: "#A78BFA",
+    accent: "#1A7444",
     order: 2,
   },
   {
@@ -41,7 +44,7 @@ export const CATEGORIES: CategorySeed[] = [
     intro:
       "Design tools for wireframing, prototyping and handing off interfaces, including AI tools that turn prompts into editable UI.",
     icon: "pen-tool",
-    accent: "#FB7185",
+    accent: "#F27291",
     order: 3,
   },
   {
@@ -52,7 +55,7 @@ export const CATEGORIES: CategorySeed[] = [
     intro:
       "Test runners, browser automation, API clients, visual regression and load testing tools that catch bugs before your users do.",
     icon: "flask-conical",
-    accent: "#FBBF24",
+    accent: "#C56127",
     order: 4,
   },
   {
@@ -63,7 +66,7 @@ export const CATEGORIES: CategorySeed[] = [
     intro:
       "Static analysis, dependency and container scanning, secret detection and dynamic testing tools that help you ship code without known vulnerabilities.",
     icon: "shield-check",
-    accent: "#F87171",
+    accent: "#CC1236",
     order: 5,
   },
   {
@@ -74,7 +77,7 @@ export const CATEGORIES: CategorySeed[] = [
     intro:
       "Hosting platforms and cloud providers for putting frontends, APIs, containers and databases into production.",
     icon: "rocket",
-    accent: "#2DD4BF",
+    accent: "#00978D",
     order: 6,
   },
   {
@@ -85,7 +88,7 @@ export const CATEGORIES: CategorySeed[] = [
     intro:
       "Relational, document, key-value and serverless databases — managed and self-hosted — for storing your application's data.",
     icon: "database",
-    accent: "#34D399",
+    accent: "#B73F74",
     order: 7,
   },
   {
@@ -96,7 +99,7 @@ export const CATEGORIES: CategorySeed[] = [
     intro:
       "Hosted identity platforms and open-source auth libraries for sign-up, sign-in, sessions, SSO and user management.",
     icon: "key-round",
-    accent: "#FB923C",
+    accent: "#F37420",
     order: 8,
   },
   {
@@ -107,7 +110,7 @@ export const CATEGORIES: CategorySeed[] = [
     intro:
       "Tools to design, document, test and manage APIs, connect services with workflow automation, and send or receive webhooks and payments.",
     icon: "plug",
-    accent: "#818CF8",
+    accent: "#40456A",
     order: 9,
   },
   {
@@ -118,7 +121,7 @@ export const CATEGORIES: CategorySeed[] = [
     intro:
       "AI coding agents and assistants that write, edit, explain and review code — in your editor, terminal or browser.",
     icon: "bot",
-    accent: "#22D3EE",
+    accent: "#A36AA5",
     order: 10,
   },
   {
@@ -129,7 +132,7 @@ export const CATEGORIES: CategorySeed[] = [
     intro:
       "Platforms, frameworks and model APIs for building chatbots, support agents and LLM-powered conversational workflows.",
     icon: "message-square",
-    accent: "#67E8F9",
+    accent: "#0093A5",
     order: 11,
   },
   {
@@ -140,7 +143,7 @@ export const CATEGORIES: CategorySeed[] = [
     intro:
       "Error tracking, metrics, logs, tracing, uptime and product analytics tools that show you what's happening in production.",
     icon: "activity",
-    accent: "#9CA3AF",
+    accent: "#006EB8",
     order: 12,
   },
   {
@@ -151,7 +154,7 @@ export const CATEGORIES: CategorySeed[] = [
     intro:
       "Automated dependency updates, CI pipelines, release and changelog tooling and code-health checks that keep a project healthy over time.",
     icon: "refresh-cw",
-    accent: "#A8A29E",
+    accent: "#6B7140",
     order: 13,
   },
   {
@@ -162,7 +165,7 @@ export const CATEGORIES: CategorySeed[] = [
     intro:
       "Open-weight model families, hosted model APIs and the engines that run them — locally or in production. Licenses differ: some weights are OSI-licensed, others carry usage restrictions.",
     icon: "brain-circuit",
-    accent: "#06B6D4",
+    accent: "#501345",
     order: 14,
   },
   {
@@ -173,18 +176,18 @@ export const CATEGORIES: CategorySeed[] = [
     intro:
       "The Model Context Protocol ecosystem: official reference servers, vendor MCP servers for databases, browsers and clouds, SDKs for building your own, and tools for testing them.",
     icon: "cable",
-    accent: "#A5B4FC",
+    accent: "#4F4086",
     order: 15,
   },
   {
     slug: "ai-cli",
-    name: "AI CLI & Terminal Agents",
-    shortName: "AI CLI",
-    description: "Coding agents and LLM tools that live in the terminal.",
+    name: "AI CLI & Desktop Agents",
+    shortName: "CLI & Desktop",
+    description: "Terminal and desktop AI agents, plus LLM command-line tools.",
     intro:
-      "Command-line coding agents and LLM utilities — from agents that edit your repository to small tools that pipe shell output through a model.",
+      "Two ways to put AI to work on your machine: terminal agents that edit a repository and run commands, and desktop apps for local chat, models and agent workflows. The list also includes small LLM utilities you can pipe into shell scripts.",
     icon: "terminal",
-    accent: "#A5F3FC",
+    accent: "#DA525D",
     order: 16,
   },
   {
@@ -195,18 +198,18 @@ export const CATEGORIES: CategorySeed[] = [
     intro:
       "The everyday toolkit: code editors, Git and code hosting, package managers, monorepo build systems, terminals and documentation site generators.",
     icon: "wrench",
-    accent: "#94A3B8",
+    accent: "#34454C",
     order: 17,
   },
   {
     slug: "learning",
-    name: "Learning & Resources",
-    shortName: "Learning",
+    name: "Groundwork",
+    shortName: "Groundwork",
     description: "Free courses, docs, roadmaps and student benefits.",
     intro:
-      "Free, reputable places to learn: official documentation, open curricula, university courses, roadmaps, practice platforms and student developer benefits.",
+      "Groundwork is where a stack starts: free, reputable places to learn, official documentation, open curricula, university courses, roadmaps, practice platforms and student developer benefits.",
     icon: "graduation-cap",
-    accent: "#A3E635",
+    accent: "#C19F2C",
     order: 18,
   },
 ];

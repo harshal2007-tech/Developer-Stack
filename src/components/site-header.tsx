@@ -1,15 +1,15 @@
 "use client";
 
-import { ChevronDown, Menu, Moon, Sun, X } from "lucide-react";
+import { ChevronDown, Menu, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode, type RefObject } from "react";
 import { FEATURE_GROUPS, FEATURES, featuresIn } from "@/data/features";
+import { categoryPalette } from "@/data/category-palettes";
 import { cn } from "@/lib/utils";
 import { BrandLockup } from "./brand";
 import { FeatureIcon } from "./feature-icon";
 import { CategoryIcon } from "./icons";
-import { applyTheme } from "./theme";
 
 export type NavCategory = { slug: string; name: string; icon: string; accent: string; toolCount: number };
 
@@ -20,7 +20,7 @@ const BUILD_LINKS = [
   { href: "/intelligence", title: "Intelligence", description: "Compare, price, check and maintain your choices.", icon: "badge-check" as const },
 ];
 
-const HIDDEN_FROM_BUILD = new Set(["/open-source", "/collections", "/stack-builder", "/workflows"]);
+const HIDDEN_FROM_BUILD = new Set(["/open-source", "/stack-builder", "/workflows"]);
 
 type Menu = "categories" | "build" | null;
 
@@ -50,7 +50,7 @@ export function SiteHeader({ categories }: { categories: NavCategory[] }) {
   const toggle = (m: Exclude<Menu, null>) => setMenu((v) => (v === m ? null : m));
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-ink/85 backdrop-blur-xl">
+    <header className="sticky top-0 z-40 border-b border-line bg-ink backdrop-blur-xl">
       <div className="rainbow-line absolute inset-x-0 bottom-0 opacity-90" aria-hidden="true" />
       <a href="#main" className="label sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:bg-cta focus:p-2 focus:text-cta-ink">
         Skip to content
@@ -66,22 +66,26 @@ export function SiteHeader({ categories }: { categories: NavCategory[] }) {
           <MenuButton label="Categories" open={menu === "categories"} active={inCategory} onClick={() => toggle("categories")} />
           <NavLink href="/open-source" label="Open Source" active={isActive("/open-source")} />
           <MenuButton label="Build" open={menu === "build"} active={inBuild} onClick={() => toggle("build")} />
-          <NavLink href="/bookmarks" label="Bookmarks" active={isActive("/bookmarks")} />
+          <NavLink href="/about" label="About" active={isActive("/about")} />
 
           {menu === "categories" ? (
             <MegaPanel>
               <ul className="grid grid-cols-2 gap-1 xl:grid-cols-3">
-                {categories.map((c) => (
-                  <li key={c.slug}>
-                    <Link href={`/category/${c.slug}`} className="flex items-center gap-3 rounded-md px-3 py-2.5 hover:bg-surface-2">
-                      <span className="accent-tile h-8 w-8 rounded-md" style={{ ["--accent" as string]: c.accent }}>
-                        <CategoryIcon name={c.icon} size={16} />
-                      </span>
-                      <span className="flex-1 text-sm font-medium">{c.name}</span>
-                      <span className="label text-[0.625rem] text-muted">{c.toolCount}</span>
-                    </Link>
-                  </li>
-                ))}
+                {categories.map((c) => {
+                  const { accent2 } = categoryPalette(c.slug, c.accent);
+                  return (
+                    <li key={c.slug}>
+                      <Link href={`/category/${c.slug}`} className="flex items-center gap-3 rounded-md px-3 py-2.5 hover:bg-surface-2">
+                        <span className="accent-tile h-8 w-8 rounded-md" style={{ ["--accent" as string]: c.accent }}>
+                          <CategoryIcon name={c.icon} size={16} />
+                        </span>
+                        <span className="flex-1 text-sm font-medium">{c.name}</span>
+                        <span className="h-1.5 w-1.5 rounded-full" style={{ background: accent2 }} aria-hidden="true" />
+                        <span className="label text-[0.625rem] text-muted">{c.toolCount}</span>
+                      </Link>
+                    </li>
+                  );
+                })}
               </ul>
               <div className="mt-3 flex justify-end border-t border-line pt-3">
                 <Link href="/explore" className="label text-xs text-muted hover:text-text">
@@ -142,7 +146,6 @@ export function SiteHeader({ categories }: { categories: NavCategory[] }) {
         </nav>
 
         <div className="flex items-center gap-2">
-          <ThemeToggle />
           <button
             type="button"
             className="flex h-10 w-10 items-center justify-center rounded-md border border-line bg-surface-2 transition hover:border-primary xl:hidden"
@@ -212,30 +215,6 @@ function NavLink({ href, label, active }: { href: string; label: string; active:
   );
 }
 
-/**
- * A quiet sun/moon control at the far right of the header. The visible icon is
- * driven by <html data-theme> in CSS, so it is correct on the very first paint
- * even when the boot script restores a saved preference before hydration.
- */
-function ThemeToggle() {
-  return (
-    <button
-      type="button"
-      onClick={() => {
-        const next = document.documentElement.dataset.theme === "light" ? "dark" : "light";
-        applyTheme(next);
-      }}
-      className="theme-toggle group relative flex h-10 w-10 items-center justify-center rounded-full border border-line bg-surface-2 text-text transition hover:border-primary hover:text-primary"
-      aria-label="Toggle light and dark theme"
-      title="Toggle light and dark theme"
-      data-testid="theme-toggle"
-    >
-      <Sun className="theme-sun" size={18} strokeWidth={1.75} aria-hidden="true" />
-      <Moon className="theme-moon absolute" size={18} strokeWidth={1.75} aria-hidden="true" />
-    </button>
-  );
-}
-
 function MobileLink({ href, label, isActive }: { href: string; label: string; isActive: (href: string) => boolean }) {
   return (
     <Link
@@ -281,15 +260,21 @@ function MobileNav({ categories, isActive }: { categories: NavCategory[]; isActi
           <SectionToggle label="Categories" open={section === "categories"} onClick={() => setSection((s) => (s === "categories" ? null : "categories"))} />
           {section === "categories" ? (
             <ul className="ml-3 border-l border-line pl-3">
-              {categories.map((c) => (
-                <li key={c.slug}>
-                  <Link href={`/category/${c.slug}`} className="flex items-center gap-3 rounded px-2 py-2.5 text-sm hover:bg-surface-2">
-                    <CategoryIcon name={c.icon} size={16} className="text-muted" />
-                    <span className="flex-1">{c.name}</span>
-                    <span className="label text-[0.625rem] text-muted">{c.toolCount}</span>
-                  </Link>
-                </li>
-              ))}
+              {categories.map((c) => {
+                const { accent, accent2 } = categoryPalette(c.slug, c.accent);
+                return (
+                  <li key={c.slug}>
+                    <Link href={`/category/${c.slug}`} className="flex items-center gap-3 rounded px-2 py-2.5 text-sm hover:bg-surface-2">
+                      <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded border" style={{ color: accent, borderColor: `color-mix(in srgb, ${accent} 28%, var(--line))`, background: `color-mix(in srgb, ${accent} 8%, var(--surface))` }}>
+                        <CategoryIcon name={c.icon} size={14} />
+                      </span>
+                      <span className="flex-1">{c.name}</span>
+                      <span className="h-1.5 w-1.5 rounded-full" style={{ background: accent2 }} aria-hidden="true" />
+                      <span className="label text-[0.625rem] text-muted">{c.toolCount}</span>
+                    </Link>
+                  </li>
+                );
+              })}
             </ul>
           ) : null}
         </li>
@@ -320,7 +305,7 @@ function MobileNav({ categories, isActive }: { categories: NavCategory[]; isActi
           ) : null}
         </li>
         <li>
-          <MobileLink href="/bookmarks" label="Bookmarks" isActive={isActive} />
+          <MobileLink href="/about" label="About" isActive={isActive} />
         </li>
       </ul>
     </nav>

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { FEATURES } from "@/data/features";
+import { categoryPalette } from "@/data/category-palettes";
 import { BrandLockup } from "./brand";
 
 type FooterCategory = { slug: string; name: string };
@@ -61,13 +62,17 @@ export function SiteFooter({ categories }: { categories: FooterCategory[] }) {
           <div className="lg:col-span-2">
             <p className="label text-muted">Categories</p>
             <ul className="mt-4 grid grid-cols-2 gap-x-6 gap-y-2.5">
-              {categories.map((c) => (
-                <li key={c.slug}>
-                  <Link href={`/category/${c.slug}`} className="text-sm text-muted hover:text-text">
-                    {c.name}
-                  </Link>
-                </li>
-              ))}
+              {categories.map((c) => {
+                const { accent } = categoryPalette(c.slug, "#94a3b8");
+                return (
+                  <li key={c.slug}>
+                    <Link href={`/category/${c.slug}`} className="flex items-center gap-2 text-sm text-muted hover:text-text">
+                      <span className="h-1.5 w-1.5 shrink-0 rounded-full" style={{ background: accent }} aria-hidden="true" />
+                      {c.name}
+                    </Link>
+                  </li>
+                );
+              })}
             </ul>
           </div>
         </div>

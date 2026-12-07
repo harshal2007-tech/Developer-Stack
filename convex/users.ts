@@ -51,7 +51,7 @@ export const me = query({
       username,
       displayName: user.displayName ?? username ?? "Developer",
       bio: user.bio ?? "",
-      theme: user.theme ?? "dark",
+      theme: user.theme ?? "light",
       trackRecentlyViewed: user.trackRecentlyViewed ?? true,
       productUpdates: user.productUpdates ?? false,
       isAdmin: await isAdminUser(ctx, user),

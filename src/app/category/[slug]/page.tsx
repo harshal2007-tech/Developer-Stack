@@ -38,30 +38,60 @@ export default async function CategoryPage({ params }: PageProps<"/category/[slu
   if (!category) notFound();
 
   const meta = categoryMeta(categories);
+  const palette = meta[slug];
+  const accent = palette?.accent ?? category.accent;
+  const accent2 = palette?.accent2 ?? accent;
   const inCategory = tools.filter((t) => t.categories.includes(slug));
   const byPopularity = [...inCategory].sort((a, b) => Number(b.featured) - Number(a.featured) || stars(b) - stars(a) || a.name.localeCompare(b.name));
   const popular = byPopularity.slice(0, 4);
   const shown = new Set(popular.map((t) => t.slug));
+  // The AI CLI category covers two form factors; keep desktop workspaces visible
+  // as their own rail instead of burying them in a terminal-heavy list.
+  const desktop = inCategory.filter((t) => t.tags.includes("desktop")).slice(0, 4);
   // Open-source options people pick instead of the best-known (often paid) tools.
   const alternatives = byPopularity.filter((t) => t.licenseType === "open_source" && !shown.has(t.slug) && !t.repo?.archived).slice(0, 4);
   const stacksUsing = STACKS.filter((s) => s.layers.some((l) => inCategory.some((t) => t.slug === l.tool))).slice(0, 4);
 
   return (
     <>
-      <section className="border-b border-line" style={{ ["--accent" as string]: category.accent }}>
-        <div className="h-0.5" style={{ background: category.accent }} aria-hidden="true" />
-        <div className="mx-auto max-w-[1440px] px-4 pb-10 pt-12 sm:px-8 xl:px-12">
-          <nav aria-label="Breadcrumb" className="label text-muted">
-            <Link href="/" className="hover:text-text">Home</Link> / <Link href="/explore" className="hover:text-text">Categories</Link> /{" "}
+      <section
+        className="border-b border-line"
+        style={{ ["--accent" as string]: accent, ["--accent-2" as string]: accent2 }}
+      >
+        <div className="category-rule" aria-hidden="true" />
+        <div className="mx-auto max-w-[1440px] px-4 pb-10 pt-8 sm:px-8 sm:pt-12 xl:px-12">
+          <nav aria-label="Breadcrumb" className="label flex flex-wrap items-center gap-1.5 text-muted">
+            <Link href="/" className="hover:text-text">Home</Link> <span aria-hidden="true">/</span>{" "}
+            <Link href="/explore" className="hover:text-text">Categories</Link> <span aria-hidden="true">/</span>{" "}
             <span className="text-text">{category.name}</span>
           </nav>
           <div className="mt-5 flex items-center gap-4">
-            <span className="accent-tile h-14 w-14 rounded-xl">
+            <span className="accent-tile h-12 w-12 shrink-0 rounded-xl sm:h-14 sm:w-14">
               <CategoryIcon name={category.icon} size={26} />
             </span>
-            <h1 className="font-display text-4xl font-bold tracking-tight sm:text-6xl">{category.name}</h1>
+            <h1 className="font-display text-[2.35rem] font-bold leading-[0.95] tracking-tight sm:text-6xl">{category.name}</h1>
           </div>
-          <p className="mt-5 max-w-3xl text-lg leading-relaxed text-muted">{category.intro}</p>
+          <p className="mt-5 max-w-3xl text-base leading-relaxed text-muted sm:text-lg">{category.intro}</p>
+          {slug === "ai-cli" ? (
+            <div className="mt-6 grid max-w-3xl gap-2 sm:grid-cols-2">
+              <div className="rounded-md border border-line bg-surface p-3.5" style={{ borderTopColor: accent, borderTopWidth: 3 }}>
+                <p className="label text-[0.625rem]" style={{ color: `color-mix(in srgb, ${accent} 72%, #111110)` }}>
+                  In the terminal
+                </p>
+                <p className="mt-1 text-sm leading-relaxed text-muted">
+                  Repository-editing agents, terminal UIs and LLM utilities that pipe into shell scripts.
+                </p>
+              </div>
+              <div className="rounded-md border border-line bg-surface p-3.5" style={{ borderTopColor: accent2, borderTopWidth: 3 }}>
+                <p className="label text-[0.625rem]" style={{ color: `color-mix(in srgb, ${accent2} 72%, #111110)` }}>
+                  On the desktop
+                </p>
+                <p className="mt-1 text-sm leading-relaxed text-muted">
+                  Local chat, model runners and agent workspaces with a window, not a prompt.
+                </p>
+              </div>
+            </div>
+          ) : null}
           <p className="label accent-text mt-5">{inCategory.length} tools</p>
         </div>
       </section>
@@ -77,7 +107,12 @@ export default async function CategoryPage({ params }: PageProps<"/category/[slu
             label={`${category.name} tools`}
             highlights={
               <>
-                <Rail title="Popular" eyebrow="Most used" tools={popular} meta={meta} slug={slug} />
+                <Rail title={slug === "ai-cli" ? "Terminal agents" : "Popular"} eyebrow="Most used" tools={popular} meta={meta} slug={slug} />
+                {slug === "ai-cli" && desktop.length ? (
+                  <div className="mt-12">
+                    <Rail title="Desktop workspaces" eyebrow="Windows, not prompts" tools={desktop} meta={meta} slug={slug} />
+                  </div>
+                ) : null}
                 <h2 className="border-t border-line pt-10 font-display text-2xl font-bold">All {category.name.toLowerCase()} tools</h2>
               </>
             }

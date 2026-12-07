@@ -163,19 +163,19 @@ test.describe("public discovery", () => {
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Authentication");
   });
 
-  test("header keeps the six-item nav and a theme toggle", async ({ page }) => {
+  test("header keeps the six-item nav and no account controls", async ({ page }) => {
     await page.goto("/");
     const nav = page.getByRole("navigation", { name: "Main" });
-    const labels = await nav.locator(":scope > a, :scope > button").allTextContents();
+    const labels = await nav.locator("a, button").allTextContents();
     expect(labels.map((label) => label.replace(/\s+/g, " ").trim())).toEqual([
       "Dashboard",
       "Explore",
       "Categories",
       "Open Source",
       "Build",
-      "Bookmarks",
+      "About",
     ]);
-    await expect(page.getByRole("banner").getByTestId("theme-toggle")).toBeVisible();
+    await expect(page.getByTestId("theme-toggle")).toHaveCount(0);
     await expect(page.getByRole("banner").getByRole("button", { name: "Search", exact: true })).toHaveCount(0);
     await expect(page.getByTestId("user-menu")).toHaveCount(0);
     await expect(page.getByRole("link", { name: "Sign in" })).toHaveCount(0);

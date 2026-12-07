@@ -1,56 +1,14 @@
 @import "tailwindcss";
 
 /*
- * Editorial signal system.
+ * Editorial signal system, light only.
  *
- * Hackloop's black-and-cream editorial contrast, Freestack's colour-coded
- * grid and Ghartakk's confident warmth, distilled into one product UI:
- * warm near-black surfaces, oversized display type, bright category colour
- * blocks and a single six-stop "rainbow" hairline that runs under cards and
- * section rules. The light theme keeps the same structure on warm paper.
+ * Warm paper surfaces, oversized display type, a single six-stop hairline and
+ * paired category colours adapted from Sanzo Wada's combinations. Every
+ * category carries a primary and companion tone; tool cards, category blocks
+ * and page headers reuse the same pair so a colour always means one layer.
  */
 :root {
-  --ink: #08090a;
-  --surface: #0e0f11;
-  --surface-2: #151619;
-  --line: #26272b;
-  --line-strong: #3c3e44;
-  --text: #f4f1e8;
-  --muted: #99968e;
-  --paper: #0e0f11;
-  --paper-ink: #f4f1e8;
-  --paper-muted: #99968e;
-  --paper-line: #26272b;
-  --primary: #ff5a1f;
-  --terminal: #ff5a1f;
-  --signal: #d8ff3e;
-  --amber: #ffc53d;
-  --coral: #ff5c8a;
-  --sky: #6ea8ff;
-  --violet: #b18cff;
-  --cta: #ff5a1f;
-  --cta-ink: #09090a;
-  --ring: #d8ff3e;
-  --ok: #7ee787;
-  --warn: #ffc53d;
-  --bad: #ff6b6b;
-  --info: #6ea8ff;
-  --rainbow: linear-gradient(
-    90deg,
-    #ff5a1f 0%,
-    #ffc53d 20%,
-    #d8ff3e 40%,
-    #3ddbd9 60%,
-    #6ea8ff 80%,
-    #b18cff 100%
-  );
-  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.35);
-  --shadow-md: 0 10px 28px rgb(0 0 0 / 0.32);
-  --shadow-lg: 0 24px 60px rgb(0 0 0 / 0.45);
-  color-scheme: dark;
-}
-
-[data-theme="light"] {
   --ink: #f7f4ec;
   --surface: #fffdf8;
   --surface-2: #f1ede3;
@@ -62,20 +20,31 @@
   --paper-ink: #111110;
   --paper-muted: #625e55;
   --paper-line: #e6e0d3;
-  --primary: #d9480f;
-  --terminal: #d9480f;
-  --signal: #5c7400;
+  --primary: #c2410c;
+  --terminal: #c2410c;
+  --signal: #567000;
   --amber: #a16207;
   --coral: #c2255c;
   --sky: #1d4ed8;
   --violet: #6d28d9;
   --cta: #111110;
   --cta-ink: #fffdf8;
-  --ring: #d9480f;
+  --ring: #c2410c;
   --ok: #047857;
   --warn: #92400e;
   --bad: #b91c1c;
   --info: #0369a1;
+  --accent: var(--primary);
+  --accent-2: var(--signal);
+  --rainbow: linear-gradient(
+    90deg,
+    #1c4286 0%,
+    #1a7444 20%,
+    #00978d 40%,
+    #c19f2c 60%,
+    #b73f74 80%,
+    #4f4086 100%
+  );
   --shadow-sm: 0 1px 2px rgb(17 17 16 / 0.06), 0 1px 3px rgb(17 17 16 / 0.06);
   --shadow-md: 0 4px 12px rgb(17 17 16 / 0.06), 0 14px 34px rgb(17 17 16 / 0.08);
   --shadow-lg: 0 8px 24px rgb(17 17 16 / 0.08), 0 24px 64px rgb(17 17 16 / 0.1);
@@ -125,8 +94,8 @@ body {
 }
 
 ::selection {
-  background: var(--signal);
-  color: #09090a;
+  background: #d8ff3e;
+  color: #111110;
 }
 
 :focus-visible {
@@ -223,8 +192,21 @@ body {
     background: var(--rainbow);
   }
 
-  /* Tool cards: a saturated category head over a graphite body, finished
-     with the rainbow hairline. */
+  /* Two-tone category rule. The primary carries most of the weight; the
+     companion tone is a deliberate full stop. */
+  .category-rule {
+    height: 4px;
+    width: 100%;
+    background: linear-gradient(
+      90deg,
+      var(--accent) 0%,
+      var(--accent) 64%,
+      var(--accent-2) 64%,
+      var(--accent-2) 100%
+    );
+  }
+
+  /* Tool cards: a soft category wash over paper, closed by the category pair. */
   .paper-card {
     position: relative;
     background: var(--paper);
@@ -238,16 +220,31 @@ body {
     content: "";
     position: absolute;
     inset: auto 0 0;
-    height: 2px;
+    height: 3px;
     border-radius: 0 0 10px 10px;
-    background: var(--rainbow);
-    opacity: 0.85;
+    background: linear-gradient(
+      90deg,
+      var(--accent) 0%,
+      var(--accent) 58%,
+      var(--accent-2) 58%,
+      var(--accent-2) 100%
+    );
     pointer-events: none;
   }
   .paper-card:hover {
     transform: translateY(-3px);
     box-shadow: var(--shadow-md);
     border-color: color-mix(in srgb, var(--accent, var(--line-strong)) 42%, var(--line));
+  }
+
+  /* Logo tile. The monogram is a darkened mix of the tool accent so light
+     brand colours stay readable on paper. */
+  .logo-tile {
+    background: color-mix(in srgb, var(--logo-accent, var(--accent)) 9%, var(--surface-2));
+    border-color: color-mix(in srgb, var(--logo-accent, var(--accent)) 26%, var(--line));
+  }
+  .logo-monogram {
+    color: color-mix(in srgb, var(--logo-accent, var(--accent)) 45%, #111110);
   }
 
   /* Icon tile tinted with the surrounding --accent. */
@@ -257,84 +254,31 @@ body {
     justify-content: center;
     flex-shrink: 0;
     border-radius: 8px;
-    color: var(--accent);
-    background: color-mix(in srgb, var(--accent) 14%, transparent);
-    border: 1px solid color-mix(in srgb, var(--accent) 32%, transparent);
+    color: color-mix(in srgb, var(--accent) 68%, #111110);
+    background: color-mix(in srgb, var(--accent) 11%, var(--paper));
+    border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
   }
   .accent-text {
-    color: var(--accent, var(--terminal));
-  }
-  [data-theme="light"] .accent-text {
-    color: color-mix(in srgb, var(--accent, var(--terminal)) 55%, #000);
-  }
-  [data-theme="dark"] .accent-text {
-    color: color-mix(in srgb, var(--accent, var(--terminal)) 68%, var(--text));
+    color: color-mix(in srgb, var(--accent, var(--terminal)) 62%, #111110);
   }
 
-  /* Category header block on every tool card. Black type keeps the bright
-     category palette legible in both themes. */
+  /* Category header block on every tool card. The wash is always light enough
+     for ink text, while the top rule and logo tile carry the saturated colour. */
   .tool-card-head {
-    background: var(--accent);
-    color: #0b0b10;
-    border-bottom: 1px solid color-mix(in srgb, var(--accent) 55%, #000);
+    background: color-mix(in srgb, var(--accent) 9%, var(--paper));
+    color: var(--text);
+    border-top: 3px solid var(--accent);
+    border-bottom: 1px solid color-mix(in srgb, var(--accent) 22%, var(--line));
   }
   .tool-card-head .tool-card-logo {
-    background: rgb(255 255 255 / 0.5);
-    border-color: rgb(11 11 16 / 0.16);
-    color: #0b0b10;
+    background: color-mix(in srgb, var(--accent) 13%, var(--paper));
+    border-color: color-mix(in srgb, var(--accent) 34%, var(--line));
   }
   .tool-card-head .tool-card-kicker {
-    color: rgb(11 11 16 / 0.72);
+    color: color-mix(in srgb, var(--accent) 58%, #111110);
   }
   .tool-card-head .tool-card-title {
-    color: #0b0b10;
-  }
-  .tool-card-head button {
-    background: rgb(255 255 255 / 0.5);
-    border-color: rgb(11 11 16 / 0.16);
-    color: #0b0b10;
-  }
-  .tool-card-head button:hover {
-    background: rgb(255 255 255 / 0.78);
-    border-color: rgb(11 11 16 / 0.3);
-    color: #0b0b10;
-  }
-  [data-theme="dark"] .paper-card {
-    background: var(--surface);
-  }
-  [data-theme="dark"] .accent-tile {
-    color: color-mix(in srgb, var(--accent) 70%, var(--text));
-    background: color-mix(in srgb, var(--accent) 9%, var(--surface-2));
-    border-color: color-mix(in srgb, var(--accent) 22%, var(--line));
-  }
-  [data-theme="dark"] .chip {
-    background: var(--surface-2);
-    border-color: var(--line);
-  }
-
-  /* Header theme control: the sun sits in dark mode, the moon in light mode.
-     Both glyphs are present so the first paint is correct before hydration. */
-  .theme-toggle .theme-sun,
-  .theme-toggle .theme-moon {
-    transition: opacity 220ms ease, transform 220ms ease;
-  }
-  .theme-toggle .theme-moon {
-    opacity: 0;
-    transform: rotate(-90deg) scale(0.6);
-  }
-  [data-theme="light"] .theme-toggle .theme-sun {
-    opacity: 0;
-    transform: rotate(90deg) scale(0.6);
-  }
-  [data-theme="light"] .theme-toggle .theme-moon {
-    opacity: 1;
-    transform: rotate(0deg) scale(1);
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .theme-toggle .theme-sun,
-    .theme-toggle .theme-moon {
-      transition: none;
-    }
+    color: var(--text);
   }
 
   .panel {
@@ -359,7 +303,7 @@ body {
   .field:focus {
     outline: none;
     border-color: var(--primary);
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 18%, transparent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 16%, transparent);
   }
   textarea.field {
     height: auto;
@@ -412,20 +356,12 @@ body {
   background-image: radial-gradient(color-mix(in srgb, var(--muted) 13%, transparent) 1px, transparent 1px);
   background-size: 24px 24px;
 }
-[data-theme="dark"] .grid-bg {
-  background-image: radial-gradient(color-mix(in srgb, var(--text) 8%, transparent) 1px, transparent 1px);
-}
 
 .hero-wash {
   background:
-    radial-gradient(52rem 30rem at 8% -6%, color-mix(in srgb, #ff5a1f 16%, transparent), transparent 68%),
-    radial-gradient(42rem 26rem at 92% 4%, color-mix(in srgb, #d8ff3e 9%, transparent), transparent 64%),
-    radial-gradient(36rem 24rem at 62% 110%, color-mix(in srgb, #6ea8ff 8%, transparent), transparent 70%);
-}
-[data-theme="light"] .hero-wash {
-  background:
-    radial-gradient(52rem 30rem at 8% -6%, color-mix(in srgb, #ff5a1f 12%, transparent), transparent 68%),
-    radial-gradient(42rem 26rem at 92% 4%, color-mix(in srgb, #d8ff3e 24%, transparent), transparent 64%);
+    radial-gradient(52rem 30rem at 8% -6%, color-mix(in srgb, #f27291 14%, transparent), transparent 68%),
+    radial-gradient(42rem 26rem at 92% 4%, color-mix(in srgb, #ffdd00 18%, transparent), transparent 64%),
+    radial-gradient(36rem 24rem at 62% 110%, color-mix(in srgb, #00978d 8%, transparent), transparent 70%);
 }
 
 /* Outline type for the oversized footer / background wordmarks. */

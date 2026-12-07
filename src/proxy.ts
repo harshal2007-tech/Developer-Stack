@@ -1,25 +1,9 @@
-import { convexAuthNextjsProxy, nextjsProxyRedirect } from "@/lib/convexAuth";
+import { convexAuthNextjsProxy } from "@/lib/convexAuth";
 
-// Pages that need a signed-in user. Admin *authorization* is enforced inside
-// every Convex admin function; this only avoids rendering private pages for
-// signed-out visitors.
-const PROTECTED = ["/bookmarks", "/history", "/profile", "/settings", "/admin", "/collections"];
-const AUTH_PAGES = ["/signin", "/signup"];
-
-export default convexAuthNextjsProxy(async (request, { isAuthenticated }) => {
-  const path = request.nextUrl.pathname;
-  const needsAuth = PROTECTED.some((p) => path === p || path.startsWith(p + "/"));
-  const isAuthPage = AUTH_PAGES.includes(path);
-  if (!needsAuth && !isAuthPage) return;
-
-  const authed = await isAuthenticated();
-  if (needsAuth && !authed) {
-    return nextjsProxyRedirect(request, `/signin?next=${encodeURIComponent(path)}`);
-  }
-  if (isAuthPage && authed) {
-    return nextjsProxyRedirect(request, "/profile");
-  }
-});
+// The public site has no account pages. The proxy still refreshes the session
+// cookie so the hidden /admin editor can authenticate; authorization itself is
+// enforced inside every Convex admin function.
+export default convexAuthNextjsProxy(async () => {});
 
 export const config = {
   // Everything except the /auth handlers (they own their cookies), Next

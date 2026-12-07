@@ -18,9 +18,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
-import { BookmarkButton } from "@/components/bookmark-button";
-import { CollectionButton } from "@/components/collection-button";
-import { RecordView } from "@/components/record-view";
 import { ToolCard, categoryMeta } from "@/components/tool-card";
 import { ToolLogo } from "@/components/tool-logo";
 import { getCategories, getSlugs, getTool, type ToolDetail } from "@/lib/catalog";
@@ -77,7 +74,8 @@ export default async function ToolPage({ params }: PageProps<"/tools/[slug]">) {
 
   const meta = categoryMeta(categories);
   const primary = tool.categoryDetails[0];
-  const accent = primary?.accent ?? "#94A3B8";
+  const accent = meta[primary?.slug ?? ""]?.accent ?? primary?.accent ?? "#94A3B8";
+  const accent2 = meta[primary?.slug ?? ""]?.accent2 ?? accent;
   const license = tool.license ?? licenseLabel(tool.licenseType, tool.kind);
   const freeToStart = FREE_TO_START.has(tool.pricingModel);
 
@@ -136,9 +134,11 @@ export default async function ToolPage({ params }: PageProps<"/tools/[slug]">) {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
-      <RecordView toolId={tool.id} />
 
-      <section className="relative border-b border-line" style={{ ["--accent" as string]: accent }}>
+      <section
+        className="relative border-b border-line"
+        style={{ ["--accent" as string]: accent, ["--accent-2" as string]: accent2 }}
+      >
         <div className="rainbow-line absolute inset-x-0 top-0 opacity-80" aria-hidden="true" />
         <div className="mx-auto flex max-w-[1440px] flex-col gap-8 px-4 py-12 sm:px-8 lg:flex-row lg:items-center xl:px-12">
           <ToolLogo name={tool.name} logoUrl={tool.logoUrl} accent={accent} size={96} className="rounded-lg" />
@@ -152,8 +152,9 @@ export default async function ToolPage({ params }: PageProps<"/tools/[slug]">) {
               ) : null}{" "}
               / <span>{tool.name}</span>
             </nav>
-            <h1 className="mt-2 font-display text-4xl font-bold tracking-tight sm:text-6xl">{tool.name}</h1>
-            <p className="mt-3 max-w-2xl text-lg text-muted">{tool.tagline}</p>
+            <h1 className="mt-2 break-words font-display text-[2.35rem] font-bold leading-[0.98] tracking-tight sm:text-6xl">{tool.name}</h1>
+            <span className="category-rule mt-4 block h-1 w-28" aria-hidden="true" />
+            <p className="mt-3 max-w-2xl text-base text-muted sm:text-lg">{tool.tagline}</p>
             <ul className="mt-5 flex flex-wrap gap-2" aria-label="Pricing, license and type">
               <HeroChip>{PRICING_MODEL_LABEL[tool.pricingModel]}</HeroChip>
               <HeroChip>{license}</HeroChip>
@@ -176,8 +177,6 @@ export default async function ToolPage({ params }: PageProps<"/tools/[slug]">) {
               Visit official website <ArrowUpRight size={16} aria-hidden="true" />
             </a>
             <p className="text-center text-xs text-muted">Opens {displayHost(tool.officialUrl)} in a new tab</p>
-            <BookmarkButton toolId={tool.id} toolName={tool.name} variant="full" />
-            <CollectionButton toolId={tool.id} toolName={tool.name} />
             <div className="grid grid-cols-2 gap-3">
               <Link href={`/compare?tools=${tool.slug}`} className="btn btn-ghost px-2">
                 <Columns3 size={15} aria-hidden="true" /> Compare
@@ -245,7 +244,10 @@ export default async function ToolPage({ params }: PageProps<"/tools/[slug]">) {
         </div>
 
         <aside className="space-y-6 lg:sticky lg:top-24 lg:self-start">
-          <div className="paper-card overflow-hidden" style={{ ["--accent" as string]: accent }}>
+          <div
+            className="paper-card overflow-hidden"
+            style={{ ["--accent" as string]: accent, ["--accent-2" as string]: accent2 }}
+          >
             <dl>
               {facts.map((f) => (
                 <div key={f.label} className="border-b border-paper-line px-5 py-3.5 last:border-0">
@@ -332,17 +334,17 @@ function BeginnerGuide({ tool }: { tool: ToolDetail }) {
           <a href={outboundHref(tool.docsUrl)} target="_blank" rel="noopener noreferrer" className="font-semibold text-text underline underline-offset-2">
             open the official docs ↗
           </a>
-          . Free courses are collected in the{" "}
+          . Free courses are collected in{" "}
           <Link href="/learn" className="font-semibold text-text underline underline-offset-2">
-            Learning Hub
+            Groundwork
           </Link>
           .
         </>
       ) : (
         <>
-          Start from the official website above. Free courses are collected in the{" "}
+          Start from the official website above. Free courses are collected in{" "}
           <Link href="/learn" className="font-semibold text-text underline underline-offset-2">
-            Learning Hub
+            Groundwork
           </Link>
           .
         </>

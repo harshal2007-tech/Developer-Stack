@@ -305,7 +305,7 @@ export const MCP_CLI_TOOLS: NewToolSeed[] = [
     ...freestack("mcp"),
   }),
 
-  // ── AI CLI & terminal agents ─────────────────────────────
+  // ── AI CLI & desktop agents ──────────────────────────────
   oss({
     slug: "opencode", name: "OpenCode", tagline: "The open-source terminal coding agent.",
     description: "OpenCode is an open-source coding agent with a terminal UI, desktop app and IDE integration that works with many model providers, including local models.",

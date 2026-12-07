@@ -2,14 +2,15 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 
 export function SectionHeader({
-  index,
+  icon,
   eyebrow,
   title,
   href,
   linkLabel = "See all",
   children,
 }: {
-  index?: string;
+  /** Small icon that replaces the old section number. */
+  icon?: ReactNode;
   eyebrow: string;
   title: string;
   href?: string;
@@ -20,7 +21,7 @@ export function SectionHeader({
     <div className="mb-8 flex flex-wrap items-end justify-between gap-x-6 gap-y-5">
       <div className="min-w-0">
         <p className="label flex items-center gap-2.5 text-muted">
-          {index ? <span className="text-primary">{index}</span> : null}
+          {icon ? <span className="text-primary">{icon}</span> : null}
           <span className="h-px w-6 bg-line-strong" aria-hidden="true" />
           {eyebrow}
         </p>

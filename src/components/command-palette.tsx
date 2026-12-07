@@ -1,14 +1,11 @@
 "use client";
 
-import { useConvexAuth, useMutation } from "convex/react";
-import { ArrowRight, CornerDownLeft, Hash, Moon, Search, Sun } from "lucide-react";
+import { ArrowRight, CornerDownLeft, Hash, Search } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type ReactNode } from "react";
-import { api } from "../../convex/_generated/api";
 import { FEATURES } from "@/data/features";
 import { PRICING_MODEL_LABEL, cn, type PricingModel } from "@/lib/utils";
 import { FeatureIcon } from "./feature-icon";
-import { applyTheme } from "./theme";
 
 type IndexTool = {
   slug: string;
@@ -60,8 +57,6 @@ const PAGES = [
   { href: "/explore?view=free", label: "Free tools" },
   { href: "/explore?view=paid", label: "Paid tools" },
   { href: "/intelligence", label: "All intelligence tools" },
-  { href: "/bookmarks", label: "My bookmarks" },
-  { href: "/settings", label: "Settings" },
   { href: "/about", label: "About" },
 ];
 
@@ -133,8 +128,6 @@ function score(text: string, term: string) {
 
 function PaletteDialog({ onClose }: { onClose: () => void }) {
   const router = useRouter();
-  const { isAuthenticated } = useConvexAuth();
-  const savePreferences = useMutation(api.users.updatePreferences);
   const [query, setQuery] = useState("");
   const [index, setIndex] = useState<SearchIndex | null>(null);
   const [failed, setFailed] = useState(false);
@@ -161,20 +154,6 @@ function PaletteDialog({ onClose }: { onClose: () => void }) {
   }
 
   const items = useMemo<Item[]>(() => {
-    const dark = typeof document !== "undefined" && document.documentElement.dataset.theme === "dark";
-    const actions: Item[] = [
-      {
-        id: "action-theme",
-        group: "Actions",
-        label: dark ? "Switch to light theme" : "Switch to dark theme",
-        icon: dark ? <Sun size={16} aria-hidden="true" /> : <Moon size={16} aria-hidden="true" />,
-        run: () => {
-          const next = dark ? "light" : "dark";
-          applyTheme(next);
-          if (isAuthenticated) void savePreferences({ theme: next }).catch(() => undefined);
-        },
-      },
-    ];
     const features: Item[] = FEATURES.map((f) => ({
       id: `feature-${f.href}`,
       group: "Features",
@@ -194,9 +173,7 @@ function PaletteDialog({ onClose }: { onClose: () => void }) {
     const terms = query.toLowerCase().split(/\s+/).filter(Boolean);
     // Keep the empty state quiet: features and pages only appear once there is
     // something to match, so the palette never looks like a second sitemap.
-    if (!terms.length) {
-      return actions;
-    }
+    if (!terms.length) return [];
 
     const match = <T,>(rows: T[], fields: (row: T) => [string, number][], limit: number) =>
       rows
@@ -252,9 +229,8 @@ function PaletteDialog({ onClose }: { onClose: () => void }) {
       5,
     );
     const matchedPages = match(pages, (p) => [[p.label, 1]], 3);
-    const matchedActions = match(actions, (a) => [[`${a.label} theme dark light mode`, 1]], 1);
-    return [...tools, ...matchedFeatures, ...categories, ...matchedPages, ...matchedActions];
-  }, [query, index, isAuthenticated, savePreferences]);
+    return [...tools, ...matchedFeatures, ...categories, ...matchedPages];
+  }, [query, index]);
 
   function choose(item: Item | undefined) {
     if (!item) return;
@@ -322,7 +298,13 @@ function PaletteDialog({ onClose }: { onClose: () => void }) {
         <ul ref={listRef} id="palette-results" role="listbox" aria-label="Results" className="max-h-[min(60vh,460px)] overflow-y-auto p-2">
           {items.length === 0 ? (
             <li className="px-3 py-8 text-center text-sm text-muted" role="presentation">
-              {failed ? "Search is unavailable right now. Try the Explore page." : index ? "No matches." : "Loading…"}
+              {failed
+                ? "Search is unavailable right now. Try the Explore page."
+                : index
+                  ? query.trim()
+                    ? "No matches."
+                    : "Type to search tools, categories and features."
+                  : "Loading…"}
             </li>
           ) : (
             items.map((item, i) => (

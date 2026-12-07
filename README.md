@@ -18,13 +18,13 @@
   <a href="https://developer-ai-stack.vercel.app/explore">Explore the catalog</a>
 </p>
 
-![Developer AI Stack homepage](docs/screenshots/home-dark.png)
+![Developer AI Stack homepage](docs/screenshots/home.png)
 
 ## What it is
 
 Developer AI Stack is a working directory for people choosing a modern stack. It combines a **400-tool catalog** with comparison, compatibility, cost, licence and maintenance tools, so a shortlist can be checked against official sources before it becomes architecture.
 
-The default theme is a warm near-black editorial interface with colour-coded cards and a six-stop rainbow hairline. The light theme is a first-class alternative, switched from the sun control at the top right or from Settings. Both share the same six-item navigation: **Dashboard, Explore, Categories, Open Source, Build, Bookmarks**.
+The interface is **light-only**: warm paper surfaces, oversized Bricolage Grotesque headlines and a category colour system built from paired Sanzo Wada combinations. Every category has a primary colour and a companion tone; tool cards, category headers and navigation markers reuse the same pair. There is no dark mode and no public account layer. The six-item navigation is **Dashboard, Explore, Categories, Open Source, Build, About**.
 
 ## What you can do
 
@@ -32,30 +32,30 @@ The default theme is a warm near-black editorial interface with colour-coded car
 | --- | --- |
 | **Explore** | Search 400 tools across 18 categories. Filter by category, tool type, how you run it and who it is good for; open source, free and paid views stay one click away. Every view has a shareable URL. |
 | **Compare** | Put up to four tools side by side on pricing, licence, hosting, GitHub activity and trade-offs. Switch to the compatibility tab to check documented integrations and overlapping roles. |
-| **Stack Architect** | Pick an app type and optional constraints (open source, self-hosted, beginner friendly, budget). Get a layer-by-layer stack with the reason for each pick, alternatives and compatibility notes. |
+| **Stack Architect** | Pick an app type and optional constraints (open source, self-hosted, beginner friendly, budget). Get a layer-by-layer stack with the reason for each pick, alternatives and compatibility notes. Layers are identified by tool logos, not step numbers. |
 | **Workflows** | Eight guided builds with the tools, order of work, security checks, deployment steps and links to official docs. |
 | **Open Source Explorer** | Every project with a public GitHub repository: live stars, freshness, releases, licence, health and a clear **Used for** label, with archived code flagged first. A **Domains** view collects verified free-domain offers, including one-year student registrations and community subdomains. |
 | **Intelligence** | Cost calculator, migration assistant, stack health monitor, licence awareness, production readiness and the other evaluation tools in one place. |
-| **Accounts** | Username/password sign-in, bookmarks, recently viewed history (optional), profile, theme and privacy settings. |
-| **Admin** | Add, edit, publish and feature tools, verify links, upload logos and manage categories. Permissions are checked server-side in every Convex function. |
+| **Groundwork** | The learning section: free courses, official documentation, open curricula, roadmaps, practice platforms and student developer benefits, organised into paths. |
+| **Admin** | Add, edit, publish and feature tools, verify links, upload logos and manage categories. The editor lives at `/admin` with an inline sign-in; permissions are checked server-side in every Convex function. |
 
 ## Design
 
-- **Editorial, not template.** Warm near-black surfaces, cream type and oversized Bricolage Grotesque headlines give the product a publication-like voice. The light theme keeps the same structure on warm paper.
-- **Colour with a job.** Category colour blocks identify tools at a glance; signal orange marks actions and the lime highlight carries the slogan. A six-stop rainbow hairline runs under cards, section rules, the header and the footer.
-- **A real brand mark.** Three stacked planes with an orange top layer, shared by the header, footer, favicon and Open Graph metadata.
-- **Readable in both themes.** Light mode keeps full-contrast text and dark-orange accents. The sun/moon control sits at the top right of every page, and the same preference remains editable in Settings.
+- **Editorial, not template.** Warm paper surfaces, ink type and oversized Bricolage Grotesque headlines give the product a publication-like voice. The layout is built mobile-first and checked at 320–430px as well as on desktop.
+- **Category colour with a job.** Each category owns a primary and companion colour from paired Sanzo Wada combinations. The primary drives the card wash and top rule; the companion appears in the two-tone bottom rule, category dots and small markers. The same pair follows the tool from its card to its detail page.
+- **A real brand mark.** Three stacked planes with an orange top layer, shared by the header, footer and favicon.
+- **One light theme.** No theme switcher, no saved dark preference and no flash of the wrong palette. `color-scheme: light` is declared at the root.
 - **Built for scanning.** Bricolage Grotesque for display, Inter for body copy and JetBrains Mono for labels and technical values.
 
 ## Screens
 
 | Explore | Open Source | Stack Architect |
 | --- | --- | --- |
-| ![Explore filters and tool cards](docs/screenshots/explore-dark.png) | ![Open Source Explorer](docs/screenshots/open-source-dark.png) | ![Stack Architect app types](docs/screenshots/stack-builder-dark.png) |
+| ![Explore filters and tool cards](docs/screenshots/explore.png) | ![Open Source Explorer](docs/screenshots/open-source.png) | ![Stack Architect with tool-logo layers](docs/screenshots/stack-builder.png) |
 
-The same homepage in the light theme, one click away from the sun control:
+The AI CLI & Desktop Agents category keeps terminal agents and desktop apps in one place, with a two-part introduction so neither side feels crowded:
 
-![Developer AI Stack homepage in the light theme](docs/screenshots/home-light.png)
+![AI CLI and desktop agents](docs/screenshots/ai-cli.png)
 
 <p align="center">
   <img src="docs/screenshots/home-mobile.png" width="340" alt="Developer AI Stack on mobile" />
@@ -67,9 +67,9 @@ The same homepage in the light theme, one click away from the sun control:
 | --- | --- |
 | Frontend | Next.js 16 (App Router, Cache Components), React 19, TypeScript, Tailwind CSS 4 |
 | Backend / database | Convex (queries, mutations, file storage) |
-| Auth | Convex Auth 2 (username + password) |
+| Auth | Convex Auth 2 (username + password) for the private admin editor only |
 | Design | Custom Tailwind design tokens (`src/app/globals.css`), Bricolage Grotesque / Inter / JetBrains Mono, inline SVG brand system |
-| Testing | Playwright (desktop + mobile projects) |
+| Testing | Playwright (desktop + mobile projects, including a no-horizontal-overflow check) |
 | Hosting | Vercel (frontend) + Convex Cloud (backend) |
 
 Catalog content lives in `convex/data/*.ts` and is loaded with `npm run seed`. Public pages read it through cached server functions in `src/lib/catalog.ts`; admin edits invalidate that cache through `src/app/admin/actions.ts`.
@@ -84,7 +84,13 @@ npx convex env set ADMIN_USERNAMES "your-username"
 npm run dev               # Convex + Next.js together
 ```
 
-Open http://localhost:3000 and create an account with the username you set as admin to reach `/admin`.
+Open http://localhost:3000. To create the administrator account, run the sign-up mutation once, then add the same username to `ADMIN_USERNAMES`:
+
+```bash
+npx convex run auth:signUpWithUsernamePassword '{"username":"your-username","password":"choose-a-strong-password"}'
+```
+
+The public site has no sign-up or sign-in pages. The only sign-in form is inside `/admin`.
 
 ## Quality checks
 
@@ -118,7 +124,7 @@ On networks with broken IPv6, Node-based CLIs can time out. Run `set NODE_OPTION
 ```
 src/app/            routes, metadata, redirects and global styles
 src/components/     header, brand mark, explorer, cards and feature UI
-src/data/           features, workflows, stacks and licence data
+src/data/           features, workflows, stacks, category palettes and licence data
 src/lib/            catalog reads, verification helpers and intelligence logic
 convex/             schema, queries, mutations, auth and seed data
 docs/screenshots/   README images
@@ -126,4 +132,4 @@ docs/screenshots/   README images
 
 ## Content accuracy
 
-Descriptions are original summaries written from official sites and documentation. “Open source” is shown only for OSI-approved licences. Pricing labels describe the model (free, freemium, paid), not prices. Popularity is never invented: “Popular tools” are editor’s picks, and community rankings use real bookmark counts. Every tool keeps its official links and last-verified date.
+Descriptions are original summaries written from official sites and documentation. “Open source” is shown only for OSI-approved licences. Pricing labels describe the model (free, freemium, paid), not prices. Popularity is never invented: “Popular tools” are editor’s picks, ranked from editorial judgement and live GitHub activity. Every tool keeps its official links and last-verified date.

@@ -27,15 +27,15 @@ export function ToolLogo({
     .join("");
   return (
     <div
-      className={cn("flex shrink-0 items-center justify-center overflow-hidden rounded-md border border-line bg-surface-2", className)}
-      style={{ width: size, height: size }}
+      className={cn("logo-tile flex shrink-0 items-center justify-center overflow-hidden rounded-md border", className)}
+      style={{ width: size, height: size, ["--logo-accent" as string]: accent }}
       aria-hidden="true"
     >
       {logoUrl ? (
         // eslint-disable-next-line @next/next/no-img-element -- Convex storage URLs are dynamic
         <img src={logoUrl} alt="" width={size} height={size} className="h-full w-full object-contain p-1.5" loading="lazy" />
       ) : (
-        <span className="font-display font-bold leading-none" style={{ color: accent, fontSize: size * 0.4 }}>
+        <span className="logo-monogram font-display font-bold leading-none" style={{ fontSize: size * 0.4 }}>
           {initials || "?"}
         </span>
       )}
