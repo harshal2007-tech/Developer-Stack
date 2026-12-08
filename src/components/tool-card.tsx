@@ -57,7 +57,7 @@ export function ToolCard({
           <h3 className="tool-card-title truncate font-display text-xl font-bold">
             <Link
               href={`/tools/${tool.slug}`}
-              className="underline-offset-4 transition decoration-[#fffdf6] decoration-2 hover:underline"
+              className="underline-offset-4 transition decoration-text decoration-2 hover:underline"
             >
               {tool.name}
             </Link>

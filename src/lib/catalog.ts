@@ -173,6 +173,16 @@ export type ToolCard = {
   searchText: string;
 };
 
+/** 128px brand mark from the tool's own site, or null if the URL is unusable. */
+function faviconUrl(officialUrl: string): string | null {
+  try {
+    const host = new URL(officialUrl).hostname.replace(/^www\./, "");
+    return host ? `https://www.google.com/s2/favicons?domain=${host}&sz=128` : null;
+  } catch {
+    return null;
+  }
+}
+
 function toCard(tool: ToolDoc): ToolCard {
   const repo = summarize(repoFor(tool));
   return {
@@ -181,8 +191,10 @@ function toCard(tool: ToolDoc): ToolCard {
     slug: tool.slug,
     name: tool.name,
     tagline: tool.tagline,
-    // Seed data ships no uploaded logos; the UI falls back to a monogram tile.
-    logoUrl: null,
+    // Brand mark from the tool's own domain. Google's favicon service returns
+    // a 128px PNG for nearly every official site and needs no API key; the
+    // component falls back to a monogram if the image fails.
+    logoUrl: faviconUrl(tool.officialUrl),
     officialUrl: tool.officialUrl,
     docsUrl: tool.docsUrl ?? null,
     githubUrl: tool.githubUrl ?? null,

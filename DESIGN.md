@@ -1,8 +1,8 @@
 # Developer AI Stack — Design System
 
 The single source of truth for how this product looks and moves. Inspired by
-GradientDeck's DESIGN.md discipline, Sanzo Wada colour pairs (via
-colors.elwyn.co), and Matt Pocock's "deep module" rule: `src/app/globals.css`
+GradientDeck's DESIGN.md discipline, fresh freestack-style colour pairs, and
+Matt Pocock's "deep module" rule: `src/app/globals.css`
 is the module — components consume a small interface (`.btn`, `.chip`,
 `.panel`, `.field`, `.paper-card`, `.category-card`, `.sticker`, `.squish`)
 and never invent one-off button/card styles.
@@ -11,14 +11,15 @@ and never invent one-off button/card styles.
 
 **Editorial riso playground.** Warm paper, ink outlines, hard offset shadows
 and springy presses, colour-blocked like a two-pass risograph print and built
-from HackLoop-style printed cards: a solid category band, cream body, square
-corners and a chunky offset shadow. Condensed poster headlines, one italic
+from HackLoop-style printed cards: a solid fresh category colour block, ink type,
+square corners and a chunky offset shadow. Condensed poster headlines, one italic
 serif word per headline. Professional first, playful in the details.
 
 Rules that keep it from becoming a toy:
 
 - Ink `#14110d` is the text colour on paper. Cream `#fffdf6` is used only on
-  solid accent bands (card heads, category blocks, dark surfaces).
+  solid accent bands, dark surfaces and the ink ticker. Category fills stay
+  light, saturated and always carry ink text.
 - One accent per surface. Category colour means the same layer everywhere.
 - Rotation ≤ 1° on functional UI; only deliberate stickers and the circular
   stamp may tilt or spin.
@@ -26,7 +27,21 @@ Rules that keep it from becoming a toy:
 
 ## Colour
 
-Deepened Sanzo Wada pairs carry text; brighter "riso" inks are fills only.
+Fresh "paper confetti" category palette — light, saturated fills for card
+blocks and category tiles, with each category's deep companion tone in markers,
+diamonds and numerals. The primary is the category's public colour; the companion
+is reserved for small marks. Both clear ink text comfortably.
+
+| Token        | Hex       | Role                                            |
+| ------------ | --------- | ----------------------------------------------- |
+| paper / ink  | `#f6efdf` / `#14110d` | Page ground and card text |
+| surface      | `#fffdf6` | Cards, panels, fields                           |
+| surface-2    | `#f2e9d5` | Quiet inset bands                               |
+| text         | `#14110d` | All type, borders, ticker, footer               |
+| muted        | `#5e594d` | Secondary copy                                  |
+| primary      | `#c2410c` | Actions, rules, focus, headline accents         |
+| signal       | `#1f7a45` | Verified / positive                             |
+| lime         | `#d9ff43` | Stickers, "AI" mark, selection, stat blocks     |
 
 | Token        | Hex       | Role                                            |
 | ------------ | --------- | ----------------------------------------------- |
@@ -60,7 +75,7 @@ Rules:
 
 | Role           | Face                | Notes                                             |
 | -------------- | ------------------- | ------------------------------------------------- |
-| Poster         | Anton               | Uppercase, 400, lh 0.88, tracking ≈ 0 — H1/section |
+| Poster         | Anton               | Uppercase, 400, lh 0.94–0.98 desktop, tracking −0.02em — H1 / hero lines |
 | Display        | Bricolage Grotesque | Card titles and functional headings, 700           |
 | Accent         | Instrument Serif    | Italic, lowercase — one word per headline         |
 | Body           | Inter               | 400/600, relaxed leading                          |
@@ -71,18 +86,29 @@ Never set a whole heading in the serif face, and never use Anton below 20px.
 
 ## Shape, border, shadow
 
-- Radii: buttons/cards/panels `4–6px`; chips `3px`; circular dots, stamps and
-  the rotating badge stay round. Nothing is a 20px pill except deliberate
-  stickers.
-- Borders: `2px` ink on cards, panels, buttons, card heads and category blocks;
+- Radii: buttons/cards/panels `4–6px`; chips `3px`; the circular nav pills use
+  the same full-radius language; dots, stamps and the rotating badge stay round.
+- Borders: `2px` ink on cards, panels, buttons, card blocks and category blocks;
   `1px` only inside dense data tables.
-- Card anatomy (HackLoop): solid category head band with cream type and a cream
-  logo tile → cream body → square chips → accent strip at the base. The head is
-  darkened 12% so cream type always clears AA.
+- Card anatomy (HackLoop, refined): a fresh solid category colour block with
+  ink type and a cream logo tile on the cream body → square chips → accent strip
+  at the base. Hover lifts the whole sheet and throws an accent shadow. The band
+  is now a light, saturated fill — never a darkened block — so ink text keeps AA
+  contrast at card scale.
 - Shadows: hard offset only — `2–9px` solid, in ink or the element's accent.
   Soft shadows are reserved for large page panels and dialogs.
 - Pressed state: the hard shadow collapses and the element squishes
   (`scale(0.96)`) — the tactile contract for every pressable.
+
+## Navigation
+
+- The top bar carries a **circular pill** nav (full-radius pill, `h-10`) with six
+  items: Dashboard, Explore, Categories, Open Source, Build, About, plus the
+  Bookmarks action. The Categories and Build clusters open a mega panel from
+  the pill, also circular.
+- Active item: ink pill, cream text, `inset 2px` category accent ring; mobile
+  clusters reuse the same tokens. No account or theme controls ship on the public
+  surface.
 
 ## Motion
 
@@ -98,6 +124,9 @@ Never set a whole heading in the serif face, and never use Anton below 20px.
 
 ## Signature elements
 
+- **Cost split chart**: Apache ECharts (lazy-loaded, modular build, canvas) draws
+  the cost calculator's “Where the money goes” donut from the selected stack's
+  paid lines; the accessible HTML legend beside it stays the source of truth.
 - **Sticker**: square-ish tag or tile, 2px ink border, hard colour shadow,
   tilt −3°…1°. Used for: live-index badge, "+verified" hero tag, stat cards,
   footer CTA.

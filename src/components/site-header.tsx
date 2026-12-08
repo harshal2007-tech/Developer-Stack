@@ -53,7 +53,7 @@ export function SiteHeader({ categories }: { categories: NavCategory[] }) {
   const toggle = (m: Exclude<Menu, null>) => setMenu((v) => (v === m ? null : m));
 
   return (
-    <header className="sticky top-0 z-40 border-b-2 border-[#171410] bg-ink/90 shadow-[0_2px_0_rgb(23_20_16/0.07)] backdrop-blur-xl">
+    <header className="sticky top-0 z-40 border-b-2 border-[#171410] bg-ink shadow-[0_2px_0_rgb(23_20_16/0.07)]">
       {showSpectrum ? <div className="spectrum-line absolute inset-x-0 bottom-0" aria-hidden="true" /> : null}
       <a href="#main" className="label sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:bg-cta focus:p-2 focus:text-cta-ink">
         Skip to content
@@ -63,7 +63,7 @@ export function SiteHeader({ categories }: { categories: NavCategory[] }) {
           <BrandLockup size={36} nameClassName="hidden min-[360px]:inline text-[17px]" />
         </Link>
 
-        <nav ref={navRef} className="hidden items-center gap-0.5 rounded-md border-2 border-line bg-surface/80 px-1.5 py-1 shadow-[2px_2px_0_var(--line)] xl:flex" aria-label="Main">
+        <nav ref={navRef} className="hidden items-center gap-0.5 rounded-full border-2 border-line bg-surface/80 px-1.5 py-1 shadow-[2px_2px_0_var(--line)] xl:flex" aria-label="Main">
           <NavLink href="/" label="Dashboard" active={isActive("/")} />
           <NavLink href="/explore" label="Explore" active={isActive("/explore")} />
           <MenuButton label="Categories" open={menu === "categories"} active={inCategory} onClick={() => toggle("categories")} />
@@ -155,7 +155,7 @@ export function SiteHeader({ categories }: { categories: NavCategory[] }) {
             aria-label={bookmarks.length ? `Bookmarks, ${bookmarks.length} saved` : "Bookmarks"}
             title={bookmarks.length ? `${bookmarks.length} saved tools` : "Bookmarks"}
             className={cn(
-              "squish flex h-10 w-10 items-center justify-center gap-2 rounded-md border-2 bg-surface-2 shadow-[2px_2px_0_var(--line-strong)] hover:border-primary hover:shadow-[3px_3px_0_var(--primary)] min-[440px]:w-auto min-[440px]:px-3.5",
+              "squish flex h-10 w-10 items-center justify-center gap-2 rounded-full border-2 bg-surface-2 shadow-[2px_2px_0_var(--line-strong)] hover:border-primary hover:shadow-[3px_3px_0_var(--primary)] min-[440px]:w-auto min-[440px]:px-3.5",
               isActive("/bookmarks") ? "border-primary text-primary" : "border-line-strong text-text",
             )}
           >
@@ -169,7 +169,7 @@ export function SiteHeader({ categories }: { categories: NavCategory[] }) {
           </Link>
           <button
             type="button"
-            className="squish flex h-10 w-10 items-center justify-center rounded-md border-2 border-line-strong bg-surface-2 shadow-[2px_2px_0_var(--line-strong)] hover:border-primary xl:hidden"
+            className="squish flex h-10 w-10 items-center justify-center rounded-full border-2 border-line-strong bg-surface-2 shadow-[2px_2px_0_var(--line-strong)] hover:border-primary xl:hidden"
             onClick={() => setMobileOpen((v) => !v)}
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav"
@@ -213,9 +213,9 @@ function MegaPanel({ children }: { children: ReactNode }) {
 
 const pill = (active: boolean) =>
   cn(
-    "squish relative flex h-10 items-center gap-1 rounded-md px-4 text-[0.8125rem] font-semibold tracking-[-0.01em]",
+    "squish relative flex h-10 items-center gap-1 rounded-full px-4 text-[0.8125rem] font-semibold tracking-[-0.01em]",
     active
-      ? "bg-cta text-cta-ink shadow-[3px_3px_0_var(--primary)]"
+      ? "bg-cta text-cta-ink shadow-[inset_0_0_0_2px_var(--primary)]"
       : "text-muted hover:bg-surface-2 hover:text-text",
   );
 
@@ -241,9 +241,9 @@ function MobileLink({ href, label, isActive }: { href: string; label: string; is
       href={href}
       aria-current={isActive(href) ? "page" : undefined}
       className={cn(
-        "label block rounded-md border-2 px-4 py-3 transition",
+        "label block rounded-full border-2 px-4 py-3 transition",
         isActive(href)
-          ? "border-text bg-cta text-cta-ink shadow-[3px_3px_0_var(--primary)]"
+          ? "border-text bg-cta text-cta-ink shadow-[inset_0_0_0_2px_var(--primary)]"
           : "border-transparent text-text hover:border-line hover:bg-surface-2",
       )}
     >
@@ -351,7 +351,7 @@ function SectionToggle({ label, open, onClick }: { label: string; open: boolean;
       type="button"
       onClick={onClick}
       aria-expanded={open}
-      className="label flex w-full items-center justify-between rounded-md px-4 py-3 text-text transition hover:bg-surface-2"
+      className="label flex w-full items-center justify-between rounded-full px-4 py-3 text-text transition hover:bg-surface-2"
     >
       {label} <ChevronDown size={14} className={cn("transition", open && "rotate-180")} aria-hidden="true" />
     </button>

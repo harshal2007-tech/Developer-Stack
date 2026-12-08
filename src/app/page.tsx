@@ -77,7 +77,7 @@ export default async function HomePage() {
                 </span>
               </div>
 
-              <h1 className="display-title mt-7 text-[3.1rem] leading-[0.88] tracking-[-0.02em] min-[380px]:text-[3.5rem] sm:text-[5.6rem] sm:leading-[0.86] xl:text-[7rem]">
+              <h1 className="display-title mt-7 text-[3.1rem] leading-[0.98] tracking-[-0.02em] min-[380px]:text-[3.5rem] sm:text-[5.6rem] sm:leading-[0.94] xl:text-[7rem]">
                 Use smarter{" "}
                 <br />
                 Build{" "}
@@ -284,27 +284,34 @@ export default async function HomePage() {
                 <li key={c.slug}>
                   <Link
                     href={`/category/${c.slug}`}
-                    className="category-card group relative flex h-full flex-col p-5 sm:p-6"
+                    className="category-card group relative flex h-full flex-col"
                     style={{ ["--accent" as string]: accent, ["--accent-2" as string]: accent2 }}
                   >
-                    <div className="flex items-start justify-between gap-3">
-                      <span className="category-tile h-12 w-12">
-                        <CategoryIcon name={c.icon} size={20} />
+                    <div className="flex items-center justify-between gap-3 border-b-2 border-text bg-surface px-4 py-3">
+                      <span className="category-tile h-9 w-9">
+                        <CategoryIcon name={c.icon} size={17} />
                       </span>
-                      <span className="flex items-center gap-3">
+                      <span className="flex items-center gap-2.5">
                         <span className="h-2 w-2 rotate-45" style={{ background: accent2 }} aria-hidden="true" />
-                        <span className="category-index text-3xl leading-none">{String(index + 1).padStart(2, "0")}</span>
+                        <span className="category-index text-2xl leading-none">{String(index + 1).padStart(2, "0")}</span>
                       </span>
                     </div>
-                    <h3 className="mt-5 font-display text-xl font-bold leading-tight tracking-tight text-[#fffdf6]">{c.name}</h3>
-                    <div className="mt-auto flex items-center justify-between gap-3 pt-5">
-                      <span className="label text-[0.625rem] text-[#fffdf6]">{c.toolCount} tools</span>
-                      <span
-                        className="flex h-8 w-8 items-center justify-center rounded-sm border-2 border-text bg-[#fffdf6] text-[var(--accent)] transition duration-200 group-hover:rotate-45 group-hover:bg-[var(--lime)] group-hover:text-[#14110d]"
-                        aria-hidden="true"
-                      >
-                        <ArrowUpRight size={15} />
-                      </span>
+                    <div className="flex flex-1 flex-col p-5">
+                      <h3 className="font-display text-xl font-bold leading-tight tracking-tight text-text">{c.name}</h3>
+                      {c.description ? (
+                        <p className="mt-2 text-[0.8125rem] leading-relaxed text-[color-mix(in_srgb,var(--text)_78%,var(--accent))]">
+                          {c.description}
+                        </p>
+                      ) : null}
+                      <div className="mt-auto flex items-center justify-between gap-3 pt-6">
+                        <span className="label text-[0.625rem] text-text">{c.toolCount} tools</span>
+                        <span
+                          className="flex h-8 w-8 items-center justify-center rounded-full border-2 border-text bg-[#fffdf6] text-text transition duration-200 group-hover:rotate-45 group-hover:bg-[var(--lime)]"
+                          aria-hidden="true"
+                        >
+                          <ArrowUpRight size={15} />
+                        </span>
+                      </div>
                     </div>
                   </Link>
                 </li>

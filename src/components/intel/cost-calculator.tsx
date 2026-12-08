@@ -1,6 +1,7 @@
 "use client";
 
 import { ExternalLink, Info } from "lucide-react";
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { PRICING, PRICING_UNVERIFIED, planCost, pricingFor } from "@/data/pricing";
@@ -9,8 +10,18 @@ import { FREE_MODELS, PRICING_MODEL_LABEL, cn, displayHost, formatDay, outboundH
 import { CopyButton } from "../copy-button";
 import { ToolPicker } from "../tool-picker";
 import { useToolsParam, type StackPreset } from "./compatibility-checker";
+import type { CostSlice } from "./cost-breakdown-chart";
+
+// Apache ECharts is only needed once a stack has a paid line, so the chart
+// loads after the calculator instead of inflating the initial page bundle.
+const CostBreakdownChart = dynamic(() => import("./cost-breakdown-chart").then((m) => m.CostBreakdownChart), {
+  ssr: false,
+  loading: () => <div className="mt-4 h-[188px] rounded-md bg-surface-2" aria-hidden="true" />,
+});
 
 const usd = (n: number) => n.toLocaleString("en-US", { style: "currency", currency: "USD", maximumFractionDigits: n % 1 ? 2 : 0 });
+const round2 = (n: number) => Math.round(n * 100) / 100;
+const MAX_SLICES = 6;
 
 type Choice = { plan: number; units: number };
 
@@ -48,6 +59,15 @@ export function CostCalculator({ tools, presets }: { tools: SlimTool[]; presets:
   const total = lines.reduce((s, l) => s + (l.cost ?? 0), 0);
   const usageCount = lines.filter((l) => l.usage).length;
   const unknown = lines.filter((l) => l.cost === null);
+
+  const paidLines = lines
+    .flatMap((line) => (line.cost !== null && line.cost > 0 ? [{ line, cost: line.cost }] : []))
+    .sort((a, b) => b.cost - a.cost);
+  const slices: CostSlice[] = paidLines
+    .slice(0, MAX_SLICES)
+    .map(({ line, cost }) => ({ name: line.tool.name, value: round2(cost), color: line.tool.accent }));
+  const otherCost = paidLines.slice(MAX_SLICES).reduce((sum, item) => sum + item.cost, 0);
+  if (otherCost > 0) slices.push({ name: "Other tools", value: round2(otherCost), color: "#b7ab90" });
 
   const summary = [
     `Estimated monthly base cost: ${usd(total)}`,
@@ -168,6 +188,19 @@ export function CostCalculator({ tools, presets }: { tools: SlimTool[]; presets:
           </ul>
         </div>
         <CopyButton text={summary} label="Copy summary" className="w-full justify-center" />
+        {lines.length ? (
+          <div className="panel p-5">
+            <div className="flex items-center justify-between gap-2">
+              <p className="label text-[0.625rem] text-muted">Where the money goes</p>
+              <span className="label text-[0.625rem] text-muted">{lines.length} tools</span>
+            </div>
+            {slices.length ? (
+              <CostBreakdownChart slices={slices} total={round2(total)} />
+            ) : (
+              <p className="mt-3 text-sm text-muted">All selected plans are free — hosting and usage charges may still apply.</p>
+            )}
+          </div>
+        ) : null}
         <div className="panel p-5">
           <p className="label text-[0.625rem] text-muted">Load a stack</p>
           <ul className="mt-2 flex flex-wrap gap-2">

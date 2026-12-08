@@ -20,7 +20,7 @@ const csp = [
   "default-src 'self'",
   `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}`,
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob:",
+  "img-src 'self' data: blob: https://www.google.com https://*.gstatic.com",
   "font-src 'self'",
   `connect-src 'self' ${playgroundApis}${isDev ? " ws://localhost:* ws://127.0.0.1:*" : ""}`,
   "frame-ancestors 'none'",

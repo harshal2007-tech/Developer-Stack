@@ -361,15 +361,15 @@ body {
     animation: wiggle 450ms var(--bounce);
   }
 
-  /* Homepage category tile: a solid ink-edged colour block with a cream
-     index chip, in the HackLoop card tradition. */
+  /* Homepage category tile: fresh colour block, ink type, white icon tab.
+     The HackLoop geometry stays; only the palette is light and fruity. */
   .category-card {
     position: relative;
     overflow: hidden;
     border: 2px solid var(--text);
     border-radius: 6px;
-    background: color-mix(in srgb, var(--accent) 90%, #14110d);
-    color: var(--surface);
+    background: var(--accent);
+    color: var(--text);
     box-shadow: 6px 6px 0 var(--text);
     transition: transform 220ms var(--bounce), box-shadow 200ms ease, filter 200ms ease;
     animation: pop-in 420ms var(--bounce);
@@ -377,15 +377,10 @@ body {
   .category-card:hover {
     transform: translateY(-4px) rotate(0.5deg);
     box-shadow: 9px 9px 0 var(--text);
-    filter: saturate(1.12) brightness(1.04);
+    filter: saturate(1.1) brightness(1.02);
   }
   .category-card:active {
     transform: translateY(0) scale(0.98);
-  }
-  .category-card .category-tile {
-    background: var(--surface);
-    color: color-mix(in srgb, var(--accent) 80%, #14110d);
-    border-color: var(--text);
   }
   .category-card:hover .accent-tile,
   .category-card:hover .category-tile {
@@ -399,29 +394,28 @@ body {
     justify-content: center;
     flex-shrink: 0;
     border-radius: 4px;
-    color: var(--surface);
+    color: color-mix(in srgb, var(--accent) 30%, var(--text));
     background: var(--accent);
     border: 2px solid var(--text);
     box-shadow: 3px 3px 0 color-mix(in srgb, var(--text) 80%, transparent);
     transition: transform 240ms var(--bounce);
   }
 
-  /* Outlined numeral on category tiles. */
+  /* Numeral on category tiles, in each category's deep companion tone. */
   .category-index {
     font-family: var(--font-poster);
     font-weight: 400;
-    color: transparent;
-    -webkit-text-stroke: 1.5px color-mix(in srgb, var(--surface) 65%, transparent);
+    color: color-mix(in srgb, var(--accent-2, var(--text)) 82%, var(--text));
   }
 
-  /* Logo tile. The monogram is a darkened mix of the tool accent so light
-     brand colours stay readable on paper. */
+  /* Logo tile. Brand marks sit on a clean white tile so every logo reads at
+     card size; the monogram fallback uses a deep mix of the accent. */
   .logo-tile {
-    background: color-mix(in srgb, var(--logo-accent, var(--accent)) 10%, var(--surface-2));
-    border-color: color-mix(in srgb, var(--logo-accent, var(--accent)) 34%, var(--line));
+    background: var(--surface);
+    border-color: color-mix(in srgb, var(--logo-accent, var(--accent)) 40%, var(--text));
   }
   .logo-monogram {
-    color: color-mix(in srgb, var(--logo-accent, var(--accent)) 40%, #111110);
+    color: color-mix(in srgb, var(--logo-accent, var(--accent)) 28%, #111110);
   }
 
   /* Icon tile tinted with the surrounding --accent. Squircle + chunky border. */
@@ -431,20 +425,20 @@ body {
     justify-content: center;
     flex-shrink: 0;
     border-radius: 4px;
-    color: color-mix(in srgb, var(--accent) 58%, #111110);
-    background: color-mix(in srgb, var(--accent) 12%, var(--paper));
-    border: 2px solid color-mix(in srgb, var(--accent) 38%, var(--text));
+    color: color-mix(in srgb, var(--accent) 26%, var(--text));
+    background: color-mix(in srgb, var(--accent) 26%, var(--paper));
+    border: 2px solid color-mix(in srgb, var(--accent) 48%, var(--text));
     transition: transform 240ms var(--bounce);
   }
   .accent-text {
-    color: color-mix(in srgb, var(--accent, var(--terminal)) 58%, #111110);
+    color: color-mix(in srgb, var(--accent, var(--terminal)) 24%, var(--text));
   }
 
-  /* Category header block on every tool card: a solid colour cover with cream
+  /* Category header block on every tool card: a fresh colour cover with ink
      type, exactly one band of colour per card. */
   .tool-card-head {
-    background: color-mix(in srgb, var(--accent) 88%, #14110d);
-    color: #fffdf6;
+    background: var(--accent);
+    color: var(--text);
     border-bottom: 2px solid var(--text);
   }
   .tool-card-head .tool-card-logo {
@@ -452,10 +446,10 @@ body {
     border-color: var(--text);
   }
   .tool-card-head .tool-card-kicker {
-    color: #fffdf6;
+    color: color-mix(in srgb, var(--text) 76%, var(--accent));
   }
   .tool-card-head .tool-card-title {
-    color: #fffdf6;
+    color: var(--text);
   }
 
   /* Explore segment cards: tinted by their own colour, pressed state gets a
