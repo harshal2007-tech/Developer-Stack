@@ -63,7 +63,7 @@ export function SiteHeader({ categories }: { categories: NavCategory[] }) {
           <BrandLockup size={36} nameClassName="hidden min-[360px]:inline text-[17px]" />
         </Link>
 
-        <nav ref={navRef} className="hidden items-center gap-0.5 xl:flex" aria-label="Main">
+        <nav ref={navRef} className="hidden items-center gap-0.5 rounded-full border-2 border-line bg-surface/80 px-1.5 py-1 shadow-[2px_2px_0_var(--line)] xl:flex" aria-label="Main">
           <NavLink href="/" label="Dashboard" active={isActive("/")} />
           <NavLink href="/explore" label="Explore" active={isActive("/explore")} />
           <MenuButton label="Categories" open={menu === "categories"} active={inCategory} onClick={() => toggle("categories")} />

@@ -43,7 +43,7 @@ export function ToolCard({
 
   return (
     <article
-      className={cn("paper-card flex h-full flex-col overflow-hidden", className)}
+      className={cn("paper-card group flex h-full flex-col overflow-hidden", className)}
       style={{ ["--accent" as string]: accent, ["--accent-2" as string]: accent2 }}
       data-testid="tool-card"
     >

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import { HeaderSquiggle, Starburst } from "@/components/decor";
 import { CategoryIcon } from "@/components/icons";
 import { ToolCard, categoryMeta, type CategoryMeta } from "@/components/tool-card";
 import { ToolExplorer } from "@/components/tool-explorer";
@@ -54,22 +55,24 @@ export default async function CategoryPage({ params }: PageProps<"/category/[slu
   return (
     <>
       <section
-        className="border-b border-line"
+        className="hero-accent-wash relative overflow-hidden border-b-2 border-line"
         style={{ ["--accent" as string]: accent }}
       >
-        <div className="category-rule" aria-hidden="true" />
-        <div className="mx-auto max-w-[1440px] px-4 pb-10 pt-8 sm:px-8 sm:pt-12 xl:px-12">
+        <div className="category-rule relative z-10" aria-hidden="true" />
+        <Starburst size={110} className="pointer-events-none absolute -right-6 top-10 rotate-12 text-[var(--accent)] opacity-15" />
+        <div className="relative mx-auto max-w-[1440px] px-4 pb-10 pt-8 sm:px-8 sm:pt-12 xl:px-12">
           <nav aria-label="Breadcrumb" className="label flex flex-wrap items-center gap-1.5 text-muted">
             <Link href="/" className="hover:text-text">Home</Link> <span aria-hidden="true">/</span>{" "}
             <Link href="/explore" className="hover:text-text">Categories</Link> <span aria-hidden="true">/</span>{" "}
             <span className="text-text">{category.name}</span>
           </nav>
           <div className="mt-5 flex items-center gap-4">
-            <span className="accent-tile h-12 w-12 shrink-0 rounded-xl sm:h-14 sm:w-14">
-              <CategoryIcon name={category.icon} size={26} />
+            <span className="category-tile h-12 w-12 shrink-0 rounded-2xl sm:h-16 sm:w-16">
+              <CategoryIcon name={category.icon} size={28} />
             </span>
             <h1 className="font-display text-[2.35rem] font-bold leading-[0.95] tracking-tight sm:text-6xl">{category.name}</h1>
           </div>
+          <HeaderSquiggle className="mt-4 h-2.5 w-28 -rotate-1 text-[var(--accent)]" />
           <p className="mt-5 max-w-3xl text-base leading-relaxed text-muted sm:text-lg">{category.intro}</p>
           {slug === "ai-cli" ? (
             <div className="mt-6 grid max-w-3xl gap-2 sm:grid-cols-2">

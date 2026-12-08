@@ -15,28 +15,28 @@
  * Stack Architect and category pages.
  */
 :root {
-  --ink: #faf6ee;
-  --surface: #fffdf8;
-  --surface-2: #f3eee1;
-  --line: #ded6c4;
-  --line-strong: #bfb69e;
-  --text: #171410;
-  --muted: #625e55;
-  --paper: #fffdf8;
-  --paper-ink: #171410;
-  --paper-muted: #625e55;
-  --paper-line: #e6e0d3;
+  --ink: #f6efdf;
+  --surface: #fffdf6;
+  --surface-2: #f2e9d5;
+  --line: #e1d7c0;
+  --line-strong: #b7ab90;
+  --text: #14110d;
+  --muted: #5e594d;
+  --paper: #fffdf6;
+  --paper-ink: #14110d;
+  --paper-muted: #5e594d;
+  --paper-line: #ebe2ce;
   /* English Red #d96629 / Red Orange #dd4027, deepened for AA text contrast. */
   --primary: #c2410c;
   --terminal: #c2410c;
   /* Diamine Green #1a7444, lifted slightly for small text on paper. */
-  --signal: #247a47;
+  --signal: #1f7a45;
   --amber: #a16207;
   --coral: #c2255c;
   --sky: #1d4ed8;
   --violet: #6d28d9;
-  --cta: #111110;
-  --cta-ink: #fffdf8;
+  --cta: #14110d;
+  --cta-ink: #fffdf6;
   --ring: #c2410c;
   --ok: #047857;
   --warn: #92400e;
@@ -44,24 +44,31 @@
   --info: #0369a1;
   --accent: var(--primary);
   --accent-2: var(--signal);
+  /* Saturated "risograph" inks. Fills and shapes only — text stays ink. */
+  --lime: #d9ff43;
+  --pop-pink: #ff7a9c;
+  --pop-orange: #ff6b35;
+  --pop-violet: #7b5cff;
+  --pop-sky: #59c9f5;
+  --pop-teal: #00a58c;
+  --pop-yellow: #ffd23f;
   --spectrum: linear-gradient(
     90deg,
-    #e7a977 0%,
-    #e88a8a 18%,
-    #d9b45b 36%,
-    #7fb58a 54%,
-    #6fa8c9 72%,
-    #9b86c4 88%,
-    #e7a977 100%
+    #ffb347 0%,
+    #ff7a9c 18%,
+    #ffe14d 36%,
+    #71dca0 54%,
+    #59c9f5 72%,
+    #a58bff 88%,
+    #ffb347 100%
   );
-  --shadow-sm: 0 1px 2px rgb(17 17 16 / 0.06), 0 1px 3px rgb(17 17 16 / 0.06);
-  --shadow-md: 0 4px 12px rgb(17 17 16 / 0.06), 0 14px 34px rgb(17 17 16 / 0.08);
-  --shadow-lg: 0 8px 24px rgb(17 17 16 / 0.08), 0 24px 64px rgb(17 17 16 / 0.1);
+  --shadow-sm: 0 1px 2px rgb(20 17 13 / 0.05), 0 1px 3px rgb(20 17 13 / 0.05);
+  --shadow-md: 0 4px 12px rgb(20 17 13 / 0.06), 0 14px 34px rgb(20 17 13 / 0.08);
+  --shadow-lg: 0 8px 24px rgb(20 17 13 / 0.08), 0 24px 64px rgb(20 17 13 / 0.1);
   /* Playful motion + sticker shadows: springy overshoot, hard offset ink. */
   --bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
-  --pop-sm: 2px 2px 0 rgb(17 17 16 / 0.9);
-  --pop-md: 4px 4px 0 rgb(17 17 16 / 0.9);
-  --lime: #d8ff3e;
+  --pop-sm: 2px 2px 0 rgb(20 17 13 / 0.9);
+  --pop-md: 4px 4px 0 rgb(20 17 13 / 0.9);
   color-scheme: light;
 }
 
@@ -90,8 +97,16 @@
   --color-warn: var(--warn);
   --color-bad: var(--bad);
   --color-info: var(--info);
+  --color-lime: var(--lime);
+  --color-pop-pink: var(--pop-pink);
+  --color-pop-orange: var(--pop-orange);
+  --color-pop-violet: var(--pop-violet);
+  --color-pop-sky: var(--pop-sky);
+  --color-pop-teal: var(--pop-teal);
+  --color-pop-yellow: var(--pop-yellow);
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-bricolage), var(--font-inter), ui-sans-serif, sans-serif;
+  --font-serif: var(--font-instrument), ui-serif, Georgia, serif;
   --font-mono: var(--font-jetbrains), ui-monospace, monospace;
 }
 
@@ -154,6 +169,45 @@ body {
     line-height: 0.92;
     letter-spacing: -0.035em;
     text-wrap: balance;
+  }
+
+  /* One word per headline drops into an italic serif. The contrast between
+     the geometric display face and the literary italic is the signature. */
+  .serif-accent {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+    text-transform: lowercase;
+    letter-spacing: -0.02em;
+  }
+
+  /* Lime highlighter swipe behind a word. */
+  .marker-swipe {
+    background-image: linear-gradient(
+      transparent 58%,
+      color-mix(in srgb, var(--lime) 88%, transparent) 58%,
+      color-mix(in srgb, var(--lime) 88%, transparent) 94%,
+      transparent 94%
+    );
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
+
+  /* Riso sticker: hard ink border, offset colour shadow, slight tilt. */
+  .sticker {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    border: 2px solid var(--text);
+    border-radius: 999px;
+    background: var(--surface);
+    box-shadow: 3px 3px 0 color-mix(in srgb, var(--pop-orange) 72%, var(--text));
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    white-space: nowrap;
   }
 
   /* Lime sticker button — reserved for the dark footer CTA. */
@@ -262,15 +316,15 @@ body {
     background: var(--accent);
   }
 
-  /* Tool cards: chunky rounded, a strong category edge, and a playful tilt
-     + hard accent shadow on hover. The logo tile wiggles along. */
+  /* Tool cards: chunky rounded cut-paper, a saturated category cap, and a
+     playful tilt + solid accent shadow on hover. The logo tile wiggles along. */
   .paper-card {
     position: relative;
     background: var(--paper);
     color: var(--paper-ink);
-    border: 2px solid color-mix(in srgb, var(--accent, var(--line-strong)) 30%, var(--line));
-    border-radius: 18px;
-    box-shadow: 3px 3px 0 color-mix(in srgb, var(--accent, var(--line-strong)) 18%, transparent), var(--shadow-sm);
+    border: 2px solid color-mix(in srgb, var(--accent, var(--line-strong)) 40%, var(--text));
+    border-radius: 22px;
+    box-shadow: 4px 4px 0 color-mix(in srgb, var(--accent, var(--line-strong)) 34%, transparent), var(--shadow-sm);
     transition: transform 260ms var(--bounce), box-shadow 200ms ease, border-color 200ms ease;
     animation: pop-in 420ms var(--bounce);
   }
@@ -278,30 +332,32 @@ body {
     content: "";
     position: absolute;
     inset: auto 0 0;
-    height: 5px;
-    border-radius: 0 0 16px 16px;
+    height: 6px;
+    border-radius: 0 0 20px 20px;
     background: var(--accent, var(--line-strong));
     pointer-events: none;
   }
   .paper-card:hover {
-    transform: translateY(-5px) rotate(-0.5deg);
-    box-shadow: 6px 6px 0 color-mix(in srgb, var(--accent, var(--line-strong)) 38%, transparent), var(--shadow-md);
-    border-color: color-mix(in srgb, var(--accent, var(--line-strong)) 60%, var(--line));
+    transform: translateY(-6px) rotate(-0.5deg);
+    box-shadow: 8px 8px 0 color-mix(in srgb, var(--accent, var(--line-strong)) 60%, transparent), var(--shadow-md);
+    border-color: color-mix(in srgb, var(--accent, var(--line-strong)) 72%, var(--text));
   }
   .paper-card:hover .logo-tile,
   .paper-card:hover .tool-card-logo {
     animation: wiggle 450ms var(--bounce);
   }
 
-  /* Homepage category tile: one accent on both edges, tinted paper, hard
-     offset shadow on hover. */
+  /* Homepage category tile: a cut-paper card with a solid colour cap, a
+     riso glow in the corner, outlined index numeral and solid hover shadow. */
   .category-card {
     position: relative;
     overflow: hidden;
-    border: 2px solid color-mix(in srgb, var(--accent) 30%, var(--line));
-    border-radius: 18px;
-    background: color-mix(in srgb, var(--accent) 4%, var(--surface));
-    box-shadow: 3px 3px 0 color-mix(in srgb, var(--accent) 16%, transparent);
+    border: 2px solid color-mix(in srgb, var(--accent) 38%, var(--text));
+    border-radius: 22px;
+    background:
+      radial-gradient(17rem 11rem at 100% 0%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 70%),
+      color-mix(in srgb, var(--accent) 5%, var(--surface));
+    box-shadow: 4px 4px 0 color-mix(in srgb, var(--accent) 34%, transparent);
     transition: transform 260ms var(--bounce), box-shadow 200ms ease, border-color 200ms ease, background 200ms ease;
     animation: pop-in 420ms var(--bounce);
   }
@@ -315,21 +371,23 @@ body {
   }
   .category-card::before {
     top: 0;
-    height: 4px;
+    height: 6px;
     background: var(--accent);
   }
   .category-card::after {
     bottom: 0;
     height: 2px;
     background: var(--accent);
-    opacity: 0.34;
+    opacity: 0.3;
     transition: opacity 160ms ease;
   }
   .category-card:hover {
-    transform: translateY(-4px) rotate(0.5deg);
-    border-color: color-mix(in srgb, var(--accent) 62%, var(--line));
-    background: color-mix(in srgb, var(--accent) 9%, var(--surface));
-    box-shadow: 6px 6px 0 color-mix(in srgb, var(--accent) 34%, transparent), var(--shadow-md);
+    transform: translateY(-5px) rotate(0.5deg);
+    border-color: var(--text);
+    background:
+      radial-gradient(17rem 11rem at 100% 0%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 70%),
+      color-mix(in srgb, var(--accent) 9%, var(--surface));
+    box-shadow: 7px 7px 0 color-mix(in srgb, var(--accent) 82%, transparent), var(--shadow-md);
   }
   .category-card:hover .accent-tile {
     animation: wiggle 450ms var(--bounce);
@@ -339,6 +397,28 @@ body {
   }
   .category-card:hover::after {
     opacity: 1;
+  }
+
+  /* Solid category icon chip — used on the homepage tiles. */
+  .category-tile {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border-radius: 15px;
+    color: var(--surface);
+    background: var(--accent);
+    border: 2px solid color-mix(in srgb, var(--accent) 55%, var(--text));
+    box-shadow: 3px 3px 0 color-mix(in srgb, var(--accent) 28%, transparent);
+    transition: transform 240ms var(--bounce);
+  }
+
+  /* Outlined numeral on category tiles. */
+  .category-index {
+    font-family: var(--font-display);
+    font-weight: 800;
+    color: transparent;
+    -webkit-text-stroke: 1.5px color-mix(in srgb, var(--accent) 52%, transparent);
   }
 
   /* Logo tile. The monogram is a darkened mix of the tool accent so light
@@ -370,14 +450,14 @@ body {
   /* Category header block on every tool card. The wash is always light enough
      for ink text, while the top rule and logo tile carry the saturated colour. */
   .tool-card-head {
-    background: color-mix(in srgb, var(--accent) 12%, var(--paper));
+    background: color-mix(in srgb, var(--accent) 15%, var(--paper));
     color: var(--text);
-    border-top: 3px solid var(--accent);
-    border-bottom: 1px solid color-mix(in srgb, var(--accent) 28%, var(--line));
+    border-top: 4px solid var(--accent);
+    border-bottom: 1px solid color-mix(in srgb, var(--accent) 30%, var(--line));
   }
   .tool-card-head .tool-card-logo {
-    background: color-mix(in srgb, var(--accent) 16%, var(--paper));
-    border-color: color-mix(in srgb, var(--accent) 40%, var(--line));
+    background: color-mix(in srgb, var(--surface) 82%, var(--accent));
+    border-color: color-mix(in srgb, var(--accent) 46%, var(--line));
   }
   .tool-card-head .tool-card-kicker {
     color: color-mix(in srgb, var(--accent) 52%, #111110);
@@ -386,11 +466,36 @@ body {
     color: var(--text);
   }
 
+  /* Explore segment cards: tinted by their own colour, pressed state gets a
+     solid offset shadow in the same hue. */
+  .segment-card {
+    border-color: color-mix(in srgb, var(--tone, var(--line-strong)) 26%, var(--line));
+    background: linear-gradient(180deg, color-mix(in srgb, var(--tone, var(--line-strong)) 8%, var(--surface)), var(--surface) 62%);
+    box-shadow: 3px 3px 0 color-mix(in srgb, var(--tone, var(--line-strong)) 22%, transparent);
+  }
+  .segment-card:hover {
+    border-color: color-mix(in srgb, var(--tone, var(--line-strong)) 52%, var(--text));
+    box-shadow: 4px 4px 0 color-mix(in srgb, var(--tone, var(--line-strong)) 42%, transparent);
+  }
+  .segment-card[aria-pressed="true"] {
+    border-color: color-mix(in srgb, var(--tone, var(--line-strong)) 66%, var(--text));
+    background: color-mix(in srgb, var(--tone, var(--line-strong)) 13%, var(--surface));
+    box-shadow: 4px 4px 0 color-mix(in srgb, var(--tone, var(--line-strong)) 60%, transparent), var(--shadow-md);
+  }
+  .segment-icon {
+    color: color-mix(in srgb, var(--tone, var(--muted)) 74%, var(--text));
+    background: color-mix(in srgb, var(--tone, var(--line-strong)) 15%, var(--surface));
+    border-color: color-mix(in srgb, var(--tone, var(--line-strong)) 42%, var(--line));
+  }
+  .segment-count {
+    color: color-mix(in srgb, var(--tone, var(--muted)) 72%, var(--text));
+  }
+
   .panel {
     background: var(--surface);
-    border: 2px solid var(--line);
-    border-radius: 18px;
-    box-shadow: 4px 4px 0 color-mix(in srgb, var(--text) 8%, transparent);
+    border: 2px solid color-mix(in srgb, var(--line-strong) 55%, var(--text));
+    border-radius: 20px;
+    box-shadow: 5px 5px 0 color-mix(in srgb, var(--text) 10%, transparent);
   }
 
   .field {
@@ -482,20 +587,58 @@ body {
   background-size: 24px 24px;
 }
 
-/* Soft mesh, built from Sanzo pairs: Grenadine #f48067, Yellow Orange
-   #f99d1b, Cerulian #0093a5, Dull Blue Violet #80719e. Colour stays in the
-   wash only — never on text — so it reads premium, not rainbow. */
+/* Soft riso mesh: Grenadine, Yellow Orange, Cerulian and Violet at low
+   opacity over paper. Colour stays in the wash only — never on text. */
 .hero-wash {
   background:
-    radial-gradient(52rem 30rem at 8% -6%, color-mix(in srgb, #f48067 20%, transparent), transparent 68%),
-    radial-gradient(42rem 26rem at 92% 4%, color-mix(in srgb, #f99d1b 22%, transparent), transparent 64%),
-    radial-gradient(38rem 26rem at 62% 112%, color-mix(in srgb, #0093a5 15%, transparent), transparent 70%),
-    radial-gradient(30rem 20rem at 38% 30%, color-mix(in srgb, #80719e 10%, transparent), transparent 72%);
+    radial-gradient(52rem 30rem at 6% -8%, color-mix(in srgb, var(--pop-pink) 36%, transparent), transparent 68%),
+    radial-gradient(44rem 28rem at 94% 0%, color-mix(in srgb, var(--pop-yellow) 42%, transparent), transparent 64%),
+    radial-gradient(40rem 26rem at 66% 112%, color-mix(in srgb, var(--pop-sky) 28%, transparent), transparent 70%),
+    radial-gradient(30rem 22rem at 36% 34%, color-mix(in srgb, var(--pop-violet) 14%, transparent), transparent 72%);
+}
+
+/* Hero canvas: mesh + dot grid, faded at the edges so it reads as paper. */
+.hero-stage {
+  background-color: var(--ink);
+  background-image:
+    radial-gradient(52rem 30rem at 6% -8%, color-mix(in srgb, var(--pop-pink) 36%, transparent), transparent 68%),
+    radial-gradient(44rem 28rem at 94% 0%, color-mix(in srgb, var(--pop-yellow) 42%, transparent), transparent 64%),
+    radial-gradient(40rem 26rem at 66% 112%, color-mix(in srgb, var(--pop-sky) 28%, transparent), transparent 70%),
+    radial-gradient(color-mix(in srgb, var(--muted) 12%, transparent) 1px, transparent 1px);
+  background-size: auto, auto, auto, 24px 24px;
+}
+
+/* Slow rotating rubber stamp used in the hero and on category pages. */
+.stamp-spin {
+  animation: stamp-spin 22s linear infinite;
+}
+.stamp-chip {
+  box-shadow: 4px 4px 0 color-mix(in srgb, var(--text) 18%, transparent);
 }
 
 /* Per-page accent glow for PageHero, driven by the page's --accent. */
 .hero-accent-wash {
-  background: radial-gradient(38rem 20rem at 88% -30%, color-mix(in srgb, var(--accent) 13%, transparent), transparent 68%);
+  background:
+    radial-gradient(38rem 20rem at 88% -30%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 68%),
+    radial-gradient(30rem 18rem at 6% -20%, color-mix(in srgb, var(--accent) 8%, transparent), transparent 70%);
+}
+
+/* Wide, slightly wonky accent underline for headline words. */
+.accent-underline {
+  position: relative;
+  display: inline-block;
+}
+.accent-underline::after {
+  content: "";
+  position: absolute;
+  left: -2%;
+  right: -2%;
+  bottom: -0.08em;
+  height: 0.14em;
+  border-radius: 999px;
+  background: var(--accent, var(--primary));
+  transform: rotate(-1.2deg);
+  opacity: 0.85;
 }
 
 /* Outline type for the oversized footer / background wordmarks. */
@@ -539,6 +682,15 @@ body {
   }
   100% {
     background-position: 0% 50%;
+  }
+}
+
+@keyframes stamp-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
   }
 }
 
@@ -659,6 +811,9 @@ input[type="checkbox"].playful-check:active {
     scroll-behavior: auto !important;
   }
   .marquee-track {
+    animation: none !important;
+  }
+  .stamp-spin {
     animation: none !important;
   }
   /* No playful jumps either — hover states change colour/shadow only. */

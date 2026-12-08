@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { HeaderSquiggle } from "./decor";
 
 export function SectionHeader({
   icon,
@@ -20,23 +21,30 @@ export function SectionHeader({
   return (
     <div className="mb-8 flex flex-wrap items-end justify-between gap-x-6 gap-y-5">
       <div className="min-w-0">
-        <p className="label flex items-center gap-2.5 text-muted">
+        <p className="label inline-flex items-center gap-2 rounded-full border-2 border-line-strong bg-surface px-3 py-1.5 text-muted shadow-[2px_2px_0_var(--line)]">
           {icon ? <span className="text-primary">{icon}</span> : null}
-          <span className="h-[5px] w-8 rounded-full bg-line-strong" aria-hidden="true" />
           {eyebrow}
         </p>
-        <h2 className="display-title mt-3 text-[2.1rem] text-text sm:text-[2.85rem]">{title}</h2>
-        <span className="mt-4 block h-1.5 w-28 -rotate-1 rounded-full bg-primary" aria-hidden="true" />
+        <h2 className="display-title mt-4 text-[2.2rem] text-text sm:text-[3rem]">
+          {title}
+          <span aria-hidden="true" className="text-primary">
+            .
+          </span>
+        </h2>
+        <HeaderSquiggle className="mt-2 h-2 w-24 -rotate-1 text-primary" />
         {children}
       </div>
       {href ? (
         <Link
           href={href}
-          className="squish label group inline-flex items-center gap-2 rounded-full border-2 border-line-strong bg-surface px-4 py-2 text-text shadow-[3px_3px_0_var(--line)] hover:border-text hover:text-primary hover:shadow-[3px_3px_0_var(--primary)]"
+          className="squish label group inline-flex items-center gap-2.5 rounded-full border-2 border-text bg-surface py-1.5 pl-4 pr-1.5 text-text shadow-[3px_3px_0_var(--primary)] hover:shadow-[5px_5px_0_var(--primary)]"
         >
           {linkLabel}
-          <span aria-hidden="true" className="transition group-hover:translate-x-0.5">
-            →
+          <span
+            aria-hidden="true"
+            className="flex h-7 w-7 items-center justify-center rounded-full bg-text text-[0.75rem] text-cta-ink transition group-hover:rotate-45"
+          >
+            ↗
           </span>
         </Link>
       ) : null}

@@ -2,7 +2,7 @@
 
 import { Boxes, Check, CreditCard, GitBranch, Gift, LayoutGrid, RotateCcw, Search, Server, SlidersHorizontal, Sparkles, X } from "lucide-react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { useDeferredValue, useEffect, useMemo, useState, type ReactNode } from "react";
+import { useDeferredValue, useEffect, useMemo, useState, type CSSProperties, type ReactNode } from "react";
 import type { ToolCardData } from "@/lib/catalog";
 import type { ToolFacts } from "@/lib/facts";
 import { useNow } from "@/lib/use-now";
@@ -340,6 +340,7 @@ export function ToolExplorer({
           hint="OSI-approved license"
           count={segmentCounts.oss}
           pressed={oss}
+          tone="#1f7a45"
           onClick={() => setOss((v) => !v)}
           testId="segment-oss"
         />
@@ -349,6 +350,7 @@ export function ToolExplorer({
           hint="Free forever or a usable free tier"
           count={segmentCounts.free}
           pressed={view === "free"}
+          tone="#0f7f8a"
           onClick={() => setView((v) => (v === "free" ? "" : "free"))}
           testId="segment-free"
         />
@@ -358,6 +360,7 @@ export function ToolExplorer({
           hint="Paid plans or usage pricing"
           count={segmentCounts.paid}
           pressed={view === "paid"}
+          tone="#c2410c"
           onClick={() => setView((v) => (v === "paid" ? "" : "paid"))}
           testId="segment-paid"
         />
@@ -507,6 +510,7 @@ function SegmentButton({
   hint,
   count,
   pressed,
+  tone,
   onClick,
   testId,
 }: {
@@ -515,6 +519,7 @@ function SegmentButton({
   hint: string;
   count: number;
   pressed: boolean;
+  tone: string;
   onClick: () => void;
   testId: string;
 }) {
@@ -524,26 +529,17 @@ function SegmentButton({
       onClick={onClick}
       aria-pressed={pressed}
       data-testid={testId}
-      className={cn(
-        "group flex items-center gap-3 rounded-2xl border-2 p-4 text-left transition hover:-translate-y-0.5 hover:rotate-[0.4deg] active:scale-[0.98]",
-        pressed
-          ? "border-terminal/60 bg-surface-2 shadow-[4px_4px_0_var(--terminal),var(--shadow-md)]"
-          : "border-line bg-surface shadow-[3px_3px_0_var(--line)] hover:border-text hover:bg-surface-2",
-      )}
+      style={{ ["--tone" as string]: tone } as CSSProperties}
+      className="segment-card group flex items-center gap-3 rounded-2xl border-2 p-4 text-left transition hover:-translate-y-0.5 hover:rotate-[0.4deg] active:scale-[0.98]"
     >
-      <span
-        className={cn(
-          "flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border-2 transition group-hover:-rotate-6",
-          pressed ? "border-terminal/40 bg-terminal/10 text-terminal" : "border-line bg-surface-2 text-muted",
-        )}
-      >
+      <span className="segment-icon flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border-2 transition group-hover:-rotate-6">
         {icon}
       </span>
       <span className="min-w-0 flex-1">
         <span className="block font-display text-base font-bold">{title}</span>
         <span className="block truncate text-xs text-muted">{hint}</span>
       </span>
-      <span className={cn("label text-sm", pressed ? "text-terminal" : "text-muted")}>{count}</span>
+      <span className="label segment-count text-sm">{count}</span>
     </button>
   );
 }

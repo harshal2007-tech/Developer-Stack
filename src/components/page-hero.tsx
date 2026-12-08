@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
 import { cn } from "@/lib/utils";
+import { HeaderSquiggle, Starburst } from "./decor";
 
 export type Crumb = { href: string; label: string };
 
@@ -38,6 +39,10 @@ export function PageHero({
       className={cn("hero-accent-wash relative overflow-hidden border-b-2 border-line", className)}
       style={{ ["--accent" as string]: accent } as CSSProperties}
     >
+      <Starburst
+        size={92}
+        className="pointer-events-none absolute -right-3 top-6 rotate-12 text-[var(--accent)] opacity-20 sm:right-10 sm:top-10"
+      />
       <div className="relative mx-auto max-w-[1440px] px-4 pb-11 pt-10 sm:px-8 xl:px-12">
         {crumbs.length ? (
           <nav aria-label="Breadcrumb" className="label flex flex-wrap items-center gap-1.5 text-muted">
@@ -75,11 +80,14 @@ export function PageHero({
               {accentWord ? (
                 <>
                   {" "}
-                  <span className="accent-text">{accentWord}</span>
+                  <span className="serif-accent accent-text">{accentWord}</span>
                 </>
               ) : null}
             </h1>
-            <span className="category-rule mt-5 block h-1.5 w-32 -rotate-1 rounded-full" aria-hidden="true" />
+            <div className="mt-4 flex items-center gap-3" aria-hidden="true">
+              <span className="category-rule block h-1.5 w-24 -rotate-1 rounded-full" />
+              <HeaderSquiggle className="h-2 w-16 text-[var(--accent)]" />
+            </div>
             {intro ? <p className="mt-4 max-w-3xl text-lg leading-relaxed text-muted">{intro}</p> : null}
           </div>
         </div>

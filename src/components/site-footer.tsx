@@ -3,6 +3,7 @@ import { ArrowUpRight } from "lucide-react";
 import { FEATURES } from "@/data/features";
 import { categoryPalette } from "@/data/category-palettes";
 import { BrandLockup } from "./brand";
+import { Starburst } from "./decor";
 
 type FooterCategory = { slug: string; name: string };
 
@@ -23,14 +24,15 @@ const FEATURED = ["/stack-builder", "/workflows", "/compare", "/cost", "/migrate
 export function SiteFooter({ categories }: { categories: FooterCategory[] }) {
   const features = FEATURED.map((href) => FEATURES.find((f) => f.href === href)).filter((f) => f !== undefined);
   return (
-    <footer className="relative border-t-2 border-[#171410] bg-[#171410] text-[#ece5d3]">
+    <footer className="relative overflow-hidden border-t-2 border-[#171410] bg-[#171410] text-[#ece5d3]">
       <div className="spectrum-line absolute inset-x-0 top-0" aria-hidden="true" />
-      <div className="mx-auto max-w-[1440px] px-4 pt-16 sm:px-8 xl:px-12">
+      <Starburst size={140} className="pointer-events-none absolute -right-10 top-10 rotate-12 text-[var(--lime)] opacity-[0.12]" />
+      <div className="relative mx-auto max-w-[1440px] px-4 pt-16 sm:px-8 xl:px-12">
         <div className="flex flex-col gap-8 border-b border-[#faf6ee]/15 pb-12 lg:flex-row lg:items-end lg:justify-between">
           <p className="display-title max-w-4xl text-[2.6rem] leading-[0.9] text-[#faf6ee] sm:text-6xl lg:text-[5.2rem]">
             Use smarter
             <br />
-            <span className="text-outline-light">Build better</span>
+            Build <span className="serif-accent text-[var(--lime)]">better</span>
           </p>
           <div className="flex shrink-0 flex-col items-start gap-4 lg:items-end">
             <p className="max-w-xs text-sm leading-relaxed text-[#b3ab97] lg:text-right">
@@ -83,6 +85,21 @@ export function SiteFooter({ categories }: { categories: FooterCategory[] }) {
               })}
             </ul>
           </div>
+        </div>
+      </div>
+      {/* Riso ticker: the whole product in five verbs. */}
+      <div className="marquee relative border-t border-[#faf6ee]/15 py-4" aria-hidden="true">
+        <div className="marquee-track">
+          {[0, 1].map((copy) => (
+            <div key={copy} className="flex shrink-0 items-center">
+              {["Verify", "Compare", "Build", "Ship", "Maintain"].map((word, i) => (
+                <span key={`${copy}-${word}`} className="flex items-center gap-5 px-5">
+                  <span className="font-display text-2xl font-extrabold uppercase tracking-tight text-[#faf6ee] sm:text-3xl">{word}</span>
+                  <span className="h-3 w-3 rotate-45" style={{ background: ["#d9ff43", "#ff7a9c", "#ffd23f", "#59c9f5", "#00a58c"][i] }} />
+                </span>
+              ))}
+            </div>
+          ))}
         </div>
       </div>
       <div className="border-t border-[#faf6ee]/15">
