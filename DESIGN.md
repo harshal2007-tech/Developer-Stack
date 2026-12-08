@@ -1,118 +1,81 @@
-# Developer AI Stack — Design System
+# Design system — Tool Atlas
 
-The single source of truth for how this product looks and moves. Inspired by
-GradientDeck's DESIGN.md discipline, Sanzo Wada colour pairs (via
-colors.elwyn.co), and Matt Pocock's "deep module" rule: `src/app/globals.css`
-is the module — components consume a small interface (`.btn`, `.chip`,
-`.panel`, `.field`, `.paper-card`, `.category-card`, `.sticker`, `.squish`)
-and never invent one-off button/card styles.
+A light-only, data-first catalogue. Warm paper ground, deep navy structure,
+burnt orange and teal signals, one display face. The tone is editorial and
+confident: oversized headlines, quiet metadata, crisp white cards with a thin
+category band. Fun belongs in the palette and the stack diagram, never in the
+information.
 
-## Character
+## Principles
 
-**Editorial riso playground.** Warm paper, ink outlines, hard offset shadows
-and springy presses, now colour-blocked like a two-pass risograph print:
-saturated inks on cut-paper shapes, oversized display type, and one italic
-serif word per headline. Professional first, playful in the details.
+1. **Evidence over decoration.** No starbursts, stamps or stickers. Shapes are
+   rectangular, radii are small (6–16px), borders are 1px.
+2. **One accent per category.** Category colour appears on a 3px top band, the
+   icon tile and the small dot. Body text stays ink.
+3. **One type system.** Bricolage Grotesque for display, Inter for body,
+   JetBrains Mono for eyebrows and numeric metadata. No serif accents.
+4. **Colour is never the only signal.** Chips pair colour with text; active
+   states pair colour with a border or inset rule.
+5. **Mobile is not a shrunken desktop.** Category tiles become a two-column
+   grid, rails snap-scroll, the hero stacks vertically.
 
-Rules that keep it from becoming a toy:
+## Tokens (`src/app/globals.css`)
 
-- Ink `#14110d` is the only text colour; colour lives in fills, rules, shapes
-  and shadows.
-- One accent per surface. Category colour means the same layer everywhere.
-- Rotation ≤ 1° on functional UI; only deliberate stickers and the circular
-  stamp may tilt or spin.
-- If an element can't explain which rule it follows, it doesn't ship.
+| Token | Value | Use |
+| --- | --- | --- |
+| `--ink` | `#f7f6f2` | Page ground |
+| `--surface` | `#ffffff` | Cards, panels, fields |
+| `--surface-2` | `#f1efe9` | Quiet fills, table heads |
+| `--line` | `#e5e2d9` | Default border |
+| `--line-strong` | `#c9c4b6` | Field and control border |
+| `--text` | `#111d2b` | Primary text, deep navy |
+| `--muted` | `#5c6673` | Secondary text |
+| `--primary` | `#c2410c` | Burnt orange, editorial accent |
+| `--signal` | `#0f766e` | Teal, positive and open-source |
+| `--cta` | `#12354e` | Primary buttons, dark panels |
+| `--dark` | `#0d2233` | Footer |
+| `--lime` | `#e4f38a` | Footer CTA only |
 
-## Colour
+Category palettes live in `src/data/category-palettes.ts` (Sanzo Wada pairs,
+deepened for AA text on white). The primary is the public colour; the companion
+tone appears only as a small dot or secondary mark.
 
-Deepened Sanzo Wada pairs carry text; brighter "riso" inks are fills only.
+## Components (the only public interface)
 
-| Token        | Hex       | Role                                            |
-| ------------ | --------- | ----------------------------------------------- |
-| paper / ink  | `#f6efdf` | Page ground and card washes                     |
-| surface      | `#fffdf6` | Cards, panels, fields                           |
-| surface-2    | `#f2e9d5` | Quiet inset bands                               |
-| text         | `#14110d` | All type, borders, ticker, footer               |
-| muted        | `#5e594d` | Secondary copy                                  |
-| primary      | `#c2410c` | Actions, rules, focus, headline accents         |
-| signal       | `#1f7a45` | Verified / positive                             |
-| lime         | `#d9ff43` | Stickers, "AI" mark, selection, stat blocks     |
-| pop-pink     | `#ff7a9c` | Stat blocks, stacked paper, footer ticker       |
-| pop-orange   | `#ff6b35` | Starbursts, stamp shadow                        |
-| pop-yellow   | `#ffd23f` | Stack-paper layer, stat blocks                  |
-| pop-sky      | `#59c9f5` | Stat blocks                                     |
-| pop-violet   | `#7b5cff` | Starbursts, ribbon shadows                      |
-| pop-teal     | `#00a58c` | Footer ticker marks                             |
+- `.btn` + `.btn-primary` / `.btn-outline` / `.btn-ghost` / `.btn-danger` / `.btn-lime`
+- `.chip` — metadata pill, neutral by default
+- `.panel` — grouped surface with a 1px border
+- `.field` — inputs and selects
+- `.paper-card` — tool card; category band via `.tool-card-head`
+- `.category-card` / `.category-tile` — catalogue tiles
+- `.segment-card` — explore's pricing / open-source toggles
+- `.label` — mono uppercase eyebrow
+- `.display-title` — Bricolage display headline
+- `.squish` — one-step hover lift for icon buttons
 
-Rules:
+Components must not invent one-off card, button or shadow styles. Add a variant
+here instead.
 
-- Colour on **fills, rules and shapes**, never gradient text. The italic accent
-  word is solid `primary` (or the page accent).
-- Gradients exist only as the riso mesh (`.hero-stage` / `.hero-accent-wash`)
-  and the slow spectrum rule. No glassmorphism, no blurred blobs behind copy.
-- Every category owns a primary + companion pair (`category-palettes.ts`); the
-  pair must mean the same layer everywhere it appears.
-- Dark surfaces: ink with cream text and muted `#b3ab97` secondary — ticker,
-  footer, stack-preview title bar only.
+## Layout
 
-## Typography
-
-| Role    | Face                 | Notes                                             |
-| ------- | -------------------- | ------------------------------------------------- |
-| Display | Bricolage Grotesque  | Uppercase, 800, lh 0.92, tracking −0.035em        |
-| Accent  | Instrument Serif     | Italic, lowercase — one word per headline         |
-| Body    | Inter                | 400/600, relaxed leading                          |
-| Label   | JetBrains Mono       | Uppercase, tracking 0.14em, 0.6875rem             |
-
-The display/serif contrast is the signature: **USE SMARTER / build _better_**.
-Never set a whole heading in the serif face.
-
-## Shape, border, shadow
-
-- Radii: buttons/pills `999px`, cards/panels `20–22px`, tiles `14–16px`.
-- Borders: `2px` ink or a dark accent mix on interactive elements; `1px` only
-  inside dense data tables.
-- Shadows: hard offset only — `2–9px` solid, in ink or the element's accent.
-  Soft shadows are reserved for large page panels and dialogs.
-- Pressed state: the hard shadow collapses and the element squishes
-  (`scale(0.96)`) — the tactile contract for every pressable.
+- Max width `1440px`, gutters `16px` → `32px` → `48px`.
+- Section rhythm `py-14`; cards `gap-3` to `gap-5`.
+- Tool cards: 1 col mobile, 2 cols tablet, 3 cols in the explorer.
+- Category grid: 2 cols mobile, 3 cols laptop, 4 cols wide, with a full-width
+  dark "search all tools" tile closing the grid.
+- Sticky header with a 2px spectrum rule only on Dashboard, Stack Builder and
+  category pages (enforced by an e2e test).
 
 ## Motion
 
-- One easing everywhere: `--bounce: cubic-bezier(0.34, 1.56, 0.64, 1)` —
-  springy overshoot, never bouncy-looping.
-- Hover: lift 2–6px + tilt ≤ 0.6° + shadow grows. Active: squish.
-  Entrance: `pop-in` (420ms) on cards/menus only — never on page-load paint
-  of text blocks.
-- Ambient motion is rationed: category ticker, spectrum drift, the hero's
-  floating sticker, one rotating circular stamp, the footer verb ticker.
-- `prefers-reduced-motion`: all transforms, tilts, spins and ambient animation
-  off; hovers become colour/shadow only.
+- Hover: `translateY(-1px)` to `-3px`, shadow step, 160–200ms ease-out.
+- Entrance: 240ms fade-and-rise; no bounce, no rotation.
+- `prefers-reduced-motion` removes transforms, animation and marquee movement.
 
-## Signature elements
+## Writing
 
-- **Sticker**: pill or tile, 2px ink border, hard colour shadow, tilt −3°…1°.
-  Used for: live-index badge, "+verified" hero tag, stat cards, footer CTA.
-- **Riso mesh**: warm paper washed with pink/orange/sky/violet at 14–42%,
-  always behind content and always soft.
-- **Serif accent**: one italic lowercase word in the page accent, with an
-  optional hand-cut squiggle underneath.
-- **Starburst**: 16-point hand-cut shape; decoration only, 15–80% opacity.
-- **Circular stamp**: rotating mono text on a ring with a star centre — used
-  once on the homepage hero.
-- **Stacked paper**: two offset colour cards behind the hero stack preview;
-  they read as printed layers, never as extra content.
-- **Category rule**: solid 4–6px accent bar — the publication's running head.
-- **Ink ticker**: black marquee strip under the hero and in the footer; cream
-  type, accent dots/squares.
-- **Trust pill**: bordered pill, tone-tinted — verified state must be scannable
-  at arm's length on every tool card.
-
-## Don'ts
-
-- No purple-blue gradient headings, glassmorphism, or blurred colour blobs
-  behind body text.
-- No random rotations on body copy, form labels, or data.
-- No new hex values outside this file — add the token here first, with its
-  source, then use it.
-- No emoji or decorative icons in place of labels on interactive elements.
+- Sentence case for headings and buttons. Mono uppercase only for eyebrows and
+  metadata.
+- US spelling for `license`.
+- Prefer plain verbs: “Browse”, “Compare”, “Build”, “Search”.
+- Every sentence should survive being read aloud.

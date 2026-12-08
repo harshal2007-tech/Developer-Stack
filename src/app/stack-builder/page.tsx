@@ -19,7 +19,7 @@ export default async function StackBuilderPage() {
     <FeaturePage
       href="/stack-builder"
       accent="#ff5a1f"
-      intro="Tell us what you're building and what matters to you. Each layer gets a proven tool with the reason it was picked; requirements like open source or self-hosting swap in a matching alternative."
+      intro="Tell us what you're building and what matters to you. Every layer gets a recommended tool, the reasoning behind it, and a matching alternative when your requirements change."
       stats={[
         { label: "App types", value: String(STACKS.length) },
         { label: "Layers per stack", value: `${Math.min(...STACKS.map((s) => s.layers.length))}–${Math.max(...STACKS.map((s) => s.layers.length))}` },

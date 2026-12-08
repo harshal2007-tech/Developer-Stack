@@ -15,11 +15,11 @@ export function BrandMark({ size = 34, className }: { size?: number; className?:
       aria-hidden="true"
       className={cn("brand-mark shrink-0", className)}
     >
-      <rect width="32" height="32" rx="10" fill="#0b0b0d" />
-      <rect x="0.5" y="0.5" width="31" height="31" rx="9.5" stroke="#34343a" />
-      <path d="M16 6.6 26 11.4 16 16.2 6 11.4Z" fill="#ff5a1f" />
+      <rect width="32" height="32" rx="8" fill="#12354e" />
+      <rect x="0.5" y="0.5" width="31" height="31" rx="7.5" stroke="#2c4a60" />
+      <path d="M16 6.6 26 11.4 16 16.2 6 11.4Z" fill="#f2764a" />
       <path d="M6 15.7 16 20.5 26 15.7" stroke="#f4f1e8" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
-      <path d="M6 20.1 16 24.9 26 20.1" stroke="#8f8b83" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M6 20.1 16 24.9 26 20.1" stroke="#8f9aa4" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }

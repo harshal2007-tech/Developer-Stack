@@ -59,7 +59,7 @@ export function Checklist({ storageKey, items }: { storageKey: string; items: st
             <li key={item}>
               <label
                 className={cn(
-                  "flex cursor-pointer items-start gap-3 rounded-2xl border-2 border-line p-3 shadow-[3px_3px_0_var(--line)] transition hover:-translate-y-0.5 hover:border-text active:translate-y-0 active:scale-[0.99]",
+                  "flex cursor-pointer items-start gap-3 rounded-xl border border-line p-3 transition hover:border-line-strong hover:bg-surface-2 active:scale-[0.99]",
                   checked ? "border-line-strong bg-surface-2 shadow-none" : "bg-surface",
                 )}
               >

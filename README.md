@@ -22,7 +22,7 @@
 
 ## What it is
 
-Developer AI Stack is a working directory for people choosing a modern stack. It combines a **400-tool catalog** with comparison, compatibility, cost, licence and maintenance tools, so a shortlist can be checked against official sources before it becomes architecture.
+Developer AI Stack is a working directory for people choosing a modern stack. It combines a **400-tool catalog** with comparison, compatibility, cost, license and maintenance tools, so a shortlist can be checked against official sources before it becomes architecture.
 
 The interface is **light-only**: warm paper surfaces, oversized Bricolage Grotesque headlines and a category colour system built from paired Sanzo Wada combinations, deepened for contrast. Every category has a primary colour and a companion tone; tool cards, category headers and navigation markers reuse the same pair, and each card is closed by one solid category rule rather than a split colour. A slow spectrum rule is reserved for the Dashboard, Stack Architect and category pages. There is no dark mode and no public account layer; bookmarks are stored in the browser instead. The six-item navigation is **Dashboard, Explore, Categories, Open Source, Build, About**, with Bookmarks one click away in the header.
 
@@ -128,4 +128,4 @@ docs/screenshots/   README images
 
 ## Content accuracy
 
-Descriptions are original summaries written from official sites and documentation. “Open source” is shown only for OSI-approved licences. Pricing labels describe the model (free, freemium, paid), not prices. Popularity is never invented: “Popular tools” are editor’s picks, ranked from editorial judgement and live GitHub activity. Every tool keeps its official links and last-verified date.
+Descriptions are original summaries written from official sites and documentation. “Open source” is shown only for OSI-approved licenses. Pricing labels describe the model (free, freemium, paid), not prices. Popularity is never invented: “Popular tools” are editor’s picks, ranked from editorial judgement and live GitHub activity. Every tool keeps its official links and last-verified date.

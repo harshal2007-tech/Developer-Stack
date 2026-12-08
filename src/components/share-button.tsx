@@ -71,7 +71,7 @@ export function ShareButton({
       <button
         type="button"
         onClick={onShare}
-        className={cn("btn btn-outline", compact ? "h-10 w-9 shrink-0 px-0" : "h-10 px-3", className)}
+        className={cn("btn btn-outline", compact ? "h-9 w-9 shrink-0 px-0" : "h-10 px-3", className)}
         aria-label={copied ? `Link to ${title} copied` : `Share ${title}`}
         title={copied ? "Link copied" : `Share ${title}`}
         data-testid="share-button"
