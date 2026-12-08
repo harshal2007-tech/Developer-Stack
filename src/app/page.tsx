@@ -1,10 +1,24 @@
-import { ArrowRight, ArrowUpRight, Bot, Briefcase, Boxes, Calculator, Check, Code2, Database, Hammer, Layers, LayoutDashboard, LayoutGrid, Route, Search, ShoppingCart, Smartphone, Star, Users } from "lucide-react";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Bot,
+  Briefcase,
+  Check,
+  Layers,
+  LayoutDashboard,
+  LayoutGrid,
+  Search,
+  ShoppingCart,
+  Smartphone,
+  Star,
+  Users,
+} from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { CircleStamp, Starburst, Squiggle } from "@/components/decor";
+import { CircleStamp, Starburst } from "@/components/decor";
 import { CategoryIcon } from "@/components/icons";
 import { SectionHeader } from "@/components/section-header";
-import { Box3D, ThreeDBox } from "@/components/box-3d";
+import { Box3D } from "@/components/box-3d";
 import { ToolCard, categoryMeta } from "@/components/tool-card";
 import { ToolLogo } from "@/components/tool-logo";
 import { STACKS } from "@/data/stacks";
@@ -71,7 +85,6 @@ export default async function HomePage() {
                   Build{" "}
                   <span className="relative inline-block">
                     <span className="text-primary">better</span>
-                    <Squiggle className="absolute -bottom-2 left-0 h-2.5 w-full text-primary sm:-bottom-3 sm:h-3.5" />
                   </span>
                 </h1>
               </Box3D>
@@ -236,70 +249,6 @@ export default async function HomePage() {
               </div>
             ))}
           </div>
-        </div>
-      </section>
-
-      {/* ── 3D boxes: enter via the architect, the build, the workflow, the
-           intelligence, or by layer. Each box is the headline you tap. ── */}
-      <section className="border-b-2 border-text bg-surface py-14" aria-label="Enter the stack">
-        <div className="mx-auto max-w-[1440px] px-4 sm:px-8 xl:px-12">
-          <SectionHeader icon={<Boxes size={13} aria-hidden="true" />} eyebrow="Enter the stack" title="Where the stack takes you" />
-          <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {[
-              {
-                title: "Stack Architecture",
-                href: "/stack-builder",
-                description: "Answer a few questions about your project and get a layer-by-layer stack with reasons and alternatives.",
-                accent: "#ff5a1f",
-                icon: <Layers size={20} aria-hidden="true" />,
-              },
-              {
-                title: "Build",
-                href: "/blueprint",
-                description: "Turn a chosen stack into a starter build: setup commands, environment variables, folder layout and a README.",
-                accent: "#c2410c",
-                icon: <Hammer size={20} aria-hidden="true" />,
-              },
-              {
-                title: "Workflow",
-                href: "/workflows",
-                description: "Step-by-step build sequences with the tools, order of work, docs, security checks and deployment steps.",
-                accent: "#7b5cff",
-                icon: <Route size={20} aria-hidden="true" />,
-              },
-              {
-                title: "Intelligence",
-                href: "/intelligence",
-                description: "Compare, price, check and maintain your choices before you commit to a stack.",
-                accent: "#00978D",
-                icon: <Calculator size={20} aria-hidden="true" />,
-              },
-              {
-                title: "Frontend",
-                href: "/category/frontend",
-                description: "Frameworks, UI kits, styling systems and design tools for the part users see.",
-                accent: "#1C4286",
-                icon: <Code2 size={20} aria-hidden="true" />,
-              },
-              {
-                title: "Backend",
-                href: "/category/backend",
-                description: "Backend-as-a-service, app hosting and server platforms for the part users never see.",
-                accent: "#1A7444",
-                icon: <Database size={20} aria-hidden="true" />,
-              },
-            ].map((box) => (
-              <li key={box.title} className="h-full">
-                <ThreeDBox
-                  href={box.href}
-                  title={box.title}
-                  description={box.description}
-                  accent={box.accent}
-                  icon={box.icon}
-                />
-              </li>
-            ))}
-          </ul>
         </div>
       </section>
 
