@@ -82,7 +82,7 @@ export default async function HomePage() {
                 <br />
                 Build{" "}
                 <span className="relative inline-block">
-                  <span className="serif-accent text-primary">better</span>
+                  <span className="text-primary">better</span>
                   <Squiggle className="absolute -bottom-2 left-0 h-2.5 w-full text-primary sm:-bottom-3 sm:h-3.5" />
                 </span>
               </h1>
