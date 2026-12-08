@@ -29,8 +29,8 @@ type ThreeDBoxProps = {
  *  destination name, so the "headline" you click is the box itself. */
 export function ThreeDBox({ href, title, description, accent = "#c2410c", icon, className }: ThreeDBoxProps) {
   return (
-    <Link href={href} className={cn("group box3d block", className)} aria-label={title}>
-      <div className="box3d-inner flex flex-col gap-3 p-6">
+    <Link href={href} className={cn("group box3d block h-full", className)} aria-label={title}>
+      <div className="box3d-inner flex h-full flex-col gap-3 p-6">
         <div className="flex items-center justify-between gap-3">
           <span
             className="accent-tile h-11 w-11"
