@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import { HeaderSquiggle, Starburst } from "./decor";
+import { Box3D } from "./box-3d";
 
 export type Crumb = { href: string; label: string };
 
@@ -75,15 +76,17 @@ export function PageHero({
                 {eyebrow}
               </p>
             ) : null}
-            <h1 className="display-title mt-2 text-[2.6rem] text-text sm:text-6xl">
-              {title}
-              {accentWord ? (
-                <>
-                  {" "}
-                  <span className="serif-accent accent-text">{accentWord}</span>
-                </>
-              ) : null}
-            </h1>
+            <Box3D className="mt-2 block w-full p-0">
+              <h1 className="display-title text-[2.6rem] text-text sm:text-6xl">
+                {title}
+                {accentWord ? (
+                  <>
+                    {" "}
+                    <span className="serif-accent accent-text">{accentWord}</span>
+                  </>
+                ) : null}
+              </h1>
+            </Box3D>
             <div className="mt-4 flex items-center gap-3" aria-hidden="true">
               <span className="category-rule block h-1.5 w-24 -rotate-1" />
               <HeaderSquiggle className="h-2 w-16 text-[var(--accent)]" />

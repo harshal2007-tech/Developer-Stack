@@ -127,6 +127,11 @@ Never set a whole heading in the serif face, and never use Anton below 20px.
 - **Cost split chart**: Apache ECharts (lazy-loaded, modular build, canvas) draws
   the cost calculator's “Where the money goes” donut from the selected stack's
   paid lines; the accessible HTML legend beside it stays the source of truth.
+- **3D boxes**: the tilted headline/destination face (`.box3d`) used for the
+  homepage hero headline and the feature/category page headings, plus the
+  clickable entry boxes (`ThreeDBox`) that open the architect, build, workflow,
+  intelligence and layer pages. Cream face, ink border, hard depth shadow and a
+  glossy top sheen; tilt on hover, spring on settle.
 - **Sticker**: square-ish tag or tile, 2px ink border, hard colour shadow,
   tilt −3°…1°. Used for: live-index badge, "+verified" hero tag, stat cards,
   footer CTA.

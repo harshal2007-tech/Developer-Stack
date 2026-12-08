@@ -6,6 +6,7 @@ import { HeaderSquiggle, Starburst } from "@/components/decor";
 import { CategoryIcon } from "@/components/icons";
 import { ToolCard, categoryMeta, type CategoryMeta } from "@/components/tool-card";
 import { ToolExplorer } from "@/components/tool-explorer";
+import { Box3D } from "@/components/box-3d";
 import { STACKS } from "@/data/stacks";
 import { getAllTools, getCategories, getCategory, getSlugs, type ToolCardData } from "@/lib/catalog";
 import { toolFacts } from "@/lib/facts";
@@ -70,7 +71,9 @@ export default async function CategoryPage({ params }: PageProps<"/category/[slu
             <span className="category-tile h-12 w-12 shrink-0 rounded-md sm:h-16 sm:w-16">
               <CategoryIcon name={category.icon} size={28} />
             </span>
-            <h1 className="display-title mt-4 text-[2.5rem] leading-[0.92] sm:text-6xl">{category.name}</h1>
+            <Box3D className="mt-4 block w-full p-0">
+              <h1 className="display-title text-[2.5rem] leading-[0.92] sm:text-6xl">{category.name}</h1>
+            </Box3D>
           </div>
           <HeaderSquiggle className="mt-4 h-2.5 w-28 -rotate-1 text-[var(--accent)]" />
           <p className="mt-5 max-w-3xl text-base leading-relaxed text-muted sm:text-lg">{category.intro}</p>
