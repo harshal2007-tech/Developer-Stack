@@ -67,7 +67,7 @@ export function BookmarkButton({
           title={label}
           style={savedStyle}
           className={cn(
-            "flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-paper-line bg-paper text-paper-muted transition hover:border-line-strong hover:text-paper-ink",
+            "squish flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-2 border-paper-line bg-paper text-paper-muted shadow-[2px_2px_0_var(--line)] hover:border-text hover:text-paper-ink",
             className,
           )}
           data-testid="bookmark-button"

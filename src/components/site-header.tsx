@@ -53,7 +53,7 @@ export function SiteHeader({ categories }: { categories: NavCategory[] }) {
   const toggle = (m: Exclude<Menu, null>) => setMenu((v) => (v === m ? null : m));
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-ink backdrop-blur-xl">
+    <header className="sticky top-0 z-40 border-b-2 border-[#171410] bg-ink/90 shadow-[0_2px_0_rgb(23_20_16/0.07)] backdrop-blur-xl">
       {showSpectrum ? <div className="spectrum-line absolute inset-x-0 bottom-0" aria-hidden="true" /> : null}
       <a href="#main" className="label sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:bg-cta focus:p-2 focus:text-cta-ink">
         Skip to content
@@ -78,8 +78,8 @@ export function SiteHeader({ categories }: { categories: NavCategory[] }) {
                   const { accent2 } = categoryPalette(c.slug, c.accent);
                   return (
                     <li key={c.slug}>
-                      <Link href={`/category/${c.slug}`} className="flex items-center gap-3 rounded-md px-3 py-2.5 hover:bg-surface-2">
-                        <span className="accent-tile h-8 w-8 rounded-md" style={{ ["--accent" as string]: c.accent }}>
+                      <Link href={`/category/${c.slug}`} className="squish flex items-center gap-3 rounded-2xl px-3 py-2.5 hover:bg-surface-2">
+                        <span className="accent-tile h-9 w-9" style={{ ["--accent" as string]: c.accent }}>
                           <CategoryIcon name={c.icon} size={16} />
                         </span>
                         <span className="flex-1 text-sm font-medium">{c.name}</span>
@@ -105,9 +105,9 @@ export function SiteHeader({ categories }: { categories: NavCategory[] }) {
                   <Link
                     key={item.href}
                     href={item.href}
-                    className="group flex items-start gap-3 rounded-lg border border-line bg-surface-2 p-3.5 transition hover:border-line-strong hover:bg-surface"
+                    className="group flex items-start gap-3 rounded-2xl border-2 border-line bg-surface-2 p-3.5 transition hover:-translate-y-0.5 hover:border-line-strong hover:bg-surface hover:shadow-[4px_4px_0_var(--line)]"
                   >
-                    <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-line bg-surface text-muted transition group-hover:text-terminal">
+                    <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border-2 border-line bg-surface text-muted transition group-hover:-rotate-6 group-hover:text-terminal">
                       <FeatureIcon name={item.icon} size={17} />
                     </span>
                     <span className="min-w-0">
@@ -127,7 +127,7 @@ export function SiteHeader({ categories }: { categories: NavCategory[] }) {
                         .filter((f) => !HIDDEN_FROM_BUILD.has(f.href))
                         .map((f) => (
                           <li key={f.href}>
-                            <Link href={f.href} className="flex items-start gap-3 rounded-md px-3 py-2 hover:bg-surface-2">
+                            <Link href={f.href} className="flex items-start gap-3 rounded-xl px-3 py-2 transition hover:-translate-y-px hover:bg-surface-2">
                               <FeatureIcon name={f.icon} size={15} className="mt-0.5 shrink-0 text-muted" />
                               <span className="text-sm font-medium leading-snug">{f.title}</span>
                             </Link>
@@ -155,8 +155,8 @@ export function SiteHeader({ categories }: { categories: NavCategory[] }) {
             aria-label={bookmarks.length ? `Bookmarks, ${bookmarks.length} saved` : "Bookmarks"}
             title={bookmarks.length ? `${bookmarks.length} saved tools` : "Bookmarks"}
             className={cn(
-              "flex h-10 w-10 items-center justify-center gap-2 rounded-md border bg-surface-2 transition hover:border-primary min-[440px]:w-auto min-[440px]:px-3",
-              isActive("/bookmarks") ? "border-primary text-primary" : "border-line text-text",
+              "squish flex h-10 w-10 items-center justify-center gap-2 rounded-full border-2 bg-surface-2 shadow-[2px_2px_0_var(--line-strong)] hover:border-primary hover:shadow-[3px_3px_0_var(--primary)] min-[440px]:w-auto min-[440px]:px-3.5",
+              isActive("/bookmarks") ? "border-primary text-primary" : "border-line-strong text-text",
             )}
           >
             <Bookmark size={16} aria-hidden="true" className={bookmarks.length ? "fill-current" : undefined} />
@@ -169,7 +169,7 @@ export function SiteHeader({ categories }: { categories: NavCategory[] }) {
           </Link>
           <button
             type="button"
-            className="flex h-10 w-10 items-center justify-center rounded-md border border-line bg-surface-2 transition hover:border-primary xl:hidden"
+            className="squish flex h-10 w-10 items-center justify-center rounded-full border-2 border-line-strong bg-surface-2 shadow-[2px_2px_0_var(--line-strong)] hover:border-primary xl:hidden"
             onClick={() => setMobileOpen((v) => !v)}
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav"
@@ -205,7 +205,7 @@ function useDismiss(ref: RefObject<HTMLElement | null>, open: boolean, close: ()
 function MegaPanel({ children }: { children: ReactNode }) {
   // Positioned against the sticky header so it spans the page width.
   return (
-    <div className="absolute inset-x-0 top-full border-b border-line bg-surface shadow-[var(--shadow-md)]">
+    <div className="pop-in absolute inset-x-0 top-full border-b-2 border-line bg-surface shadow-[0_6px_0_color-mix(in_srgb,var(--primary)_35%,transparent),var(--shadow-md)]">
       <div className="mx-auto max-w-[1440px] px-4 py-5 sm:px-8 xl:px-12">{children}</div>
     </div>
   );
@@ -213,15 +213,16 @@ function MegaPanel({ children }: { children: ReactNode }) {
 
 const pill = (active: boolean) =>
   cn(
-    "relative flex h-10 items-center gap-1 px-3 text-[0.8125rem] font-semibold tracking-[-0.01em] transition",
-    active ? "text-text" : "text-muted hover:text-text",
+    "squish relative flex h-10 items-center gap-1 rounded-full px-4 text-[0.8125rem] font-semibold tracking-[-0.01em]",
+    active
+      ? "bg-cta text-cta-ink shadow-[3px_3px_0_var(--primary)]"
+      : "text-muted hover:bg-surface-2 hover:text-text",
   );
 
 function MenuButton({ label, open, active, onClick }: { label: string; open: boolean; active: boolean; onClick: () => void }) {
   return (
     <button type="button" onClick={onClick} aria-expanded={open} aria-haspopup="true" className={pill(active)}>
       {label} <ChevronDown size={13} aria-hidden="true" className={cn("transition", open && "rotate-180")} />
-      {active ? <span className="absolute inset-x-3 bottom-0 h-0.5 bg-primary" aria-hidden="true" /> : null}
     </button>
   );
 }
@@ -230,7 +231,6 @@ function NavLink({ href, label, active }: { href: string; label: string; active:
   return (
     <Link href={href} aria-current={active ? "page" : undefined} className={pill(active)}>
       {label}
-      {active ? <span className="absolute inset-x-3 bottom-0 h-0.5 bg-primary" aria-hidden="true" /> : null}
     </Link>
   );
 }
@@ -241,8 +241,10 @@ function MobileLink({ href, label, isActive }: { href: string; label: string; is
       href={href}
       aria-current={isActive(href) ? "page" : undefined}
       className={cn(
-        "label block rounded-md border px-3 py-3 transition",
-        isActive(href) ? "border-line bg-surface-2 text-primary" : "border-transparent text-text hover:bg-surface-2",
+        "label block rounded-full border-2 px-4 py-3 transition",
+        isActive(href)
+          ? "border-text bg-cta text-cta-ink shadow-[3px_3px_0_var(--primary)]"
+          : "border-transparent text-text hover:border-line hover:bg-surface-2",
       )}
     >
       {label}
@@ -295,7 +297,7 @@ function MobileNav({
                 const { accent, accent2 } = categoryPalette(c.slug, c.accent);
                 return (
                   <li key={c.slug}>
-                    <Link href={`/category/${c.slug}`} className="flex items-center gap-3 rounded px-2 py-2.5 text-sm hover:bg-surface-2">
+                    <Link href={`/category/${c.slug}`} className="flex items-center gap-3 rounded-2xl px-3 py-2.5 text-sm transition hover:-translate-y-px hover:bg-surface-2">
                       <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded border" style={{ color: accent, borderColor: `color-mix(in srgb, ${accent} 28%, var(--line))`, background: `color-mix(in srgb, ${accent} 8%, var(--surface))` }}>
                         <CategoryIcon name={c.icon} size={14} />
                       </span>
@@ -318,7 +320,7 @@ function MobileNav({
             <ul className="ml-3 border-l border-line pl-3">
               {BUILD_LINKS.map((f) => (
                 <li key={f.href}>
-                  <Link href={f.href} className="flex items-center gap-3 rounded px-2 py-2.5 text-sm hover:bg-surface-2">
+                  <Link href={f.href} className="flex items-center gap-3 rounded-2xl px-3 py-2.5 text-sm transition hover:-translate-y-px hover:bg-surface-2">
                     <FeatureIcon name={f.icon} size={16} className="text-muted" />
                     {f.title}
                   </Link>
@@ -326,7 +328,7 @@ function MobileNav({
               ))}
               {FEATURES.filter((f) => !HIDDEN_FROM_BUILD.has(f.href)).map((f) => (
                 <li key={f.href}>
-                  <Link href={f.href} className="flex items-center gap-3 rounded px-2 py-2.5 text-sm hover:bg-surface-2">
+                  <Link href={f.href} className="flex items-center gap-3 rounded-2xl px-3 py-2.5 text-sm transition hover:-translate-y-px hover:bg-surface-2">
                     <FeatureIcon name={f.icon} size={16} className="text-muted" />
                     {f.title}
                   </Link>
@@ -349,7 +351,7 @@ function SectionToggle({ label, open, onClick }: { label: string; open: boolean;
       type="button"
       onClick={onClick}
       aria-expanded={open}
-      className="label flex w-full items-center justify-between rounded px-3 py-3 text-text hover:bg-surface-2"
+      className="label flex w-full items-center justify-between rounded-full px-4 py-3 text-text transition hover:bg-surface-2"
     >
       {label} <ChevronDown size={14} className={cn("transition", open && "rotate-180")} aria-hidden="true" />
     </button>

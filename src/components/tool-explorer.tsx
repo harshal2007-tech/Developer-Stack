@@ -453,7 +453,7 @@ export function ToolExplorer({
                   <button
                     type="button"
                     onClick={chip.remove}
-                    className="flex items-center gap-1.5 rounded-full border border-terminal/40 bg-terminal/10 px-3 py-1.5 text-xs font-semibold text-terminal hover:border-terminal"
+                    className="squish flex items-center gap-1.5 rounded-full border-2 border-terminal/50 bg-terminal/10 px-3 py-1.5 text-xs font-semibold text-terminal shadow-[2px_2px_0_var(--terminal)] hover:border-terminal"
                   >
                     {chip.label}
                     <X size={12} aria-hidden="true" />
@@ -525,15 +525,15 @@ function SegmentButton({
       aria-pressed={pressed}
       data-testid={testId}
       className={cn(
-        "flex items-center gap-3 rounded-xl border p-4 text-left transition hover:-translate-y-0.5",
+        "group flex items-center gap-3 rounded-2xl border-2 p-4 text-left transition hover:-translate-y-0.5 hover:rotate-[0.4deg] active:scale-[0.98]",
         pressed
-          ? "border-terminal/60 bg-surface-2 shadow-[inset_0_3px_0_var(--terminal),var(--shadow-md)]"
-          : "border-line bg-surface hover:bg-surface-2",
+          ? "border-terminal/60 bg-surface-2 shadow-[4px_4px_0_var(--terminal),var(--shadow-md)]"
+          : "border-line bg-surface shadow-[3px_3px_0_var(--line)] hover:border-text hover:bg-surface-2",
       )}
     >
       <span
         className={cn(
-          "flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border",
+          "flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border-2 transition group-hover:-rotate-6",
           pressed ? "border-terminal/40 bg-terminal/10 text-terminal" : "border-line bg-surface-2 text-muted",
         )}
       >
@@ -562,8 +562,13 @@ function FilterGroup({ legend, icon, children }: { legend: string; icon?: ReactN
 
 function FilterCheckbox({ label, checked, onChange }: { label: string; checked: boolean; onChange: () => void }) {
   return (
-    <label className="flex cursor-pointer items-center gap-3 rounded px-1 py-0.5 text-sm text-text transition hover:text-terminal">
-      <input type="checkbox" checked={checked} onChange={onChange} className="h-4 w-4 accent-[var(--primary)]" />
+    <label className="flex cursor-pointer items-center gap-3 rounded-xl px-2 py-1 text-sm text-text transition hover:translate-x-1 hover:text-terminal">
+      <input
+        type="checkbox"
+        checked={checked}
+        onChange={onChange}
+        className="playful-check h-5 w-5 shrink-0 cursor-pointer accent-[var(--primary)]"
+      />
       {label}
     </label>
   );

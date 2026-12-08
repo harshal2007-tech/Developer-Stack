@@ -57,8 +57,18 @@ export function Checklist({ storageKey, items }: { storageKey: string; items: st
           const checked = done.has(String(i));
           return (
             <li key={item}>
-              <label className={cn("flex cursor-pointer items-start gap-3 rounded-lg border border-line p-3 hover:border-line-strong", checked && "bg-surface-2")}>
-                <input type="checkbox" checked={checked} onChange={() => toggle(String(i))} className="mt-0.5 h-4 w-4 shrink-0 accent-[var(--cta)]" />
+              <label
+                className={cn(
+                  "flex cursor-pointer items-start gap-3 rounded-2xl border-2 border-line p-3 shadow-[3px_3px_0_var(--line)] transition hover:-translate-y-0.5 hover:border-text active:translate-y-0 active:scale-[0.99]",
+                  checked ? "border-line-strong bg-surface-2 shadow-none" : "bg-surface",
+                )}
+              >
+                <input
+                  type="checkbox"
+                  checked={checked}
+                  onChange={() => toggle(String(i))}
+                  className="playful-check mt-0.5 h-5 w-5 shrink-0 cursor-pointer accent-[var(--primary)]"
+                />
                 <span className={cn("text-[0.9375rem]", checked && "text-muted line-through")}>
                   <span className="label mr-2 text-[0.625rem] text-muted">{String(i + 1).padStart(2, "0")}</span>
                   {item}

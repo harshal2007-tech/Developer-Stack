@@ -44,6 +44,12 @@ export function trustStatus(t: TrustInput, now: number | null): TrustStatus {
 
 const ICON = { verified: BadgeCheck, needs_review: CircleAlert, outdated: Clock, unverified: CircleDashed };
 const TONE = { verified: "text-ok", needs_review: "text-warn", outdated: "text-warn", unverified: "text-muted" };
+const PILL = {
+  verified: "border-ok/40 bg-ok/10",
+  needs_review: "border-warn/40 bg-warn/10",
+  outdated: "border-warn/40 bg-warn/10",
+  unverified: "border-line bg-surface-2",
+};
 
 export function TrustBadge({ tool, className, withDate }: { tool: TrustInput; className?: string; withDate?: boolean }) {
   const now = useNow();
@@ -51,7 +57,12 @@ export function TrustBadge({ tool, className, withDate }: { tool: TrustInput; cl
   const Icon = ICON[status];
   return (
     <span
-      className={cn("inline-flex items-center gap-1 text-[0.6875rem] font-semibold", TONE[status], className)}
+      className={cn(
+        "inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[0.6875rem] font-semibold",
+        TONE[status],
+        PILL[status],
+        className,
+      )}
       title={`${TRUST_HELP[status]} Last checked ${formatDay(tool.lastVerifiedAt)}.`}
       data-testid="trust-badge"
       data-status={status}

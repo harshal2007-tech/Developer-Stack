@@ -96,14 +96,14 @@ export function CommandPalette() {
         type="button"
         onClick={() => setOpen(true)}
         onMouseEnter={() => void loadIndex().catch(() => undefined)}
-        className="hidden h-9 w-44 items-center gap-2 rounded border border-line bg-surface px-3 text-left text-sm text-muted hover:border-line-strong 2xl:flex"
+        className="squish hidden h-9 w-44 items-center gap-2 rounded-full border-2 border-line-strong bg-surface px-3.5 text-left text-sm text-muted shadow-[2px_2px_0_var(--line)] hover:border-text 2xl:flex"
         aria-haspopup="dialog"
         aria-label="Search tools and pages"
         data-testid="palette-trigger"
       >
         <Search size={14} aria-hidden="true" />
         <span className="flex-1">Search…</span>
-        <kbd className="label rounded border border-line px-1.5 py-0.5 text-[0.625rem]">Ctrl K</kbd>
+        <kbd className="kbd-cap label border-line px-1.5 py-0.5 text-[0.625rem]">Ctrl K</kbd>
       </button>
       {open ? (
         <PaletteDialog
@@ -273,7 +273,7 @@ function PaletteDialog({ onClose }: { onClose: () => void }) {
         role="dialog"
         aria-modal="true"
         aria-label="Search tools, categories and features"
-        className="panel w-full max-w-2xl overflow-hidden shadow-2xl"
+        className="panel pop-in w-full max-w-2xl overflow-hidden shadow-[6px_6px_0_rgb(17_17_16/0.85)]"
         onMouseDown={(e) => e.stopPropagation()}
         data-testid="command-palette"
       >
@@ -293,7 +293,7 @@ function PaletteDialog({ onClose }: { onClose: () => void }) {
             aria-autocomplete="list"
             data-testid="palette-input"
           />
-          <kbd className="label rounded border border-line px-1.5 py-0.5 text-[0.625rem] text-muted">Esc</kbd>
+          <kbd className="kbd-cap label px-1.5 py-0.5 text-[0.625rem] text-muted">Esc</kbd>
         </div>
         <ul ref={listRef} id="palette-results" role="listbox" aria-label="Results" className="max-h-[min(60vh,460px)] overflow-y-auto p-2">
           {items.length === 0 ? (
@@ -361,10 +361,13 @@ function PaletteRow({
         data-index={index}
         onMouseMove={onHover}
         onClick={onChoose}
-        className={cn("flex cursor-pointer items-center gap-3 rounded-md px-3 py-2.5", active ? "bg-surface-2" : "")}
+        className={cn(
+          "flex cursor-pointer items-center gap-3 rounded-2xl px-3 py-2.5 transition",
+          active ? "translate-x-1 bg-surface-2 shadow-[3px_3px_0_var(--line)]" : "",
+        )}
         data-testid="palette-option"
       >
-        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-line bg-surface text-text">
+        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border-2 border-line bg-surface text-text">
           {item.icon}
         </span>
         <span className="min-w-0 flex-1">

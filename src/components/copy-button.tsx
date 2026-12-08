@@ -19,7 +19,11 @@ export function CopyButton({ text, label = "Copy", className }: { text: string; 
         }
         setTimeout(() => setState("idle"), 1600);
       }}
-      className={cn("label flex h-8 shrink-0 items-center gap-1.5 rounded border border-line px-2.5 text-[0.625rem] hover:border-line-strong", className)}
+      className={cn(
+        "squish label flex h-8 shrink-0 items-center gap-1.5 rounded-full border-2 px-3 text-[0.625rem] shadow-[2px_2px_0_var(--line)] hover:border-text",
+        state === "copied" ? "border-text bg-[#d8ff3e] text-text" : "border-line-strong bg-surface",
+        className,
+      )}
       aria-label={state === "copied" ? "Copied" : `${label}: ${text.length > 60 ? `${text.slice(0, 60)}…` : text}`}
     >
       {state === "copied" ? <Check size={12} aria-hidden="true" /> : <Copy size={12} aria-hidden="true" />}

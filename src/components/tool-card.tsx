@@ -55,7 +55,10 @@ export function ToolCard({
             <span className="truncate">{categoryLine}</span>
           </p>
           <h3 className="tool-card-title truncate font-display text-xl font-bold">
-            <Link href={`/tools/${tool.slug}`} className="hover:underline">
+            <Link
+              href={`/tools/${tool.slug}`}
+              className="underline-offset-4 transition decoration-wavy decoration-[var(--accent)] decoration-2 hover:underline"
+            >
               {tool.name}
             </Link>
           </h3>
@@ -102,7 +105,7 @@ export function ToolCard({
           </p>
         ) : null}
         {tool.repo?.archived || tool.statusNote ? (
-          <p className="note-bad flex items-start gap-1.5 rounded-md px-2.5 py-1.5 text-xs font-medium" role="note">
+          <p className="note-bad flex -rotate-[0.5deg] items-start gap-1.5 rounded-xl border-2 px-2.5 py-1.5 text-xs font-medium" role="note">
             <Archive size={13} className="mt-px shrink-0" aria-hidden="true" />
             {tool.repo?.archived ? "Archived on GitHub" : "Status notice"}
           </p>

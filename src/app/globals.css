@@ -1,29 +1,36 @@
 @import "tailwindcss";
 
 /*
- * Editorial signal system, light only.
+ * Design system — the deep module for all UI. Small interface
+ * (.btn / .chip / .panel / .field / .paper-card / .squish), implementation
+ * hidden here; components must not invent one-off button/card styles.
+ * Full spec: DESIGN.md at the repo root.
  *
- * Warm paper surfaces, oversized display type, one solid category rule and
- * deepened pairs adapted from Sanzo Wada's combinations. Every category
- * carries a primary and companion tone; tool cards, category blocks and page
- * headers reuse the same pair so a colour always means one layer. A slow
- * spectrum rule is reserved for Dashboard, Stack Architect and category pages.
+ * Editorial signal system, light only. Warm paper, oversized display type,
+ * one solid category rule, and deepened pairs adapted from Sanzo Wada's
+ * combinations (via colors.elwyn.co). Every category carries a primary and
+ * companion tone so a colour always means one layer. Playful, but governed:
+ * ink borders, hard offset shadows, springy presses, rotations ≤ 1° except
+ * deliberate stickers. A slow spectrum rule is reserved for Dashboard,
+ * Stack Architect and category pages.
  */
 :root {
-  --ink: #f7f4ec;
+  --ink: #faf6ee;
   --surface: #fffdf8;
-  --surface-2: #f1ede3;
-  --line: #ddd7c9;
-  --line-strong: #c3bcab;
-  --text: #111110;
+  --surface-2: #f3eee1;
+  --line: #ded6c4;
+  --line-strong: #bfb69e;
+  --text: #171410;
   --muted: #625e55;
   --paper: #fffdf8;
-  --paper-ink: #111110;
+  --paper-ink: #171410;
   --paper-muted: #625e55;
   --paper-line: #e6e0d3;
+  /* English Red #d96629 / Red Orange #dd4027, deepened for AA text contrast. */
   --primary: #c2410c;
   --terminal: #c2410c;
-  --signal: #567000;
+  /* Diamine Green #1a7444, lifted slightly for small text on paper. */
+  --signal: #247a47;
   --amber: #a16207;
   --coral: #c2255c;
   --sky: #1d4ed8;
@@ -50,6 +57,11 @@
   --shadow-sm: 0 1px 2px rgb(17 17 16 / 0.06), 0 1px 3px rgb(17 17 16 / 0.06);
   --shadow-md: 0 4px 12px rgb(17 17 16 / 0.06), 0 14px 34px rgb(17 17 16 / 0.08);
   --shadow-lg: 0 8px 24px rgb(17 17 16 / 0.08), 0 24px 64px rgb(17 17 16 / 0.1);
+  /* Playful motion + sticker shadows: springy overshoot, hard offset ink. */
+  --bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --pop-sm: 2px 2px 0 rgb(17 17 16 / 0.9);
+  --pop-md: 4px 4px 0 rgb(17 17 16 / 0.9);
+  --lime: #d8ff3e;
   color-scheme: light;
 }
 
@@ -96,13 +108,28 @@ body {
 }
 
 ::selection {
-  background: #d8ff3e;
+  background: var(--lime);
   color: #111110;
 }
 
 :focus-visible {
-  outline: 2px solid var(--ring);
-  outline-offset: 2px;
+  outline: 3px solid var(--ring);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Chunky rounded scrollbar to match the squishy surfaces. */
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--primary) 55%, var(--line-strong));
+  border: 3px solid var(--ink);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
 }
 
 /* For inputs whose container shows focus instead (e.g. the command palette). */
@@ -126,8 +153,25 @@ body {
     font-weight: 800;
     line-height: 0.92;
     letter-spacing: -0.035em;
+    text-wrap: balance;
   }
 
+  /* Lime sticker button — reserved for the dark footer CTA. */
+  .btn-lime {
+    background: var(--lime);
+    color: #171410;
+    border: 2px solid #171410;
+    box-shadow: 4px 4px 0 var(--primary);
+  }
+  .btn-lime:hover:not(:disabled) {
+    box-shadow: 6px 6px 0 var(--primary);
+  }
+  .btn-lime:active:not(:disabled) {
+    box-shadow: 1px 1px 0 var(--primary);
+  }
+
+  /* Squishy sticker buttons: pill, chunky border, hard offset shadow that
+     grows on hover and collapses when pressed. */
   .btn {
     display: inline-flex;
     align-items: center;
@@ -135,14 +179,20 @@ body {
     gap: 0.5rem;
     height: 2.75rem;
     padding: 0 1.25rem;
-    border-radius: 6px;
+    border-radius: 999px;
     font-family: var(--font-mono);
     font-size: 0.75rem;
     font-weight: 700;
     letter-spacing: 0.1em;
     text-transform: uppercase;
-    transition: transform 120ms ease, box-shadow 120ms ease, background 120ms ease, border-color 120ms ease, color 120ms ease;
+    transition: transform 200ms var(--bounce), box-shadow 180ms ease, background 150ms ease, border-color 150ms ease, color 150ms ease;
     white-space: nowrap;
+  }
+  .btn:hover:not(:disabled) {
+    transform: translateY(-2px) rotate(-0.6deg);
+  }
+  .btn:active:not(:disabled) {
+    transform: translateY(1px) scale(0.96) rotate(0deg);
   }
   .btn:disabled {
     opacity: 0.55;
@@ -151,35 +201,47 @@ body {
   .btn-primary {
     background: var(--cta);
     color: var(--cta-ink);
-    border: 1px solid var(--cta);
-    box-shadow: var(--shadow-sm);
+    border: 2px solid var(--text);
+    box-shadow: var(--pop-sm);
   }
   .btn-primary:hover:not(:disabled) {
-    transform: translateY(-1px);
     background: color-mix(in srgb, var(--cta) 86%, var(--text));
-    box-shadow: var(--shadow-md);
+    box-shadow: 5px 5px 0 var(--primary);
+  }
+  .btn-primary:active:not(:disabled) {
+    box-shadow: 1px 1px 0 var(--primary);
   }
   .btn-outline {
-    border: 1px solid var(--line-strong);
+    border: 2px solid var(--text);
     color: var(--text);
-    background: transparent;
+    background: var(--surface);
+    box-shadow: 2px 2px 0 var(--line-strong);
   }
   .btn-outline:hover:not(:disabled) {
     background: var(--surface-2);
-    border-color: var(--text);
+    box-shadow: var(--pop-sm);
+  }
+  .btn-outline:active:not(:disabled) {
+    box-shadow: 1px 1px 0 var(--line-strong);
   }
   .btn-ghost {
-    border: 1px solid var(--line);
+    border: 2px solid var(--line);
     color: var(--text);
     background: var(--surface);
   }
   .btn-ghost:hover:not(:disabled) {
     background: var(--surface-2);
-    border-color: var(--line-strong);
+    border-color: var(--text);
+    box-shadow: 3px 3px 0 var(--line);
   }
   .btn-danger {
-    border: 1px solid var(--coral);
+    border: 2px solid var(--coral);
     color: var(--coral);
+    background: var(--surface);
+  }
+  .btn-danger:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--coral) 10%, var(--surface));
+    box-shadow: 4px 4px 0 color-mix(in srgb, var(--coral) 45%, transparent);
   }
 
   /* The moving page rule. Reserved for Dashboard, Stack Architect and
@@ -200,29 +262,35 @@ body {
     background: var(--accent);
   }
 
-  /* Tool cards: a stronger category edge, one colour top and bottom. */
+  /* Tool cards: chunky rounded, a strong category edge, and a playful tilt
+     + hard accent shadow on hover. The logo tile wiggles along. */
   .paper-card {
     position: relative;
     background: var(--paper);
     color: var(--paper-ink);
-    border: 1px solid color-mix(in srgb, var(--accent, var(--line-strong)) 22%, var(--line));
-    border-radius: 10px;
-    box-shadow: var(--shadow-sm);
-    transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
+    border: 2px solid color-mix(in srgb, var(--accent, var(--line-strong)) 30%, var(--line));
+    border-radius: 18px;
+    box-shadow: 3px 3px 0 color-mix(in srgb, var(--accent, var(--line-strong)) 18%, transparent), var(--shadow-sm);
+    transition: transform 260ms var(--bounce), box-shadow 200ms ease, border-color 200ms ease;
+    animation: pop-in 420ms var(--bounce);
   }
   .paper-card::after {
     content: "";
     position: absolute;
     inset: auto 0 0;
-    height: 3px;
-    border-radius: 0 0 10px 10px;
+    height: 5px;
+    border-radius: 0 0 16px 16px;
     background: var(--accent, var(--line-strong));
     pointer-events: none;
   }
   .paper-card:hover {
-    transform: translateY(-3px);
-    box-shadow: 4px 5px 0 color-mix(in srgb, var(--accent, var(--line-strong)) 12%, transparent), var(--shadow-md);
-    border-color: color-mix(in srgb, var(--accent, var(--line-strong)) 52%, var(--line));
+    transform: translateY(-5px) rotate(-0.5deg);
+    box-shadow: 6px 6px 0 color-mix(in srgb, var(--accent, var(--line-strong)) 38%, transparent), var(--shadow-md);
+    border-color: color-mix(in srgb, var(--accent, var(--line-strong)) 60%, var(--line));
+  }
+  .paper-card:hover .logo-tile,
+  .paper-card:hover .tool-card-logo {
+    animation: wiggle 450ms var(--bounce);
   }
 
   /* Homepage category tile: one accent on both edges, tinted paper, hard
@@ -230,9 +298,12 @@ body {
   .category-card {
     position: relative;
     overflow: hidden;
-    border: 1px solid color-mix(in srgb, var(--accent) 24%, var(--line));
+    border: 2px solid color-mix(in srgb, var(--accent) 30%, var(--line));
+    border-radius: 18px;
     background: color-mix(in srgb, var(--accent) 4%, var(--surface));
-    transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease, background 160ms ease;
+    box-shadow: 3px 3px 0 color-mix(in srgb, var(--accent) 16%, transparent);
+    transition: transform 260ms var(--bounce), box-shadow 200ms ease, border-color 200ms ease, background 200ms ease;
+    animation: pop-in 420ms var(--bounce);
   }
   .category-card::before,
   .category-card::after {
@@ -255,10 +326,16 @@ body {
     transition: opacity 160ms ease;
   }
   .category-card:hover {
-    transform: translateY(-2px);
-    border-color: color-mix(in srgb, var(--accent) 56%, var(--line));
-    background: color-mix(in srgb, var(--accent) 8%, var(--surface));
-    box-shadow: 4px 5px 0 color-mix(in srgb, var(--accent) 12%, transparent), var(--shadow-md);
+    transform: translateY(-4px) rotate(0.5deg);
+    border-color: color-mix(in srgb, var(--accent) 62%, var(--line));
+    background: color-mix(in srgb, var(--accent) 9%, var(--surface));
+    box-shadow: 6px 6px 0 color-mix(in srgb, var(--accent) 34%, transparent), var(--shadow-md);
+  }
+  .category-card:hover .accent-tile {
+    animation: wiggle 450ms var(--bounce);
+  }
+  .category-card:active {
+    transform: translateY(0) scale(0.98);
   }
   .category-card:hover::after {
     opacity: 1;
@@ -274,16 +351,17 @@ body {
     color: color-mix(in srgb, var(--logo-accent, var(--accent)) 40%, #111110);
   }
 
-  /* Icon tile tinted with the surrounding --accent. */
+  /* Icon tile tinted with the surrounding --accent. Squircle + chunky border. */
   .accent-tile {
     display: flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
-    border-radius: 8px;
+    border-radius: 14px;
     color: color-mix(in srgb, var(--accent) 58%, #111110);
     background: color-mix(in srgb, var(--accent) 12%, var(--paper));
-    border: 1px solid color-mix(in srgb, var(--accent) 34%, transparent);
+    border: 2px solid color-mix(in srgb, var(--accent) 38%, transparent);
+    transition: transform 240ms var(--bounce);
   }
   .accent-text {
     color: color-mix(in srgb, var(--accent, var(--terminal)) 58%, #111110);
@@ -310,27 +388,33 @@ body {
 
   .panel {
     background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 10px;
+    border: 2px solid var(--line);
+    border-radius: 18px;
+    box-shadow: 4px 4px 0 color-mix(in srgb, var(--text) 8%, transparent);
   }
 
   .field {
     width: 100%;
     height: 2.75rem;
     padding: 0 0.875rem;
-    border-radius: 6px;
+    border-radius: 12px;
     background: var(--surface);
-    border: 1px solid var(--line);
+    border: 2px solid var(--line);
     color: var(--text);
     font-size: 0.9375rem;
+    transition: border-color 160ms ease, box-shadow 180ms var(--bounce), transform 160ms var(--bounce);
   }
   .field::placeholder {
     color: var(--muted);
   }
+  .field:hover {
+    border-color: var(--line-strong);
+  }
   .field:focus {
     outline: none;
     border-color: var(--primary);
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 16%, transparent);
+    box-shadow: 3px 3px 0 color-mix(in srgb, var(--primary) 30%, transparent), 0 0 0 3px color-mix(in srgb, var(--primary) 14%, transparent);
+    transform: translateY(-1px);
   }
   textarea.field {
     height: auto;
@@ -338,20 +422,34 @@ body {
     line-height: 1.5;
   }
 
-  /* Small status pill (pricing, licence, archived…). */
+  /* Small status pill (pricing, licence, archived…). Slightly wonky sticker
+     tilts; straightens and pops on hover. `rotate:` composes with transforms. */
   .chip {
     display: inline-flex;
     align-items: center;
     gap: 0.3rem;
     border-radius: 999px;
-    border: 1px solid var(--paper-line);
+    border: 1.5px solid var(--paper-line);
     background: var(--surface-2);
-    padding: 0.2rem 0.55rem;
+    padding: 0.25rem 0.65rem;
     font-size: 0.6875rem;
-    font-weight: 600;
+    font-weight: 700;
     line-height: 1.3;
     color: var(--paper-ink);
     white-space: nowrap;
+    rotate: -1deg;
+    transition: transform 220ms var(--bounce), rotate 220ms var(--bounce), border-color 160ms ease;
+  }
+  .chip:nth-child(2n) {
+    rotate: 1.2deg;
+  }
+  .chip:nth-child(3n) {
+    rotate: -0.6deg;
+  }
+  .chip:hover {
+    transform: translateY(-2px) scale(1.06);
+    rotate: 0deg;
+    border-color: var(--line-strong);
   }
 
   /* Tinted notes and chips for status: ok / warn / bad / info. Text stays at
@@ -384,17 +482,30 @@ body {
   background-size: 24px 24px;
 }
 
+/* Soft mesh, built from Sanzo pairs: Grenadine #f48067, Yellow Orange
+   #f99d1b, Cerulian #0093a5, Dull Blue Violet #80719e. Colour stays in the
+   wash only — never on text — so it reads premium, not rainbow. */
 .hero-wash {
   background:
-    radial-gradient(52rem 30rem at 8% -6%, color-mix(in srgb, #c94f6d 13%, transparent), transparent 68%),
-    radial-gradient(42rem 26rem at 92% 4%, color-mix(in srgb, #c99700 16%, transparent), transparent 64%),
-    radial-gradient(36rem 24rem at 62% 110%, color-mix(in srgb, #00756d 8%, transparent), transparent 70%);
+    radial-gradient(52rem 30rem at 8% -6%, color-mix(in srgb, #f48067 20%, transparent), transparent 68%),
+    radial-gradient(42rem 26rem at 92% 4%, color-mix(in srgb, #f99d1b 22%, transparent), transparent 64%),
+    radial-gradient(38rem 26rem at 62% 112%, color-mix(in srgb, #0093a5 15%, transparent), transparent 70%),
+    radial-gradient(30rem 20rem at 38% 30%, color-mix(in srgb, #80719e 10%, transparent), transparent 72%);
+}
+
+/* Per-page accent glow for PageHero, driven by the page's --accent. */
+.hero-accent-wash {
+  background: radial-gradient(38rem 20rem at 88% -30%, color-mix(in srgb, var(--accent) 13%, transparent), transparent 68%);
 }
 
 /* Outline type for the oversized footer / background wordmarks. */
 .text-outline {
   color: transparent;
   -webkit-text-stroke: 1px var(--line-strong);
+}
+.text-outline-light {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgb(250 246 238 / 0.45);
 }
 
 /* Category ticker under the hero. */
@@ -431,6 +542,114 @@ body {
   }
 }
 
+/* ── Playful bits ─────────────────────────────────────────────── */
+
+/* Springy entrance: overshoots slightly, then settles. No forwards fill, so
+   hover transforms take over once the animation ends. */
+@keyframes pop-in {
+  0% {
+    opacity: 0;
+    transform: translateY(12px) scale(0.96) rotate(-1deg);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(-3px) scale(1.01) rotate(0.4deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotate(0deg);
+  }
+}
+
+@keyframes wiggle {
+  0%,
+  100% {
+    rotate: 0deg;
+  }
+  25% {
+    rotate: -9deg;
+  }
+  55% {
+    rotate: 7deg;
+  }
+  80% {
+    rotate: -3deg;
+  }
+}
+
+@keyframes floaty {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-3deg);
+  }
+  50% {
+    transform: translateY(-6px) rotate(-1deg);
+  }
+}
+
+.pop-in {
+  animation: pop-in 380ms var(--bounce);
+}
+
+.floaty {
+  animation: floaty 3.2s ease-in-out infinite;
+}
+
+/* Generic squishy pressable for icon buttons, pills and tiles. */
+.squish {
+  transition: transform 200ms var(--bounce), box-shadow 180ms ease, background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+.squish:hover {
+  transform: translateY(-2px) rotate(-0.6deg);
+}
+.squish:active {
+  transform: translateY(1px) scale(0.95) rotate(0deg);
+}
+
+/* Brand mark does a little wiggle when its link is hovered. */
+a:hover .brand-mark,
+button:hover .brand-mark {
+  animation: wiggle 450ms var(--bounce);
+}
+.brand-mark {
+  transition: transform 240ms var(--bounce);
+}
+
+/* The "AI" in the wordmark as a tilted highlighter sticker. */
+.brand-ai {
+  display: inline-block;
+  padding: 0 0.22em;
+  border-radius: 0.35em;
+  background: var(--lime);
+  color: #111110;
+  rotate: -2deg;
+}
+
+/* Keyboard-cap style kbd chips. */
+.kbd-cap {
+  border: 2px solid var(--line-strong);
+  border-bottom-width: 3px;
+  border-radius: 8px;
+  box-shadow: 0 2px 0 var(--line);
+  transition: transform 120ms var(--bounce), box-shadow 120ms ease;
+}
+.kbd-cap:active {
+  transform: translateY(2px);
+  box-shadow: 0 0 0 var(--line);
+}
+
+/* Playful checkboxes. */
+input[type="checkbox"].playful-check {
+  border-radius: 6px;
+  transition: transform 180ms var(--bounce);
+}
+input[type="checkbox"].playful-check:hover {
+  transform: scale(1.18) rotate(-6deg);
+}
+input[type="checkbox"].playful-check:active {
+  transform: scale(0.88);
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -441,5 +660,22 @@ body {
   }
   .marquee-track {
     animation: none !important;
+  }
+  /* No playful jumps either — hover states change colour/shadow only. */
+  .btn:hover,
+  .squish:hover,
+  .paper-card:hover,
+  .category-card:hover,
+  .chip:hover,
+  .field:focus,
+  .floaty,
+  .pop-in,
+  .paper-card,
+  .category-card {
+    transform: none !important;
+    animation: none !important;
+  }
+  .chip {
+    rotate: 0deg;
   }
 }

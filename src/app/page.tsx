@@ -54,7 +54,7 @@ export default async function HomePage() {
           <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_420px] lg:gap-10">
             <div>
               <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-                <span className="label inline-flex items-center gap-2 rounded-full border border-line bg-surface/80 px-3 py-1.5 text-text">
+                <span className="label squish inline-flex -rotate-1 items-center gap-2 rounded-full border-2 border-text/70 bg-surface px-3.5 py-1.5 text-text shadow-[3px_3px_0_var(--signal)]">
                   <span className="relative flex h-2 w-2" aria-hidden="true">
                     <span className="absolute inline-flex h-full w-full rounded-full bg-signal opacity-30" />
                     <span className="relative inline-flex h-2 w-2 rounded-full bg-signal" />
@@ -69,7 +69,8 @@ export default async function HomePage() {
               <h1 className="display-title mt-6 text-[2.55rem] leading-[0.9] tracking-[-0.04em] min-[380px]:text-[2.9rem] sm:text-[5.2rem] sm:leading-[0.88] sm:tracking-[-0.045em] xl:text-[6.6rem]">
                 Use smarter{" "}
                 <br />
-                Build <span className="text-signal">better</span>
+                Build{" "}
+                <span className="text-signal underline decoration-wavy decoration-[0.06em] underline-offset-[0.14em]">better</span>
               </h1>
 
               <p className="mt-7 max-w-xl text-lg leading-relaxed text-muted">
@@ -80,7 +81,7 @@ export default async function HomePage() {
               <form
                 action="/explore"
                 role="search"
-                className="mt-8 flex max-w-2xl items-center gap-2 rounded-lg border border-line-strong bg-surface p-1.5 pl-4 shadow-[var(--shadow-md)] transition focus-within:border-primary"
+                className="mt-8 flex max-w-2xl items-center gap-2 rounded-full border-2 border-text/70 bg-surface p-1.5 pl-5 shadow-[5px_5px_0_var(--line-strong)] transition focus-within:-translate-y-0.5 focus-within:border-primary focus-within:shadow-[5px_5px_0_var(--primary)]"
               >
                 <Search size={18} className="shrink-0 text-muted" aria-hidden="true" />
                 <label htmlFor="hero-search" className="sr-only">
@@ -108,13 +109,16 @@ export default async function HomePage() {
                 </Link>
               </div>
 
-              <dl className="mt-9 grid max-w-2xl grid-cols-3 divide-x divide-line border-y border-line">
+              <dl className="mt-9 grid max-w-2xl grid-cols-3 gap-3">
                 {[
-                  { label: "Verified tools", value: tools.length },
-                  { label: "Categories", value: categories.length },
-                  { label: "Open source", value: openSource },
-                ].map((stat, i) => (
-                  <div key={stat.label} className={i === 0 ? "py-3 pr-4" : "px-4 py-3"}>
+                  { label: "Verified tools", value: tools.length, tilt: "-rotate-1" },
+                  { label: "Categories", value: categories.length, tilt: "rotate-1" },
+                  { label: "Open source", value: openSource, tilt: "-rotate-[0.5deg]" },
+                ].map((stat) => (
+                  <div
+                    key={stat.label}
+                    className={`squish ${stat.tilt} rounded-2xl border-2 border-text/80 bg-surface px-4 py-3 shadow-[4px_4px_0_var(--line-strong)]`}
+                  >
                     <dt className="label text-[0.625rem] text-muted">{stat.label}</dt>
                     <dd className="mt-1 font-display text-3xl font-extrabold tracking-tight text-text">{stat.value}</dd>
                   </div>
@@ -132,12 +136,12 @@ export default async function HomePage() {
 
             {/* Stack preview panel */}
             <div className="relative">
-              <span className="absolute left-3 -top-4 z-10 -rotate-3 rounded-full border-2 border-text/20 bg-signal px-3.5 py-2 font-mono text-[0.625rem] font-bold uppercase tracking-[0.12em] text-ink shadow-[var(--shadow-md)] sm:-left-3">
+              <span className="floaty absolute left-3 -top-4 z-10 rounded-full border-2 border-text bg-signal px-3.5 py-2 font-mono text-[0.625rem] font-bold uppercase tracking-[0.12em] text-ink shadow-[3px_3px_0_var(--text)] sm:-left-3">
                 {tools.length}+ verified
               </span>
               <Link
                 href="/stack-builder?type=saas"
-                className="group block overflow-hidden rounded-xl border border-line bg-surface shadow-[var(--shadow-lg)] transition hover:-translate-y-1 hover:border-line-strong"
+                className="group block overflow-hidden rounded-[20px] border-2 border-line-strong bg-surface shadow-[6px_6px_0_color-mix(in_srgb,var(--primary)_30%,transparent),var(--shadow-lg)] transition hover:-translate-y-1.5 hover:-rotate-1 hover:border-text"
                 aria-label="View the recommended SaaS stack"
               >
                 <div className="h-[3px] bg-primary" aria-hidden="true" />
@@ -181,7 +185,7 @@ export default async function HomePage() {
         </div>
 
         {/* Category ticker */}
-        <div className="marquee relative border-t border-line bg-surface/60 py-3">
+        <div className="marquee relative border-t-2 border-[#171410] bg-[#171410] py-3.5">
           <div className="marquee-track" aria-hidden="true">
             {[0, 1].map((copy) => (
               <div key={copy} className="flex shrink-0 items-center">
@@ -191,8 +195,8 @@ export default async function HomePage() {
                     <span key={`${copy}-${c.slug}`} className="flex items-center gap-2.5 px-5">
                       <span className="h-2 w-2 rounded-full" style={{ background: accent }} />
                       <span className="h-1 w-1 rounded-full" style={{ background: accent2 }} aria-hidden="true" />
-                      <span className="font-display text-sm font-bold uppercase tracking-[0.04em] text-text">{c.name}</span>
-                      <span className="font-mono text-[0.625rem] text-muted">{c.toolCount}</span>
+                      <span className="font-display text-sm font-bold uppercase tracking-[0.04em] text-[#faf6ee]">{c.name}</span>
+                      <span className="font-mono text-[0.625rem] text-[#a79f8d]">{c.toolCount}</span>
                     </span>
                   );
                 })}
@@ -215,11 +219,11 @@ export default async function HomePage() {
                 <li key={c.slug}>
                   <Link
                     href={`/category/${c.slug}`}
-                    className="category-card group relative flex h-full flex-col rounded-lg p-4 sm:p-5"
+                    className="category-card group relative flex h-full flex-col p-5 sm:p-6"
                     style={{ ["--accent" as string]: accent, ["--accent-2" as string]: accent2 }}
                   >
                     <div className="flex items-start justify-between gap-3">
-                      <span className="accent-tile h-11 w-11 rounded-md">
+                      <span className="accent-tile h-12 w-12 shadow-[3px_3px_0_color-mix(in_srgb,var(--accent)_30%,transparent)]">
                         <CategoryIcon name={c.icon} size={19} />
                       </span>
                       <span className="flex items-center gap-2">
@@ -275,10 +279,10 @@ export default async function HomePage() {
                     <li key={s.id}>
                       <Link
                         href={`/stack-builder?type=${s.id}`}
-                        className="group flex h-full items-center gap-3.5 rounded-md border border-line bg-surface-2 px-3.5 py-3.5 transition hover:border-line-strong hover:bg-surface"
+                        className="group flex h-full items-center gap-3.5 rounded-2xl border-2 border-line bg-surface-2 px-3.5 py-3.5 transition hover:-translate-y-0.5 hover:rotate-[0.4deg] hover:border-text hover:bg-surface hover:shadow-[4px_4px_0_var(--line-strong)]"
                       >
                         <span
-                          className="flex h-9 w-9 shrink-0 items-center justify-center rounded border"
+                          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border-2 transition group-hover:-rotate-6"
                           style={{
                             color,
                             background: `color-mix(in srgb, ${color} 10%, var(--surface))`,

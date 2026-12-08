@@ -23,20 +23,20 @@ const FEATURED = ["/stack-builder", "/workflows", "/compare", "/cost", "/migrate
 export function SiteFooter({ categories }: { categories: FooterCategory[] }) {
   const features = FEATURED.map((href) => FEATURES.find((f) => f.href === href)).filter((f) => f !== undefined);
   return (
-    <footer className="relative border-t border-line bg-surface-2">
-      <div className="absolute inset-x-0 top-0 h-[3px] bg-primary" aria-hidden="true" />
-      <div className="mx-auto max-w-[1440px] px-4 pt-14 sm:px-8 xl:px-12">
-        <div className="flex flex-col gap-8 border-b border-line pb-12 lg:flex-row lg:items-end lg:justify-between">
-          <p className="display-title max-w-4xl text-[2.6rem] leading-[0.9] sm:text-6xl lg:text-[5.2rem]">
+    <footer className="relative border-t-2 border-[#171410] bg-[#171410] text-[#ece5d3]">
+      <div className="spectrum-line absolute inset-x-0 top-0" aria-hidden="true" />
+      <div className="mx-auto max-w-[1440px] px-4 pt-16 sm:px-8 xl:px-12">
+        <div className="flex flex-col gap-8 border-b border-[#faf6ee]/15 pb-12 lg:flex-row lg:items-end lg:justify-between">
+          <p className="display-title max-w-4xl text-[2.6rem] leading-[0.9] text-[#faf6ee] sm:text-6xl lg:text-[5.2rem]">
             Use smarter
             <br />
-            <span className="text-outline">Build better</span>
+            <span className="text-outline-light">Build better</span>
           </p>
           <div className="flex shrink-0 flex-col items-start gap-4 lg:items-end">
-            <p className="max-w-xs text-sm leading-relaxed text-muted lg:text-right">
+            <p className="max-w-xs text-sm leading-relaxed text-[#b3ab97] lg:text-right">
               A verified index of {categories.length} categories, every tool checked against its official source.
             </p>
-            <Link href="/explore" className="btn btn-primary">
+            <Link href="/explore" className="btn btn-lime">
               Start exploring <ArrowUpRight size={15} aria-hidden="true" />
             </Link>
           </div>
@@ -47,10 +47,10 @@ export function SiteFooter({ categories }: { categories: FooterCategory[] }) {
             <Link href="/" aria-label="Developer AI Stack home">
               <BrandLockup size={40} nameClassName="text-xl" />
             </Link>
-            <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted">
+            <p className="mt-4 max-w-sm text-sm leading-relaxed text-[#b3ab97]">
               A verified index of developer tools, open-source projects, AI models and MCP servers — with the evidence to choose between them.
             </p>
-            <p className="label mt-6 text-[0.625rem] text-muted">Discover → Compare → Build → Ship → Maintain</p>
+            <p className="label mt-6 text-[0.625rem] text-[#8f8774]">Discover → Compare → Build → Ship → Maintain</p>
           </div>
           <FooterCol title="Discover" links={DISCOVER} />
           <FooterCol
@@ -61,14 +61,21 @@ export function SiteFooter({ categories }: { categories: FooterCategory[] }) {
             ]}
           />
           <div className="lg:col-span-2">
-            <p className="label text-muted">Categories</p>
+            <p className="label text-[#8f8774]">Categories</p>
             <ul className="mt-4 grid grid-cols-2 gap-x-6 gap-y-2.5">
               {categories.map((c) => {
                 const { accent } = categoryPalette(c.slug, "#94a3b8");
                 return (
                   <li key={c.slug}>
-                    <Link href={`/category/${c.slug}`} className="flex items-center gap-2 text-sm text-muted hover:text-text">
-                      <span className="h-1.5 w-1.5 shrink-0 rounded-full" style={{ background: accent }} aria-hidden="true" />
+                    <Link
+                      href={`/category/${c.slug}`}
+                      className="group flex items-center gap-2 text-sm text-[#b3ab97] transition hover:-translate-y-0.5 hover:text-[#faf6ee]"
+                    >
+                      <span
+                        className="h-2 w-2 shrink-0 rounded-full transition group-hover:scale-150"
+                        style={{ background: accent }}
+                        aria-hidden="true"
+                      />
                       {c.name}
                     </Link>
                   </li>
@@ -78,10 +85,10 @@ export function SiteFooter({ categories }: { categories: FooterCategory[] }) {
           </div>
         </div>
       </div>
-      <div className="border-t border-line">
-        <div className="mx-auto flex max-w-[1440px] flex-col gap-2 px-4 py-6 text-xs text-muted sm:flex-row sm:items-center sm:justify-between sm:px-8 xl:px-12">
+      <div className="border-t border-[#faf6ee]/15">
+        <div className="mx-auto flex max-w-[1440px] flex-col gap-2 px-4 py-6 text-xs text-[#8f8774] sm:flex-row sm:items-center sm:justify-between sm:px-8 xl:px-12">
           <p>© Developer AI Stack. Product names and trademarks belong to their respective owners.</p>
-          <Link href="/trust" className="label text-[0.625rem] hover:text-text">
+          <Link href="/trust" className="label text-[0.625rem] transition hover:text-[#faf6ee]">
             Links verified against official sources
           </Link>
         </div>
@@ -94,11 +101,14 @@ export function SiteFooter({ categories }: { categories: FooterCategory[] }) {
 function FooterCol({ title, links }: { title: string; links: { href: string; label: string }[] }) {
   return (
     <div>
-      <p className="label text-muted">{title}</p>
+      <p className="label text-[#8f8774]">{title}</p>
       <ul className="mt-4 space-y-2.5">
         {links.map((l) => (
           <li key={l.href}>
-            <Link href={l.href} className="text-sm text-muted hover:text-text">
+            <Link
+              href={l.href}
+              className="inline-block text-sm text-[#b3ab97] underline-offset-4 transition decoration-wavy decoration-primary hover:-translate-y-0.5 hover:text-[#faf6ee] hover:underline"
+            >
               {l.label}
             </Link>
           </li>

@@ -35,7 +35,7 @@ export function PageHero({
 }) {
   return (
     <section
-      className={cn("relative overflow-hidden border-b border-line", className)}
+      className={cn("hero-accent-wash relative overflow-hidden border-b-2 border-line", className)}
       style={{ ["--accent" as string]: accent } as CSSProperties}
     >
       <div className="relative mx-auto max-w-[1440px] px-4 pb-11 pt-10 sm:px-8 xl:px-12">
@@ -59,7 +59,7 @@ export function PageHero({
 
         <div className={cn("flex flex-col gap-5 sm:flex-row sm:items-start sm:gap-6", crumbs.length ? "mt-7" : "mt-2")}>
           {icon ? (
-            <span className="accent-tile h-14 w-14 shrink-0 rounded-lg" aria-hidden="true">
+            <span className="accent-tile h-14 w-14 shrink-0 rounded-2xl shadow-[3px_3px_0_color-mix(in_srgb,var(--accent)_35%,transparent)]" aria-hidden="true">
               {icon}
             </span>
           ) : null}
@@ -79,7 +79,7 @@ export function PageHero({
                 </>
               ) : null}
             </h1>
-            <span className="category-rule mt-5 block h-1 w-28" aria-hidden="true" />
+            <span className="category-rule mt-5 block h-1.5 w-32 -rotate-1 rounded-full" aria-hidden="true" />
             {intro ? <p className="mt-4 max-w-3xl text-lg leading-relaxed text-muted">{intro}</p> : null}
           </div>
         </div>
@@ -87,7 +87,7 @@ export function PageHero({
         {stats.length ? (
           <dl className="mt-7 flex flex-wrap gap-2.5">
             {stats.map((s) => (
-              <div key={s.label} className="flex items-baseline gap-2 rounded-md border border-line bg-surface px-3.5 py-2">
+              <div key={s.label} className="squish flex items-baseline gap-2 rounded-full border-2 border-line bg-surface px-4 py-2 shadow-[3px_3px_0_var(--line)]">
                 <span className="h-1.5 w-1.5 shrink-0 rounded-full" style={{ background: accent }} aria-hidden="true" />
                 <dt className="label text-[0.625rem] text-muted">{s.label}</dt>
                 <dd className="font-display text-base font-bold text-text">{s.value}</dd>
