@@ -290,16 +290,18 @@ export default async function HomePage() {
                     style={{ ["--accent" as string]: accent, ["--accent-2" as string]: accent2 }}
                   >
                     <div className="flex items-center justify-between gap-3 border-b-2 border-text bg-surface px-4 py-3">
-                      <span className="category-tile h-9 w-9">
-                        <CategoryIcon name={c.icon} size={17} />
-                      </span>
-                      <span className="flex items-center gap-2.5">
+                      <div className="flex min-w-0 items-center gap-3">
+                        <span className="category-tile h-9 w-9">
+                          <CategoryIcon name={c.icon} size={17} />
+                        </span>
+                        <h3 className="truncate font-display text-lg font-bold leading-tight tracking-tight text-text">{c.name}</h3>
+                      </div>
+                      <span className="flex shrink-0 items-center gap-2.5">
                         <span className="h-2 w-2 rotate-45" style={{ background: accent2 }} aria-hidden="true" />
                         <span className="category-index text-2xl leading-none">{String(index + 1).padStart(2, "0")}</span>
                       </span>
                     </div>
                     <div className="flex flex-1 flex-col p-5">
-                      <h3 className="font-display text-xl font-bold leading-tight tracking-tight text-text">{c.name}</h3>
                       {c.description ? (
                         <p className="mt-2 text-[0.8125rem] leading-relaxed text-[color-mix(in_srgb,var(--text)_78%,var(--accent))]">
                           {c.description}
