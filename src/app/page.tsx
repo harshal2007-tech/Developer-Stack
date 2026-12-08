@@ -78,13 +78,13 @@ export default async function HomePage() {
                 </span>
               </div>
 
-              <Box3D className="mt-7 block w-full overflow-visible px-6 pb-8 pt-8 sm:px-10">
-                <h1 className="display-title text-[3.6rem] leading-[0.98] tracking-[-0.02em] min-[380px]:text-[3.8rem] sm:text-[6.2rem] sm:leading-[0.94] xl:text-[8.2rem]">
+              <Box3D className="mt-7 block w-full p-0 overflow-visible">
+                <h1 className="display-title text-[3.1rem] leading-[0.98] tracking-[-0.02em] min-[380px]:text-[3.5rem] sm:text-[5.6rem] sm:leading-[0.94] xl:text-[7rem]">
                   Use smarter{" "}
                   <br />
                   Build{" "}
                   <span className="relative inline-block">
-                    <span className="text-primary">better</span>
+                    <span className="text-primary">better</span>.
                   </span>
                 </h1>
               </Box3D>
