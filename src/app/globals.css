@@ -376,7 +376,7 @@ body {
     transform: rotateX(9deg) rotateY(-12deg);
     transform-origin: 50% 100%;
     transition: transform 700ms var(--bounce), box-shadow 320ms ease;
-    background: var(--surface);
+    background: #ffffff;
     border: 2px solid var(--text);
     border-radius: 8px;
     overflow: hidden;
