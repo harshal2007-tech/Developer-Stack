@@ -96,7 +96,7 @@ export function CommandPalette() {
         type="button"
         onClick={() => setOpen(true)}
         onMouseEnter={() => void loadIndex().catch(() => undefined)}
-        className="squish hidden h-9 w-44 items-center gap-2 rounded-lg border border-line bg-surface px-3.5 text-left text-sm text-muted hover:border-line-strong 2xl:flex"
+        className="squish hidden h-9 w-44 items-center gap-2 rounded-full border-2 border-line-strong bg-surface px-3.5 text-left text-sm text-muted shadow-[2px_2px_0_var(--line)] hover:border-text 2xl:flex"
         aria-haspopup="dialog"
         aria-label="Search tools and pages"
         data-testid="palette-trigger"
@@ -273,7 +273,7 @@ function PaletteDialog({ onClose }: { onClose: () => void }) {
         role="dialog"
         aria-modal="true"
         aria-label="Search tools, categories and features"
-        className="panel pop-in w-full max-w-2xl overflow-hidden"
+        className="panel pop-in w-full max-w-2xl overflow-hidden shadow-[6px_6px_0_rgb(17_17_16/0.85)]"
         onMouseDown={(e) => e.stopPropagation()}
         data-testid="command-palette"
       >
@@ -362,12 +362,12 @@ function PaletteRow({
         onMouseMove={onHover}
         onClick={onChoose}
         className={cn(
-          "flex cursor-pointer items-center gap-3 rounded-2xl px-3 py-2.5 transition",
-          active ? "translate-x-1 bg-surface-2" : "",
+          "flex cursor-pointer items-center gap-3 rounded-md px-3 py-2.5 transition",
+          active ? "translate-x-1 bg-surface-2 shadow-[3px_3px_0_var(--line)]" : "",
         )}
         data-testid="palette-option"
       >
-        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-line bg-surface text-text">
+        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md border-2 border-line bg-surface text-text">
           {item.icon}
         </span>
         <span className="min-w-0 flex-1">

@@ -2,39 +2,41 @@
 
 /*
  * Design system — the deep module for all UI. Small interface
- * (.btn / .chip / .panel / .field / .paper-card / .category-card / .squish),
- * implementation hidden here; components must not invent one-off styles.
+ * (.btn / .chip / .panel / .field / .paper-card / .squish), implementation
+ * hidden here; components must not invent one-off button/card styles.
  * Full spec: DESIGN.md at the repo root.
  *
- * "Tool atlas", light only. A warm paper ground, deep navy structure,
- * burnt-orange and teal signal colours, and one display face. Cards are
- * crisp data sheets with a thin colour band — not stickers: 1px borders,
- * small radii, soft depth, flat rows. The fun lives in the palette, the
- * oversized type and the stack diagram, never in the information.
+ * Editorial signal system, light only. Warm paper, oversized display type,
+ * one solid category rule, and deepened pairs adapted from Sanzo Wada's
+ * combinations (via colors.elwyn.co). Every category carries a primary and
+ * companion tone so a colour always means one layer. Playful, but governed:
+ * ink borders, hard offset shadows, springy presses, rotations ≤ 1° except
+ * deliberate stickers. A slow spectrum rule is reserved for Dashboard,
+ * Stack Architect and category pages.
  */
 :root {
-  --ink: #f7f6f2;
-  --surface: #ffffff;
-  --surface-2: #f1efe9;
-  --line: #e5e2d9;
-  --line-strong: #c9c4b6;
-  --text: #111d2b;
-  --muted: #5c6673;
-  --paper: #ffffff;
-  --paper-ink: #111d2b;
-  --paper-muted: #5c6673;
-  --paper-line: #eae6dd;
+  --ink: #f6efdf;
+  --surface: #fffdf6;
+  --surface-2: #f2e9d5;
+  --line: #e1d7c0;
+  --line-strong: #b7ab90;
+  --text: #14110d;
+  --muted: #5e594d;
+  --paper: #fffdf6;
+  --paper-ink: #14110d;
+  --paper-muted: #5e594d;
+  --paper-line: #ebe2ce;
+  /* English Red #d96629 / Red Orange #dd4027, deepened for AA text contrast. */
   --primary: #c2410c;
   --terminal: #c2410c;
-  --signal: #0f766e;
+  /* Diamine Green #1a7444, lifted slightly for small text on paper. */
+  --signal: #1f7a45;
   --amber: #a16207;
-  --coral: #be123c;
+  --coral: #c2255c;
   --sky: #1d4ed8;
-  --violet: #5b21b6;
-  --cta: #12354e;
-  --cta-ink: #ffffff;
-  --dark: #0d2233;
-  --dark-2: #0a1b29;
+  --violet: #6d28d9;
+  --cta: #14110d;
+  --cta-ink: #fffdf6;
   --ring: #c2410c;
   --ok: #047857;
   --warn: #92400e;
@@ -42,27 +44,31 @@
   --info: #0369a1;
   --accent: var(--primary);
   --accent-2: var(--signal);
-  /* Fresh accents for fills, tags and the stack diagram. Text stays ink/navy. */
-  --lime: #e4f38a;
-  --pop-pink: #f7a8b8;
-  --pop-orange: #f2764a;
-  --pop-violet: #8f83e8;
-  --pop-sky: #8cc9ef;
-  --pop-teal: #2aa39a;
-  --pop-yellow: #f6cf6b;
+  /* Saturated "risograph" inks. Fills and shapes only — text stays ink. */
+  --lime: #d9ff43;
+  --pop-pink: #ff7a9c;
+  --pop-orange: #ff6b35;
+  --pop-violet: #7b5cff;
+  --pop-sky: #59c9f5;
+  --pop-teal: #00a58c;
+  --pop-yellow: #ffd23f;
   --spectrum: linear-gradient(
     90deg,
-    #c2410c 0%,
-    #f2764a 20%,
-    #f6cf6b 38%,
-    #8cc9ef 60%,
-    #0f766e 82%,
-    #c2410c 100%
+    #ffb347 0%,
+    #ff7a9c 18%,
+    #ffe14d 36%,
+    #71dca0 54%,
+    #59c9f5 72%,
+    #a58bff 88%,
+    #ffb347 100%
   );
-  --shadow-sm: 0 1px 2px rgb(17 29 43 / 0.05), 0 2px 6px rgb(17 29 43 / 0.04);
-  --shadow-md: 0 4px 12px rgb(17 29 43 / 0.06), 0 16px 40px rgb(17 29 43 / 0.08);
-  --shadow-lg: 0 10px 28px rgb(17 29 43 / 0.09), 0 28px 64px rgb(17 29 43 / 0.12);
-  --bounce: cubic-bezier(0.22, 1, 0.36, 1);
+  --shadow-sm: 0 1px 2px rgb(20 17 13 / 0.05), 0 1px 3px rgb(20 17 13 / 0.05);
+  --shadow-md: 0 4px 12px rgb(20 17 13 / 0.06), 0 14px 34px rgb(20 17 13 / 0.08);
+  --shadow-lg: 0 8px 24px rgb(20 17 13 / 0.08), 0 24px 64px rgb(20 17 13 / 0.1);
+  /* Playful motion + sticker shadows: springy overshoot, hard offset ink. */
+  --bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --pop-sm: 2px 2px 0 rgb(20 17 13 / 0.9);
+  --pop-md: 4px 4px 0 rgb(20 17 13 / 0.9);
   color-scheme: light;
 }
 
@@ -87,8 +93,6 @@
   --color-violet: var(--violet);
   --color-cta: var(--cta);
   --color-cta-ink: var(--cta-ink);
-  --color-dark: var(--dark);
-  --color-dark-2: var(--dark-2);
   --color-ok: var(--ok);
   --color-warn: var(--warn);
   --color-bad: var(--bad);
@@ -102,38 +106,41 @@
   --color-pop-yellow: var(--pop-yellow);
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-bricolage), var(--font-inter), ui-sans-serif, sans-serif;
+  --font-poster: var(--font-anton), var(--font-bricolage), ui-sans-serif, sans-serif;
+  --font-serif: var(--font-instrument), ui-serif, Georgia, serif;
   --font-mono: var(--font-jetbrains), ui-monospace, monospace;
 }
 
 html {
-  scroll-behavior: smooth;
+  background: var(--ink);
+  color: var(--text);
+  scroll-padding-top: 92px;
 }
 
 body {
-  background: var(--ink);
-  color: var(--text);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
 
 ::selection {
-  background: color-mix(in srgb, var(--primary) 22%, var(--lime));
-  color: #111d2b;
+  background: var(--lime);
+  color: #111110;
 }
 
 :focus-visible {
-  outline: 2px solid var(--ring);
-  outline-offset: 2px;
-  border-radius: 4px;
+  outline: 3px solid var(--ring);
+  outline-offset: 3px;
+  border-radius: 6px;
 }
 
+/* Chunky rounded scrollbar to match the squishy surfaces. */
 ::-webkit-scrollbar {
-  width: 11px;
-  height: 11px;
+  width: 12px;
+  height: 12px;
 }
 ::-webkit-scrollbar-thumb {
-  background: var(--line-strong);
+  background: color-mix(in srgb, var(--primary) 55%, var(--line-strong));
   border: 3px solid var(--ink);
   border-radius: 999px;
 }
@@ -141,50 +148,106 @@ body {
   background: transparent;
 }
 
+/* For inputs whose container shows focus instead (e.g. the command palette). */
 .focus-inset:focus-visible {
   outline: none;
 }
 
 @layer components {
-  /* Mono uppercase label used for eyebrows, chips and metadata. */
+  /* Mono uppercase label used for eyebrows, chips and buttons. */
   .label {
     font-family: var(--font-mono);
     text-transform: uppercase;
-    letter-spacing: 0.12em;
+    letter-spacing: 0.14em;
     font-size: 0.6875rem;
-    font-weight: 600;
   }
 
-  /* Display titles: one face, sentence case, tight leading. */
+  /* Poster section titles: condensed, uppercase, printed. */
   .display-title {
-    font-family: var(--font-display);
-    font-weight: 700;
-    line-height: 0.95;
-    letter-spacing: -0.035em;
+    font-family: var(--font-poster);
+    text-transform: uppercase;
+    font-weight: 400;
+    line-height: 0.88;
+    letter-spacing: 0.005em;
     text-wrap: balance;
   }
 
-  /* Primary, secondary and quiet buttons. Flat, crisp, one step of lift. */
+  /* One word per headline drops into an italic serif. The contrast between
+     the geometric display face and the literary italic is the signature. */
+  .serif-accent {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+    text-transform: lowercase;
+    letter-spacing: -0.02em;
+  }
+
+  /* Lime highlighter swipe behind a word. */
+  .marker-swipe {
+    background-image: linear-gradient(
+      transparent 58%,
+      color-mix(in srgb, var(--lime) 88%, transparent) 58%,
+      color-mix(in srgb, var(--lime) 88%, transparent) 94%,
+      transparent 94%
+    );
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
+
+  /* Riso sticker: hard ink border, offset colour shadow, slight tilt. */
+  .sticker {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    border: 2px solid var(--text);
+    border-radius: 4px;
+    background: var(--surface);
+    box-shadow: 3px 3px 0 color-mix(in srgb, var(--pop-orange) 72%, var(--text));
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  /* Lime sticker button — reserved for the dark footer CTA. */
+  .btn-lime {
+    background: var(--lime);
+    color: #171410;
+    border: 2px solid #171410;
+    box-shadow: 4px 4px 0 var(--primary);
+  }
+  .btn-lime:hover:not(:disabled) {
+    box-shadow: 6px 6px 0 var(--primary);
+  }
+  .btn-lime:active:not(:disabled) {
+    box-shadow: 1px 1px 0 var(--primary);
+  }
+
+  /* Squishy sticker buttons: pill, chunky border, hard offset shadow that
+     grows on hover and collapses when pressed. */
   .btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 0.45rem;
+    gap: 0.5rem;
     height: 2.75rem;
     padding: 0 1.1rem;
-    border-radius: 10px;
-    font-family: var(--font-sans);
-    font-size: 0.875rem;
-    font-weight: 600;
-    letter-spacing: -0.005em;
+    border-radius: 6px;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: transform 200ms var(--bounce), box-shadow 180ms ease, background 150ms ease, border-color 150ms ease, color 150ms ease;
     white-space: nowrap;
-    transition: transform 160ms var(--bounce), box-shadow 160ms ease, background-color 150ms ease, border-color 150ms ease, color 150ms ease;
   }
   .btn:hover:not(:disabled) {
-    transform: translateY(-1px);
+    transform: translateY(-2px) rotate(-0.4deg);
   }
   .btn:active:not(:disabled) {
-    transform: translateY(0) scale(0.99);
+    transform: translateY(1px) scale(0.96) rotate(0deg);
   }
   .btn:disabled {
     opacity: 0.55;
@@ -193,232 +256,262 @@ body {
   .btn-primary {
     background: var(--cta);
     color: var(--cta-ink);
-    border: 1px solid color-mix(in srgb, var(--cta) 88%, #000);
-    box-shadow: var(--shadow-sm);
+    border: 2px solid var(--text);
+    box-shadow: 3px 3px 0 var(--primary);
   }
   .btn-primary:hover:not(:disabled) {
-    background: color-mix(in srgb, var(--cta) 88%, #000);
-    box-shadow: var(--shadow-md);
+    background: color-mix(in srgb, var(--cta) 86%, var(--text));
+    box-shadow: 5px 5px 0 var(--primary);
+  }
+  .btn-primary:active:not(:disabled) {
+    box-shadow: 1px 1px 0 var(--primary);
   }
   .btn-outline {
-    border: 1px solid var(--line-strong);
+    border: 2px solid var(--text);
     color: var(--text);
     background: var(--surface);
-    box-shadow: var(--shadow-sm);
+    box-shadow: 3px 3px 0 var(--text);
   }
   .btn-outline:hover:not(:disabled) {
-    border-color: var(--text);
-    background: var(--surface);
+    background: var(--pop-yellow);
+    box-shadow: 5px 5px 0 var(--text);
+  }
+  .btn-outline:active:not(:disabled) {
+    box-shadow: 1px 1px 0 var(--text);
   }
   .btn-ghost {
-    border: 1px solid var(--line);
+    border: 2px solid var(--line-strong);
     color: var(--text);
     background: var(--surface);
   }
   .btn-ghost:hover:not(:disabled) {
-    border-color: var(--line-strong);
     background: var(--surface-2);
+    border-color: var(--text);
+    box-shadow: 3px 3px 0 var(--line);
   }
   .btn-danger {
-    border: 1px solid color-mix(in srgb, var(--coral) 45%, var(--line));
+    border: 2px solid var(--coral);
     color: var(--coral);
     background: var(--surface);
   }
   .btn-danger:hover:not(:disabled) {
-    background: color-mix(in srgb, var(--coral) 7%, var(--surface));
-  }
-  /* High-contrast CTA reserved for the dark footer. */
-  .btn-lime {
-    background: var(--lime);
-    color: #14210f;
-    border: 1px solid color-mix(in srgb, var(--lime) 72%, #000);
-    box-shadow: none;
-  }
-  .btn-lime:hover:not(:disabled) {
-    background: color-mix(in srgb, var(--lime) 88%, #fff);
+    background: color-mix(in srgb, var(--coral) 10%, var(--surface));
+    box-shadow: 4px 4px 0 color-mix(in srgb, var(--coral) 45%, transparent);
   }
 
-  /* A slow, thin spectrum rule. Reserved for Dashboard, Stack Builder and
-     category pages; everywhere else uses a single accent. */
+  /* The moving page rule. Reserved for Dashboard, Stack Architect and
+     category pages; everywhere else uses a single category accent. */
   .spectrum-line {
-    height: 2px;
+    height: 3px;
     width: 100%;
     background-image: var(--spectrum);
     background-size: 220% 100%;
     background-position: 0% 50%;
-    animation: spectrum-drift 24s linear infinite;
+    animation: spectrum-drift 18s linear infinite;
   }
 
   /* One solid category rule. No split colours, no gradient. */
   .category-rule {
-    height: 3px;
+    height: 5px;
     width: 100%;
     background: var(--accent);
+    border-top: 1.5px solid var(--text);
+    border-bottom: 1.5px solid var(--text);
   }
 
-  /* Tool cards: a white data sheet with a thin category band on top. */
+  /* Hazard tape: the one piece of construction-site print in the system.
+     Used as a short rule above key bands, never behind text. */
+  .hazard-rule {
+    height: 10px;
+    width: 100%;
+    border-block: 1.5px solid var(--text);
+    background: repeating-linear-gradient(
+      -45deg,
+      var(--text) 0 9px,
+      var(--pop-yellow) 9px 18px
+    );
+  }
+
+  /* Tool cards: a HackLoop-style printed sheet. Solid category header band,
+     hard ink border, chunky offset shadow, and a colour strip at the base. */
   .paper-card {
     position: relative;
-    display: flex;
-    flex-direction: column;
     background: var(--paper);
     color: var(--paper-ink);
-    border: 1px solid var(--paper-line);
-    border-radius: 14px;
-    box-shadow: var(--shadow-sm);
-    transition: transform 200ms var(--bounce), box-shadow 200ms ease, border-color 200ms ease;
+    border: 2px solid var(--text);
+    border-radius: 6px;
+    box-shadow: 5px 5px 0 var(--text);
+    transition: transform 220ms var(--bounce), box-shadow 200ms ease;
+    animation: pop-in 420ms var(--bounce);
+  }
+  .paper-card::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 5px;
+    background: var(--accent, var(--line-strong));
+    pointer-events: none;
   }
   .paper-card:hover {
-    transform: translateY(-3px);
-    border-color: color-mix(in srgb, var(--accent, var(--line-strong)) 34%, var(--paper-line));
-    box-shadow: var(--shadow-md);
+    transform: translateY(-5px) rotate(-0.4deg);
+    box-shadow: 8px 8px 0 color-mix(in srgb, var(--accent, var(--primary)) 55%, var(--text));
   }
-  .paper-card:focus-within {
-    border-color: color-mix(in srgb, var(--accent, var(--line-strong)) 48%, var(--paper-line));
+  .paper-card:hover .logo-tile,
+  .paper-card:hover .tool-card-logo {
+    animation: wiggle 450ms var(--bounce);
   }
 
-  /* Homepage category tile: white sheet, colour band, tinted icon chip. */
+  /* Homepage category tile: a solid ink-edged colour block with a cream
+     index chip, in the HackLoop card tradition. */
   .category-card {
     position: relative;
     overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    background: var(--surface);
-    box-shadow: var(--shadow-sm);
-    transition: transform 200ms var(--bounce), box-shadow 200ms ease, border-color 200ms ease;
-  }
-  .category-card::before {
-    content: "";
-    position: absolute;
-    inset: 0 0 auto;
-    height: 3px;
-    background: var(--accent);
+    border: 2px solid var(--text);
+    border-radius: 6px;
+    background: color-mix(in srgb, var(--accent) 90%, #14110d);
+    color: var(--surface);
+    box-shadow: 6px 6px 0 var(--text);
+    transition: transform 220ms var(--bounce), box-shadow 200ms ease, filter 200ms ease;
+    animation: pop-in 420ms var(--bounce);
   }
   .category-card:hover {
-    transform: translateY(-3px);
-    border-color: color-mix(in srgb, var(--accent) 38%, var(--line));
-    box-shadow: var(--shadow-md);
+    transform: translateY(-4px) rotate(0.5deg);
+    box-shadow: 9px 9px 0 var(--text);
+    filter: saturate(1.12) brightness(1.04);
   }
   .category-card:active {
-    transform: translateY(-1px);
+    transform: translateY(0) scale(0.98);
+  }
+  .category-card .category-tile {
+    background: var(--surface);
+    color: color-mix(in srgb, var(--accent) 80%, #14110d);
+    border-color: var(--text);
+  }
+  .category-card:hover .accent-tile,
+  .category-card:hover .category-tile {
+    animation: wiggle 450ms var(--bounce);
   }
 
-  /* Solid category icon chip. */
+  /* Category icon chip. */
   .category-tile {
     display: flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
-    border-radius: 10px;
-    color: #fff;
+    border-radius: 4px;
+    color: var(--surface);
     background: var(--accent);
-    border: 1px solid color-mix(in srgb, var(--accent) 70%, #000);
+    border: 2px solid var(--text);
+    box-shadow: 3px 3px 0 color-mix(in srgb, var(--text) 80%, transparent);
+    transition: transform 240ms var(--bounce);
   }
 
-  /* Quiet index numeral on category tiles. */
+  /* Outlined numeral on category tiles. */
   .category-index {
-    font-family: var(--font-mono);
-    font-weight: 500;
-    letter-spacing: 0.04em;
-    color: color-mix(in srgb, var(--accent) 42%, var(--muted));
+    font-family: var(--font-poster);
+    font-weight: 400;
+    color: transparent;
+    -webkit-text-stroke: 1.5px color-mix(in srgb, var(--surface) 65%, transparent);
   }
 
   /* Logo tile. The monogram is a darkened mix of the tool accent so light
-     brand colours stay readable on white. */
+     brand colours stay readable on paper. */
   .logo-tile {
-    background: color-mix(in srgb, var(--logo-accent, var(--accent)) 7%, var(--surface-2));
-    border-color: color-mix(in srgb, var(--logo-accent, var(--accent)) 24%, var(--line));
+    background: color-mix(in srgb, var(--logo-accent, var(--accent)) 10%, var(--surface-2));
+    border-color: color-mix(in srgb, var(--logo-accent, var(--accent)) 34%, var(--line));
   }
   .logo-monogram {
-    color: color-mix(in srgb, var(--logo-accent, var(--accent)) 46%, #111d2b);
+    color: color-mix(in srgb, var(--logo-accent, var(--accent)) 40%, #111110);
   }
 
-  /* Icon tile tinted with the surrounding --accent. */
+  /* Icon tile tinted with the surrounding --accent. Squircle + chunky border. */
   .accent-tile {
     display: flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
-    border-radius: 10px;
-    color: color-mix(in srgb, var(--accent) 62%, #111d2b);
-    background: color-mix(in srgb, var(--accent) 8%, var(--paper));
-    border: 1px solid color-mix(in srgb, var(--accent) 22%, var(--line));
+    border-radius: 4px;
+    color: color-mix(in srgb, var(--accent) 58%, #111110);
+    background: color-mix(in srgb, var(--accent) 12%, var(--paper));
+    border: 2px solid color-mix(in srgb, var(--accent) 38%, var(--text));
+    transition: transform 240ms var(--bounce);
   }
   .accent-text {
-    color: color-mix(in srgb, var(--accent, var(--terminal)) 64%, #111d2b);
+    color: color-mix(in srgb, var(--accent, var(--terminal)) 58%, #111110);
   }
 
-  /* Category band at the top of every tool card. */
+  /* Category header block on every tool card: a solid colour cover with cream
+     type, exactly one band of colour per card. */
   .tool-card-head {
-    background: color-mix(in srgb, var(--accent) 5%, var(--paper));
-    color: var(--text);
-    border-top: 3px solid var(--accent);
-    border-bottom: 1px solid color-mix(in srgb, var(--accent) 16%, var(--line));
+    background: color-mix(in srgb, var(--accent) 88%, #14110d);
+    color: #fffdf6;
+    border-bottom: 2px solid var(--text);
   }
   .tool-card-head .tool-card-logo {
-    background: var(--surface);
-    border-color: color-mix(in srgb, var(--accent) 22%, var(--line));
+    background: #fffdf6;
+    border-color: var(--text);
   }
   .tool-card-head .tool-card-kicker {
-    color: color-mix(in srgb, var(--accent) 56%, var(--muted));
+    color: #fffdf6;
   }
   .tool-card-head .tool-card-title {
-    color: var(--text);
+    color: #fffdf6;
   }
 
-  /* Explore segment cards: quiet white rows with a tone accent when active. */
+  /* Explore segment cards: tinted by their own colour, pressed state gets a
+     solid offset shadow in the same hue. */
   .segment-card {
-    border-color: var(--line);
+    border-color: var(--text);
     background: var(--surface);
-    box-shadow: var(--shadow-sm);
+    box-shadow: 4px 4px 0 color-mix(in srgb, var(--tone, var(--line-strong)) 62%, var(--text));
   }
   .segment-card:hover {
-    border-color: color-mix(in srgb, var(--tone, var(--line-strong)) 44%, var(--line));
+    border-color: var(--text);
+    box-shadow: 6px 6px 0 color-mix(in srgb, var(--tone, var(--line-strong)) 72%, var(--text));
   }
   .segment-card[aria-pressed="true"] {
-    border-color: color-mix(in srgb, var(--tone, var(--line-strong)) 56%, var(--line));
-    background: color-mix(in srgb, var(--tone, var(--line-strong)) 6%, var(--surface));
-    box-shadow: inset 0 3px 0 var(--tone, var(--line-strong));
+    border-color: var(--text);
+    background: color-mix(in srgb, var(--tone, var(--line-strong)) 14%, var(--surface));
+    box-shadow: 4px 4px 0 var(--tone, var(--text));
   }
   .segment-icon {
-    color: color-mix(in srgb, var(--tone, var(--muted)) 70%, var(--text));
-    background: color-mix(in srgb, var(--tone, var(--line-strong)) 9%, var(--surface));
-    border-color: color-mix(in srgb, var(--tone, var(--line-strong)) 26%, var(--line));
+    color: color-mix(in srgb, var(--tone, var(--muted)) 74%, var(--text));
+    background: color-mix(in srgb, var(--tone, var(--line-strong)) 15%, var(--surface));
+    border-color: color-mix(in srgb, var(--tone, var(--line-strong)) 42%, var(--line));
   }
   .segment-count {
-    color: color-mix(in srgb, var(--tone, var(--muted)) 66%, var(--text));
+    color: color-mix(in srgb, var(--tone, var(--muted)) 72%, var(--text));
   }
 
   .panel {
     background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    box-shadow: var(--shadow-sm);
+    border: 2px solid var(--text);
+    border-radius: 6px;
+    box-shadow: 6px 6px 0 var(--text);
   }
 
   .field {
     width: 100%;
     height: 2.75rem;
     padding: 0 0.875rem;
-    border-radius: 10px;
+    border-radius: 4px;
     background: var(--surface);
-    border: 1px solid var(--line-strong);
+    border: 2px solid var(--line-strong);
     color: var(--text);
     font-size: 0.9375rem;
-    transition: border-color 160ms ease, box-shadow 160ms ease;
+    transition: border-color 160ms ease, box-shadow 180ms var(--bounce), transform 160ms var(--bounce);
   }
   .field::placeholder {
     color: var(--muted);
   }
   .field:hover {
-    border-color: color-mix(in srgb, var(--line-strong) 70%, var(--text));
+    border-color: var(--text);
   }
   .field:focus {
     outline: none;
-    border-color: var(--primary);
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 14%, transparent);
+    border-color: var(--text);
+    box-shadow: 3px 3px 0 var(--primary), 0 0 0 3px color-mix(in srgb, var(--primary) 14%, transparent);
+    transform: translateY(-1px);
   }
   textarea.field {
     height: auto;
@@ -426,20 +519,28 @@ body {
     line-height: 1.5;
   }
 
-  /* Metadata pill (pricing, licence, archived…). */
+  /* Small status tag (pricing, license, archived…). Riso label: ink border,
+     cream ground, mono uppercase, no tilt. */
   .chip {
     display: inline-flex;
     align-items: center;
     gap: 0.3rem;
-    border-radius: 6px;
-    border: 1px solid var(--paper-line);
-    background: var(--surface-2);
-    padding: 0.2rem 0.5rem;
-    font-size: 0.6875rem;
-    font-weight: 500;
-    line-height: 1.3;
-    color: var(--muted);
+    border-radius: 3px;
+    border: 1.5px solid var(--text);
+    background: var(--surface);
+    padding: 0.15rem 0.45rem;
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    line-height: 1.4;
+    color: var(--paper-ink);
+    text-transform: uppercase;
     white-space: nowrap;
+    transition: transform 160ms var(--bounce), border-color 160ms ease;
+  }
+  .chip:hover {
+    transform: translateY(-1px);
   }
 
   /* Tinted notes and chips for status: ok / warn / bad / info. Text stays at
@@ -448,9 +549,9 @@ body {
   .note-warn,
   .note-bad,
   .note-info {
-    border: 1px solid color-mix(in srgb, var(--tone) 30%, transparent);
-    background: color-mix(in srgb, var(--tone) 7%, var(--surface));
-    color: color-mix(in srgb, var(--tone) 72%, var(--text));
+    border: 1px solid color-mix(in srgb, var(--tone) 38%, transparent);
+    background: color-mix(in srgb, var(--tone) 10%, var(--surface));
+    color: var(--text);
   }
   .note-ok {
     --tone: var(--ok);
@@ -466,38 +567,85 @@ body {
   }
 }
 
-/* Quiet dot grid over warm paper. */
+/* Editorial dot grid, warmed up with two restrained colour washes. */
 .grid-bg {
-  background-image: radial-gradient(color-mix(in srgb, var(--muted) 12%, transparent) 1px, transparent 1px);
+  background-image: radial-gradient(color-mix(in srgb, var(--muted) 13%, transparent) 1px, transparent 1px);
   background-size: 24px 24px;
 }
 
-/* Hero canvas: a warm wash with one orange and one teal light source. */
+/* Soft riso mesh: Grenadine, Yellow Orange, Cerulian and Violet at low
+   opacity over paper. Colour stays in the wash only — never on text. */
+.hero-wash {
+  background:
+    radial-gradient(52rem 30rem at 6% -8%, color-mix(in srgb, var(--pop-pink) 36%, transparent), transparent 68%),
+    radial-gradient(44rem 28rem at 94% 0%, color-mix(in srgb, var(--pop-yellow) 42%, transparent), transparent 64%),
+    radial-gradient(40rem 26rem at 66% 112%, color-mix(in srgb, var(--pop-sky) 28%, transparent), transparent 70%),
+    radial-gradient(30rem 22rem at 36% 34%, color-mix(in srgb, var(--pop-violet) 14%, transparent), transparent 72%);
+}
+
+/* Hero canvas: mesh + dot grid, faded at the edges so it reads as paper. */
 .hero-stage {
   background-color: var(--ink);
   background-image:
-    radial-gradient(46rem 26rem at 88% -12%, color-mix(in srgb, var(--primary) 9%, transparent), transparent 66%),
-    radial-gradient(40rem 24rem at 2% 8%, color-mix(in srgb, var(--signal) 7%, transparent), transparent 68%),
-    radial-gradient(color-mix(in srgb, var(--muted) 10%, transparent) 1px, transparent 1px);
-  background-size: auto, auto, 24px 24px;
+    radial-gradient(52rem 30rem at 6% -8%, color-mix(in srgb, var(--pop-pink) 36%, transparent), transparent 68%),
+    radial-gradient(44rem 28rem at 94% 0%, color-mix(in srgb, var(--pop-yellow) 42%, transparent), transparent 64%),
+    radial-gradient(40rem 26rem at 66% 112%, color-mix(in srgb, var(--pop-sky) 28%, transparent), transparent 70%),
+    radial-gradient(color-mix(in srgb, var(--muted) 12%, transparent) 1px, transparent 1px);
+  background-size: auto, auto, auto, 24px 24px;
+}
+
+/* Slow rotating rubber stamp used in the hero and on category pages. */
+.stamp-spin {
+  animation: stamp-spin 22s linear infinite;
+}
+.stamp-chip {
+  box-shadow: 4px 4px 0 color-mix(in srgb, var(--text) 18%, transparent);
 }
 
 /* Per-page accent glow for PageHero, driven by the page's --accent. */
 .hero-accent-wash {
   background:
-    radial-gradient(42rem 20rem at 92% -40%, color-mix(in srgb, var(--accent) 9%, transparent), transparent 68%),
-    radial-gradient(30rem 18rem at 4% -30%, color-mix(in srgb, var(--accent) 4%, transparent), transparent 72%);
+    radial-gradient(38rem 20rem at 88% -30%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 68%),
+    radial-gradient(30rem 18rem at 6% -20%, color-mix(in srgb, var(--accent) 8%, transparent), transparent 70%);
 }
 
-/* Category ticker. */
+/* Wide, slightly wonky accent underline for headline words. */
+.accent-underline {
+  position: relative;
+  display: inline-block;
+}
+.accent-underline::after {
+  content: "";
+  position: absolute;
+  left: -2%;
+  right: -2%;
+  bottom: -0.08em;
+  height: 0.14em;
+  border-radius: 999px;
+  background: var(--accent, var(--primary));
+  transform: rotate(-1.2deg);
+  opacity: 0.85;
+}
+
+/* Outline type for the oversized footer / background wordmarks. */
+.text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1px var(--line-strong);
+}
+.text-outline-light {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgb(250 246 238 / 0.45);
+}
+
+/* Category ticker under the hero. */
 .marquee {
   overflow: hidden;
-  mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
 }
 .marquee-track {
   display: flex;
   width: max-content;
-  animation: marquee 46s linear infinite;
+  animation: marquee 42s linear infinite;
 }
 .marquee:hover .marquee-track {
   animation-play-state: paused;
@@ -523,51 +671,121 @@ body {
   }
 }
 
-/* Soft entrance for cards and popovers. */
-@keyframes pop-in {
+@keyframes stamp-spin {
   from {
-    opacity: 0;
-    transform: translateY(8px);
+    transform: rotate(0deg);
   }
   to {
-    opacity: 1;
-    transform: translateY(0);
+    transform: rotate(360deg);
   }
 }
-.pop-in {
-  animation: pop-in 240ms var(--bounce);
+
+/* ── Playful bits ─────────────────────────────────────────────── */
+
+/* Springy entrance: overshoots slightly, then settles. No forwards fill, so
+   hover transforms take over once the animation ends. */
+@keyframes pop-in {
+  0% {
+    opacity: 0;
+    transform: translateY(12px) scale(0.96) rotate(-1deg);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(-3px) scale(1.01) rotate(0.4deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotate(0deg);
+  }
 }
 
-/* Generic pressable for icon buttons, pills and tiles. */
+@keyframes wiggle {
+  0%,
+  100% {
+    rotate: 0deg;
+  }
+  25% {
+    rotate: -9deg;
+  }
+  55% {
+    rotate: 7deg;
+  }
+  80% {
+    rotate: -3deg;
+  }
+}
+
+@keyframes floaty {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-3deg);
+  }
+  50% {
+    transform: translateY(-6px) rotate(-1deg);
+  }
+}
+
+.pop-in {
+  animation: pop-in 380ms var(--bounce);
+}
+
+.floaty {
+  animation: floaty 3.2s ease-in-out infinite;
+}
+
+/* Generic squishy pressable for icon buttons, pills and tiles. */
 .squish {
-  transition: transform 160ms var(--bounce), box-shadow 160ms ease, background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+  transition: transform 200ms var(--bounce), box-shadow 180ms ease, background-color 160ms ease, border-color 160ms ease, color 160ms ease;
 }
 .squish:hover {
-  transform: translateY(-1px);
+  transform: translateY(-2px) rotate(-0.6deg);
 }
 .squish:active {
-  transform: translateY(0) scale(0.99);
+  transform: translateY(1px) scale(0.95) rotate(0deg);
 }
 
-/* The "AI" in the wordmark stays orange, plain type. */
+/* Brand mark does a little wiggle when its link is hovered. */
+a:hover .brand-mark,
+button:hover .brand-mark {
+  animation: wiggle 450ms var(--bounce);
+}
+.brand-mark {
+  transition: transform 240ms var(--bounce);
+}
+
+/* The "AI" in the wordmark as a tilted highlighter sticker. */
 .brand-ai {
-  color: var(--primary);
+  display: inline-block;
+  padding: 0 0.22em;
+  border-radius: 0.35em;
+  background: var(--lime);
+  color: #111110;
+  rotate: -2deg;
 }
 
-/* Keyboard-cap chips. */
+/* Keyboard-cap style kbd chips. */
 .kbd-cap {
-  border: 1px solid var(--line-strong);
-  border-bottom-width: 2px;
-  border-radius: 5px;
+  border: 2px solid var(--line-strong);
+  border-bottom-width: 3px;
+  border-radius: 8px;
+  box-shadow: 0 2px 0 var(--line);
   transition: transform 120ms var(--bounce), box-shadow 120ms ease;
 }
 .kbd-cap:active {
-  transform: translateY(1px);
+  transform: translateY(2px);
+  box-shadow: 0 0 0 var(--line);
 }
 
-/* Quiet checkboxes. */
+/* Playful checkboxes. */
 input[type="checkbox"].playful-check {
-  border-radius: 4px;
+  border-radius: 6px;
+  transition: transform 180ms var(--bounce);
+}
+input[type="checkbox"].playful-check:hover {
+  transform: scale(1.18) rotate(-6deg);
+}
+input[type="checkbox"].playful-check:active {
+  transform: scale(0.88);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -581,15 +799,24 @@ input[type="checkbox"].playful-check {
   .marquee-track {
     animation: none !important;
   }
+  .stamp-spin {
+    animation: none !important;
+  }
+  /* No playful jumps either — hover states change colour/shadow only. */
   .btn:hover,
   .squish:hover,
   .paper-card:hover,
   .category-card:hover,
+  .chip:hover,
   .field:focus,
+  .floaty,
   .pop-in,
   .paper-card,
   .category-card {
     transform: none !important;
     animation: none !important;
+  }
+  .chip {
+    rotate: 0deg;
   }
 }

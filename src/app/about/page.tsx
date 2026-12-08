@@ -16,7 +16,7 @@ export default async function AboutPage() {
   return (
     <div className="mx-auto max-w-3xl px-4 py-16 sm:px-8">
       <p className="label text-terminal">About</p>
-      <h1 className="mt-3 font-display text-4xl font-bold tracking-tight sm:text-6xl">{SITE.tagline}</h1>
+      <h1 className="display-title mt-3 text-[2.8rem] leading-[0.9] sm:text-6xl">{SITE.tagline}</h1>
       <p className="mt-6 text-lg leading-relaxed text-muted">
         AI coding tools make it easy to generate a frontend. Knowing which backend, database, auth provider, test runner, security scanner and host to pair it with is harder. Developer AI Stack is a curated, organized map of that ecosystem, so you spend less time researching and more time building.
       </p>

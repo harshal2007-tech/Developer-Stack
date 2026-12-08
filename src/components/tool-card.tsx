@@ -47,23 +47,26 @@ export function ToolCard({
       style={{ ["--accent" as string]: accent, ["--accent-2" as string]: accent2 }}
       data-testid="tool-card"
     >
-      <header className="tool-card-head flex items-center gap-3 p-3.5">
-        <ToolLogo name={tool.name} logoUrl={tool.logoUrl} accent={accent} size={38} className="tool-card-logo" />
+      <header className="tool-card-head flex items-center gap-3 p-4">
+        <ToolLogo name={tool.name} logoUrl={tool.logoUrl} accent={accent} className="tool-card-logo" />
         <div className="min-w-0 flex-1">
           <p className="tool-card-kicker label flex items-center gap-1.5 truncate text-[0.625rem]">
             <span className="h-1.5 w-1.5 shrink-0 rounded-full" style={{ background: accent2 }} aria-hidden="true" />
             <span className="truncate">{categoryLine}</span>
           </p>
-          <h3 className="tool-card-title truncate font-display text-[1.0625rem] font-semibold leading-tight">
-            <Link href={`/tools/${tool.slug}`} className="underline-offset-4 hover:underline">
+          <h3 className="tool-card-title truncate font-display text-xl font-bold">
+            <Link
+              href={`/tools/${tool.slug}`}
+              className="underline-offset-4 transition decoration-[#fffdf6] decoration-2 hover:underline"
+            >
               {tool.name}
             </Link>
           </h3>
         </div>
         <BookmarkButton slug={tool.slug} name={tool.name} />
       </header>
-      <div className="flex flex-1 flex-col gap-3 p-4">
-        <p className="line-clamp-3 text-sm leading-relaxed text-muted">{tool.tagline}</p>
+      <div className="flex flex-1 flex-col gap-3 p-[1.125rem]">
+        <p className="text-sm leading-relaxed text-paper-ink">{tool.tagline}</p>
         <ul className="flex flex-wrap gap-1.5" aria-label="Pricing and license">
           <li className="chip" data-testid="pricing-chip">
             {PRICING_MODEL_LABEL[tool.pricingModel]}
@@ -102,7 +105,7 @@ export function ToolCard({
           </p>
         ) : null}
         {tool.repo?.archived || tool.statusNote ? (
-          <p className="note-bad flex items-start gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-medium" role="note">
+          <p className="note-bad flex -rotate-[0.5deg] items-start gap-1.5 rounded-md border-2 px-2.5 py-1.5 text-xs font-medium" role="note">
             <Archive size={13} className="mt-px shrink-0" aria-hidden="true" />
             {tool.repo?.archived ? "Archived on GitHub" : "Status notice"}
           </p>
@@ -112,19 +115,19 @@ export function ToolCard({
             <span className="label text-[0.625rem] text-paper-muted">Best for</span>
             <TrustBadge tool={tool} />
           </p>
-          <p className="mt-1 text-sm font-medium text-paper-ink">{tool.bestFor}</p>
+          <p className="mt-1 text-sm font-semibold text-paper-ink">{tool.bestFor}</p>
         </div>
         <div className="flex gap-2">
           <a
             href={outboundHref(tool.officialUrl)}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn btn-primary h-9 min-w-0 flex-1 px-2 text-xs"
+            className="btn btn-primary h-10 min-w-0 flex-1 px-2 text-[0.625rem]"
             aria-label={`Visit the official ${tool.name} website (opens in a new tab)`}
           >
             Visit ↗
           </a>
-          <Link href={`/tools/${tool.slug}`} className="btn btn-outline h-9 min-w-0 flex-1 px-2 text-xs">
+          <Link href={`/tools/${tool.slug}`} className="btn btn-outline h-10 min-w-0 flex-1 px-2 text-[0.625rem]">
             Learn more
           </Link>
           <ShareButton title={tool.name} path={`/tools/${tool.slug}`} compact />

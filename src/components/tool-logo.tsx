@@ -27,7 +27,7 @@ export function ToolLogo({
     .join("");
   return (
     <div
-      className={cn("logo-tile flex shrink-0 items-center justify-center overflow-hidden rounded-lg border", className)}
+      className={cn("logo-tile flex shrink-0 items-center justify-center overflow-hidden rounded-md border-2", className)}
       style={{ width: size, height: size, ["--logo-accent" as string]: accent }}
       aria-hidden="true"
     >

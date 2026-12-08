@@ -20,7 +20,7 @@ export function CopyButton({ text, label = "Copy", className }: { text: string; 
         setTimeout(() => setState("idle"), 1600);
       }}
       className={cn(
-        "squish label flex h-8 shrink-0 items-center gap-1.5 rounded-lg border px-3 text-[0.625rem] hover:border-text",
+        "squish label flex h-8 shrink-0 items-center gap-1.5 rounded-full border-2 px-3 text-[0.625rem] shadow-[2px_2px_0_var(--line)] hover:border-text",
         state === "copied" ? "border-text bg-[#d8ff3e] text-text" : "border-line-strong bg-surface",
         className,
       )}

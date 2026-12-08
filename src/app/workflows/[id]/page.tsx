@@ -142,7 +142,7 @@ export default async function WorkflowPage({ params }: PageProps<"/workflows/[id
       </Section>
 
       <Section n="04" title="Security considerations">
-        <div className="note-warn rounded-xl p-5">
+        <div className="note-warn rounded-md p-5">
           <p className="flex items-center gap-2 text-sm font-semibold">
             <ShieldAlert size={16} aria-hidden="true" /> Check these before real users arrive
           </p>

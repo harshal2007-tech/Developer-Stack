@@ -120,10 +120,10 @@ export function OssExplorer({
   return (
     <div>
       <dl className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <Stat label="Repositories tracked" value={totals.repos.toLocaleString("en-US")} tone="#0f766e" />
-        <Stat label="Combined GitHub stars" value={compactNumber(totals.stars)} tone="#c2410c" />
-        <Stat label="Pushed in the last 30 days" value={totals.recent.toLocaleString("en-US")} tone="#0369a1" />
-        <Stat label="Archived (flagged)" value={totals.archived.toLocaleString("en-US")} tone="#a16207" />
+        <Stat label="Repositories tracked" value={totals.repos.toLocaleString("en-US")} tone="var(--lime)" tilt="-rotate-1" />
+        <Stat label="Combined GitHub stars" value={compactNumber(totals.stars)} tone="var(--pop-pink)" tilt="rotate-1" />
+        <Stat label="Pushed in the last 30 days" value={totals.recent.toLocaleString("en-US")} tone="var(--pop-sky)" tilt="-rotate-[0.5deg]" />
+        <Stat label="Archived (flagged)" value={totals.archived.toLocaleString("en-US")} tone="var(--pop-yellow)" tilt="rotate-[0.7deg]" />
       </dl>
       <p className="mt-3 flex flex-wrap items-center gap-x-2 text-xs text-muted" aria-live="polite">
         <Radio size={13} className="text-ok" aria-hidden="true" />
@@ -139,7 +139,7 @@ export function OssExplorer({
         <button
           type="button"
           onClick={() => setCategory(DOMAIN_CATEGORY)}
-          className="group mt-6 flex w-full flex-wrap items-center gap-4 rounded-xl border border-line bg-surface p-4 text-left shadow-[var(--shadow-sm)] transition hover:-translate-y-0.5 hover:border-line-strong hover:shadow-[var(--shadow-md)] sm:flex-nowrap sm:p-5"
+          className="group mt-6 flex w-full flex-wrap items-center gap-4 rounded-md border-2 border-text bg-surface p-4 text-left shadow-[3px_3px_0_var(--text)] transition hover:-translate-y-0.5 hover:shadow-[5px_5px_0_var(--pop-violet)] sm:flex-nowrap sm:p-5"
           data-testid="domains-banner"
         >
           <span className="accent-tile h-11 w-11 rounded-lg" style={{ ["--accent" as string]: "#6ea8ff" }} aria-hidden="true">
@@ -147,7 +147,7 @@ export function OssExplorer({
           </span>
           <span className="min-w-0 flex-1">
             <span className="label text-[0.625rem] text-muted">Domains</span>
-            <span className="mt-0.5 block font-display text-lg font-semibold">Free domains and subdomains</span>
+            <span className="mt-0.5 block font-display text-lg font-bold">Free domains and subdomains</span>
             <span className="mt-0.5 block text-sm leading-relaxed text-muted">
               One-year student offers plus community subdomains — check current terms before you register.
             </span>
@@ -232,7 +232,7 @@ export function OssExplorer({
             <p className="panel mt-6 p-10 text-center text-muted">No repositories match these filters.</p>
           ) : (
             <>
-              <div className="mt-4 overflow-x-auto rounded-xl border border-line bg-surface">
+              <div className="mt-4 overflow-x-auto rounded-lg border border-line">
                 <table className="w-full min-w-[960px] text-left text-sm">
                   <caption className="sr-only">Open-source projects with GitHub statistics</caption>
                   <thead className="label border-b border-line bg-surface-2 text-[0.625rem] text-muted">
@@ -357,11 +357,14 @@ function RepoTableRow({ row, categoryNames }: { row: Row; categoryNames: Map<str
   );
 }
 
-function Stat({ label, value, tone }: { label: string; value: string; tone: string }) {
+function Stat({ label, value, tone, tilt }: { label: string; value: string; tone: string; tilt: string }) {
   return (
-    <div className="rounded-xl border border-line border-t-[3px] bg-surface px-5 py-4 shadow-[var(--shadow-sm)]" style={{ borderTopColor: tone }}>
-      <dt className="label text-[0.625rem] text-muted">{label}</dt>
-      <dd className="mt-1 font-display text-2xl font-bold sm:text-3xl">{value}</dd>
+    <div
+      className={`squish ${tilt} rounded-md border-2 border-text px-5 py-4 shadow-[4px_4px_0_var(--text)]`}
+      style={{ background: tone }}
+    >
+      <dt className="label text-[0.625rem] text-[#2b241a]">{label}</dt>
+      <dd className="mt-1 font-display text-3xl font-bold text-[#14110d]">{value}</dd>
     </div>
   );
 }

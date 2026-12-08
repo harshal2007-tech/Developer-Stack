@@ -340,7 +340,7 @@ export function ToolExplorer({
           hint="OSI-approved license"
           count={segmentCounts.oss}
           pressed={oss}
-          tone="#0f766e"
+          tone="#1f7a45"
           onClick={() => setOss((v) => !v)}
           testId="segment-oss"
         />
@@ -350,7 +350,7 @@ export function ToolExplorer({
           hint="Free forever or a usable free tier"
           count={segmentCounts.free}
           pressed={view === "free"}
-          tone="#0e7490"
+          tone="#0f7f8a"
           onClick={() => setView((v) => (v === "free" ? "" : "free"))}
           testId="segment-free"
         />
@@ -377,8 +377,8 @@ export function ToolExplorer({
                   title={TRAIT_HELP[t.key]}
                   onClick={() => toggleIn(traits, t.key, setTraits)}
                   className={cn(
-                    "flex h-8 items-center gap-1.5 rounded-lg border px-2.5 text-xs font-medium transition",
-                    on ? "border-signal/40 bg-signal/10 text-signal" : "border-line bg-surface text-text hover:border-line-strong hover:bg-surface-2",
+                    "flex h-8 items-center gap-1.5 rounded-sm border px-3 text-xs font-semibold transition",
+                    on ? "border-terminal bg-terminal/15 text-terminal" : "border-line bg-surface text-text hover:border-terminal/50 hover:bg-surface-2",
                   )}
                 >
                   {on ? <Check size={12} aria-hidden="true" /> : null}
@@ -403,7 +403,7 @@ export function ToolExplorer({
               <SlidersHorizontal size={13} aria-hidden="true" /> Filters
             </p>
             {panelFilterCount ? (
-              <span className="label rounded-full border border-line bg-surface-2 px-2 py-0.5 text-[0.625rem] text-muted">{panelFilterCount}</span>
+              <span className="label rounded-sm border border-line bg-surface-2 px-2 py-0.5 text-[0.625rem] text-muted">{panelFilterCount}</span>
             ) : null}
           </div>
           {filterPanel}
@@ -456,7 +456,7 @@ export function ToolExplorer({
                   <button
                     type="button"
                     onClick={chip.remove}
-                    className="squish flex items-center gap-1.5 rounded-lg border border-terminal/35 bg-terminal/5 px-2.5 py-1.5 text-xs font-medium text-terminal hover:border-terminal"
+                    className="squish flex items-center gap-1.5 rounded-sm border-2 border-terminal/50 bg-terminal/10 px-3 py-1.5 text-xs font-semibold text-terminal shadow-[2px_2px_0_var(--terminal)] hover:border-terminal"
                   >
                     {chip.label}
                     <X size={12} aria-hidden="true" />
@@ -530,13 +530,13 @@ function SegmentButton({
       aria-pressed={pressed}
       data-testid={testId}
       style={{ ["--tone" as string]: tone } as CSSProperties}
-      className="segment-card group flex items-center gap-3 rounded-xl border p-4 text-left transition"
+      className="segment-card group flex items-center gap-3 rounded-md border-2 p-4 text-left transition hover:-translate-y-0.5 hover:rotate-[0.4deg] active:scale-[0.98]"
     >
-      <span className="segment-icon flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border">
+      <span className="segment-icon flex h-10 w-10 shrink-0 items-center justify-center rounded-md border-2 transition group-hover:-rotate-6">
         {icon}
       </span>
       <span className="min-w-0 flex-1">
-        <span className="block font-display text-base font-semibold">{title}</span>
+        <span className="block font-display text-base font-bold">{title}</span>
         <span className="block truncate text-xs text-muted">{hint}</span>
       </span>
       <span className="label segment-count text-sm">{count}</span>
@@ -558,7 +558,7 @@ function FilterGroup({ legend, icon, children }: { legend: string; icon?: ReactN
 
 function FilterCheckbox({ label, checked, onChange }: { label: string; checked: boolean; onChange: () => void }) {
   return (
-    <label className="flex cursor-pointer items-center gap-3 rounded-lg px-2 py-1 text-sm text-text transition hover:text-terminal">
+    <label className="flex cursor-pointer items-center gap-3 rounded-md px-2 py-1 text-sm text-text transition hover:translate-x-1 hover:text-terminal">
       <input
         type="checkbox"
         checked={checked}

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import { HeaderSquiggle, Starburst } from "@/components/decor";
 import { CategoryIcon } from "@/components/icons";
 import { ToolCard, categoryMeta, type CategoryMeta } from "@/components/tool-card";
 import { ToolExplorer } from "@/components/tool-explorer";
@@ -54,27 +55,28 @@ export default async function CategoryPage({ params }: PageProps<"/category/[slu
   return (
     <>
       <section
-        className="hero-accent-wash relative overflow-hidden border-b border-line"
+        className="hero-accent-wash relative overflow-hidden border-b-2 border-line"
         style={{ ["--accent" as string]: accent }}
       >
         <div className="category-rule relative z-10" aria-hidden="true" />
-        <div className="relative mx-auto max-w-[1440px] px-4 pb-10 pt-8 sm:px-8 sm:pt-11 xl:px-12">
-          <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 text-xs text-muted">
+        <Starburst size={110} className="pointer-events-none absolute -right-6 top-10 rotate-12 text-[var(--accent)] opacity-15" />
+        <div className="relative mx-auto max-w-[1440px] px-4 pb-10 pt-8 sm:px-8 sm:pt-12 xl:px-12">
+          <nav aria-label="Breadcrumb" className="label flex flex-wrap items-center gap-1.5 text-muted">
             <Link href="/" className="hover:text-text">Home</Link> <span aria-hidden="true">/</span>{" "}
             <Link href="/explore" className="hover:text-text">Categories</Link> <span aria-hidden="true">/</span>{" "}
             <span className="text-text">{category.name}</span>
           </nav>
-          <div className="mt-6 flex items-center gap-4">
-            <span className="category-tile h-12 w-12 shrink-0 sm:h-14 sm:w-14">
-              <CategoryIcon name={category.icon} size={26} />
+          <div className="mt-5 flex items-center gap-4">
+            <span className="category-tile h-12 w-12 shrink-0 rounded-md sm:h-16 sm:w-16">
+              <CategoryIcon name={category.icon} size={28} />
             </span>
-            <h1 className="display-title text-[2.4rem] sm:text-[3.6rem]">{category.name}</h1>
+            <h1 className="display-title mt-4 text-[2.5rem] leading-[0.92] sm:text-6xl">{category.name}</h1>
           </div>
-          <span className="category-rule mt-4 block h-[3px] w-16 rounded-full" aria-hidden="true" />
+          <HeaderSquiggle className="mt-4 h-2.5 w-28 -rotate-1 text-[var(--accent)]" />
           <p className="mt-5 max-w-3xl text-base leading-relaxed text-muted sm:text-lg">{category.intro}</p>
           {slug === "ai-cli" ? (
             <div className="mt-6 grid max-w-3xl gap-2 sm:grid-cols-2">
-              <div className="rounded-md border border-line bg-surface p-3.5" style={{ borderTopColor: accent, borderTopWidth: 3 }}>
+              <div className="rounded-md border-2 border-text bg-surface p-3.5 shadow-[3px_3px_0_var(--text)]" style={{ borderTopColor: accent, borderTopWidth: 4 }}>
                 <p className="label text-[0.625rem]" style={{ color: `color-mix(in srgb, ${accent} 72%, #111110)` }}>
                   In the terminal
                 </p>
@@ -82,7 +84,7 @@ export default async function CategoryPage({ params }: PageProps<"/category/[slu
                   Repository-editing agents, terminal UIs and LLM utilities that pipe into shell scripts.
                 </p>
               </div>
-              <div className="rounded-md border border-line bg-surface p-3.5" style={{ borderTopColor: accent, borderTopWidth: 3 }}>
+              <div className="rounded-md border-2 border-text bg-surface p-3.5 shadow-[3px_3px_0_var(--text)]" style={{ borderTopColor: accent, borderTopWidth: 4 }}>
                 <p className="label text-[0.625rem]" style={{ color: `color-mix(in srgb, ${accent} 72%, #111110)` }}>
                   On the desktop
                 </p>
@@ -128,7 +130,7 @@ export default async function CategoryPage({ params }: PageProps<"/category/[slu
         {stacksUsing.length ? (
           <aside className="panel mt-16 p-6 sm:p-8" aria-label="Recommended stacks">
             <p className="label text-terminal">Recommendations</p>
-            <h2 className="mt-2 font-display text-2xl font-bold">Stacks that use {category.name.toLowerCase()} tools</h2>
+            <h2 className="display-title mt-2 text-3xl">Stacks that use {category.name.toLowerCase()} tools</h2>
             <ul className="mt-5 flex flex-wrap gap-3">
               {stacksUsing.map((s) => (
                 <li key={s.id}>
@@ -150,7 +152,7 @@ function Rail({ title, eyebrow, tools, meta, slug }: { title: string; eyebrow: s
   return (
     <section aria-label={title}>
       <p className="label text-muted">{eyebrow}</p>
-      <h2 className="mt-1 font-display text-2xl font-bold">{title}</h2>
+      <h2 className="display-title mt-2 text-3xl">{title}</h2>
       <ul className="mt-5 grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
         {tools.map((t) => (
           <li key={t.slug}>
