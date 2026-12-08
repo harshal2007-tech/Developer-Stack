@@ -1,10 +1,8 @@
 "use client";
 
-import { useQuery } from "convex/react";
 import { Archive, CircleDot, GitFork, Globe, Radio, Search, Star, Tag } from "lucide-react";
 import Link from "next/link";
 import { useDeferredValue, useMemo, useState } from "react";
-import { api } from "../../convex/_generated/api";
 import type { RepoRow } from "@/lib/catalog";
 import { HEALTH_LABEL, HEALTH_TONE, repoHealth, type Health } from "@/lib/intel/health";
 import { RelativeTime } from "@/lib/use-now";
@@ -20,11 +18,18 @@ const DOMAIN_CATEGORY = "domains";
 
 type Row = RepoRow & { repo: NonNullable<RepoRow["repo"]>; health: Health };
 
-export function OssExplorer({ initial, categories }: { initial: RepoRow[]; categories: { slug: string; name: string }[] }) {
-  // Server-rendered from the cached snapshot, then kept live by Convex.
-  const live = useQuery(api.catalog.listRepositories);
-  const status = useQuery(api.repos.status);
-  const source = live ?? initial;
+export function OssExplorer({
+  initial,
+  categories,
+  snapshotAt,
+}: {
+  initial: RepoRow[];
+  categories: { slug: string; name: string }[];
+  /** When the committed GitHub snapshot was generated, in epoch ms. */
+  snapshotAt: number | null;
+}) {
+  // Server-rendered from the committed snapshot; no runtime backend.
+  const source = initial;
 
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("");
@@ -121,11 +126,11 @@ export function OssExplorer({ initial, categories }: { initial: RepoRow[]; categ
         <Stat label="Archived (flagged)" value={totals.archived.toLocaleString("en-US")} />
       </dl>
       <p className="mt-3 flex flex-wrap items-center gap-x-2 text-xs text-muted" aria-live="polite">
-        <Radio size={13} className={live ? "text-ok" : "text-muted"} aria-hidden="true" />
-        {live ? "Live: updates automatically as repositories refresh." : "Showing the cached snapshot — connecting for live updates…"}
-        {status?.newestFetchedAt ? (
+        <Radio size={13} className="text-ok" aria-hidden="true" />
+        Showing the committed GitHub snapshot.
+        {snapshotAt ? (
           <span>
-            Newest snapshot <RelativeTime ms={status.newestFetchedAt} />; refreshed hourly from the GitHub API.
+            Generated <RelativeTime ms={snapshotAt} />; refreshed weekly from the GitHub API.
           </span>
         ) : null}
       </p>

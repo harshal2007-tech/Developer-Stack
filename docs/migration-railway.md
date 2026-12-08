@@ -1,5 +1,11 @@
 # Migration: Convex Cloud → Self-hosted Convex on Railway
 
+> **Superseded on 2026-12-08.** Railway's trial expired and its Hobby plan costs
+> $5/month, so the $0 requirement ruled it out. The shipped architecture is the
+> backend-free static deployment described in `migration-static.md`. This document
+> is kept as the Phase 1 audit and as a fallback runbook if Convex is ever
+> self-hosted.
+
 Status: **Phase 1 complete · Phase 2 BLOCKED on Railway billing** — project creation
 returned "Your trial has expired. Please select a plan to continue using Railway."
 User chose the **Free ($0)** plan on 2026-12-08; the switch itself must be done

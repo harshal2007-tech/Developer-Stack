@@ -1,11 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, Inter, JetBrains_Mono } from "next/font/google";
-import { Suspense, type ReactNode } from "react";
-import { BrandLockup } from "@/components/brand";
+import type { ReactNode } from "react";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { getCategories } from "@/lib/catalog";
-import { ConvexAuthNextjsServerProvider } from "@/lib/convexAuth";
 import { SITE } from "@/lib/utils";
 import "./globals.css";
 
@@ -61,31 +59,12 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
   return (
     <html lang="en" className={`${inter.variable} ${bricolage.variable} ${jetbrains.variable}`}>
       <body className="flex min-h-dvh flex-col">
-        {/* The auth provider reads the session cookie, so with Cache Components
-            it renders inside a Suspense boundary. Catalog data stays cached. */}
-        <Suspense fallback={<ShellFallback />}>
-          <ConvexAuthNextjsServerProvider>
-            <SiteHeader categories={navCategories} />
-            <main id="main" className="flex-1">
-              {children}
-            </main>
-            <SiteFooter categories={categories.map((c) => ({ slug: c.slug, name: c.name }))} />
-          </ConvexAuthNextjsServerProvider>
-        </Suspense>
+        <SiteHeader categories={navCategories} />
+        <main id="main" className="flex-1">
+          {children}
+        </main>
+        <SiteFooter categories={categories.map((c) => ({ slug: c.slug, name: c.name }))} />
       </body>
     </html>
-  );
-}
-
-function ShellFallback() {
-  return (
-    <div className="flex min-h-dvh flex-col">
-      <div className="flex h-[72px] items-center gap-2.5 border-b border-line px-4 sm:px-8 xl:px-12">
-        <BrandLockup />
-      </div>
-      <div className="flex flex-1 items-center justify-center">
-        <p className="label animate-pulse text-muted">Loading…</p>
-      </div>
-    </div>
   );
 }

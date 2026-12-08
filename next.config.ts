@@ -2,16 +2,6 @@ import type { NextConfig } from "next";
 
 const isDev = process.env.NODE_ENV !== "production";
 
-function convexOrigins() {
-  const url = process.env.NEXT_PUBLIC_CONVEX_URL;
-  if (!url) return { http: "", ws: "" };
-  const u = new URL(url);
-  const ws = `${u.protocol === "https:" ? "wss:" : "ws:"}//${u.host}`;
-  return { http: u.origin, ws };
-}
-
-const convex = convexOrigins();
-
 // Public APIs the browser-side API playground may call (src/data/apis.ts).
 const playgroundApis = [
   "https://api.github.com",
@@ -25,13 +15,14 @@ const playgroundApis = [
 
 // Next.js inlines bootstrap scripts, so script-src needs 'unsafe-inline'
 // unless every page is rendered with a nonce. Everything else is locked down.
+// The site has no backend, so no database or auth origins are allowed.
 const csp = [
   "default-src 'self'",
   `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}`,
   "style-src 'self' 'unsafe-inline'",
-  `img-src 'self' data: blob: ${convex.http}`.trim(),
+  "img-src 'self' data: blob:",
   "font-src 'self'",
-  `connect-src 'self' ${convex.http} ${convex.ws} ${playgroundApis}${isDev ? " ws://localhost:* ws://127.0.0.1:*" : ""}`.trim(),
+  `connect-src 'self' ${playgroundApis}${isDev ? " ws://localhost:* ws://127.0.0.1:*" : ""}`,
   "frame-ancestors 'none'",
   "base-uri 'self'",
   "form-action 'self'",
@@ -53,14 +44,13 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   // Every category and tool URL is prerendered via generateStaticParams, so
   // per-link prefetching (which knows each URL's params) suits this site better
-  // than URL-independent App Shells. It also keeps Convex Auth's lazily
-  // imported client provider out of the shared shell.
+  // than URL-independent App Shells.
   partialPrefetching: false,
   poweredByHeader: false,
   experimental: {
-    // Dev-only navigation validation can't load Convex Auth's lazily imported
-    // client provider in its prefetch pass, so only validate segments that opt
-    // in with an explicit `instant` export.
+    // Dev-only navigation validation can't load every lazily imported client
+    // boundary in its prefetch pass, so only validate segments that opt in
+    // with an explicit `instant` export.
     instantInsights: { validationLevel: "manual-warning" },
   },
   turbopack: {

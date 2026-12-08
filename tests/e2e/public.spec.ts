@@ -31,6 +31,9 @@ test.describe("public discovery", () => {
     ];
     for (const slug of slugs) {
       await page.goto(`/category/${slug}`);
+      // The explorer is a client boundary; wait for its result summary before
+      // counting cards, otherwise only the server-rendered highlight rail is up.
+      await expect(page.getByTestId("result-count")).toBeVisible();
       const count = await page.getByTestId("tool-card").count();
       expect(count, `${slug} tool count`).toBeGreaterThanOrEqual(10);
     }
@@ -38,6 +41,7 @@ test.describe("public discovery", () => {
 
   test("category search and filters narrow results", async ({ page }) => {
     await page.goto("/category/backend");
+    await expect(page.getByTestId("result-count")).toBeVisible();
     const total = await page.getByTestId("tool-card").count();
     await page.getByTestId("tool-search").fill("postgres");
     await expect(page.getByTestId("result-count")).toContainText("matching");
@@ -57,6 +61,7 @@ test.describe("public discovery", () => {
 
   test("free, paid and open source segments split the catalog", async ({ page }) => {
     await page.goto("/category/database");
+    await expect(page.getByTestId("result-count")).toBeVisible();
     const total = await page.getByTestId("tool-card").count();
     await page.getByTestId("segment-free").click();
     await expect(page).toHaveURL(/view=free/);
@@ -115,7 +120,12 @@ test.describe("public discovery", () => {
 
   test("tool card buttons open the official site and detail page", async ({ page, context }) => {
     await page.goto("/category/deployment");
-    const card = page.getByTestId("tool-card").filter({ hasText: "Vercel" }).first();
+    const results = page.getByTestId("tool-results");
+    await expect(results.getByRole("heading", { name: "Vercel" })).toBeVisible();
+    const card = results
+      .getByTestId("tool-card")
+      .filter({ has: page.getByRole("heading", { name: "Vercel" }) })
+      .first();
     const [popup] = await Promise.all([context.waitForEvent("page"), card.getByRole("link", { name: /Visit/ }).click()]);
     await expect.poll(() => popup.url()).toContain("vercel.com");
     await popup.close();

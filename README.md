@@ -35,10 +35,10 @@ The interface is **light-only**: warm paper surfaces, oversized Bricolage Grotes
 | **Compare** | Put up to four tools side by side on pricing, licence, hosting, GitHub activity and trade-offs. Switch to the compatibility tab to check documented integrations and overlapping roles. |
 | **Stack Architect** | Pick an app type and optional constraints (open source, self-hosted, beginner friendly, budget). Get a layer-by-layer stack with the reason for each pick, alternatives and compatibility notes. Layers are identified by tool logos, not step numbers. |
 | **Workflows** | Eight guided builds with the tools, order of work, security checks, deployment steps and links to official docs. |
-| **Open Source Explorer** | Every project with a public GitHub repository: live stars, freshness, releases, licence, health and a clear **Used for** label, with archived code flagged first. A **Domains** view collects verified free-domain offers, including one-year student registrations and community subdomains. |
+| **Open Source Explorer** | Every project with a public GitHub repository: stars, freshness, releases, licence, health and a clear **Used for** label, with archived code flagged first. Statistics come from a committed snapshot that a free GitHub Actions workflow refreshes weekly. A **Domains** view collects verified free-domain offers, including one-year student registrations and community subdomains. |
 | **Intelligence** | Cost calculator, migration assistant, stack health monitor, licence awareness, production readiness and the other evaluation tools in one place. |
 | **Groundwork** | The learning section: free courses, official documentation, open curricula, roadmaps, practice platforms and student developer benefits, organised into paths. |
-| **Admin** | Add, edit, publish and feature tools, verify links, upload logos and manage categories. The editor lives at `/admin` with an inline sign-in; permissions are checked server-side in every Convex function. |
+| **Editing** | The catalog is versioned content: add, edit or feature tools in `convex/data/*.ts`, refresh GitHub statistics with `npm run sync:repos`, then commit. There is no runtime admin database, so the site has no server to breach, bill or suspend. |
 
 ## Design
 
@@ -69,31 +69,28 @@ The AI CLI & Desktop Agents category keeps terminal agents and desktop apps in o
 | Layer | Choice |
 | --- | --- |
 | Frontend | Next.js 16 (App Router, Cache Components), React 19, TypeScript, Tailwind CSS 4 |
-| Backend / database | Convex (queries, mutations, file storage) |
-| Auth | Convex Auth 2 (username + password) for the private admin editor only |
+| Backend / database | None at runtime. The catalog is compiled from versioned data; GitHub statistics are a committed JSON snapshot. |
+| Auth | None. The public site has no accounts; bookmarks stay in the browser. |
 | Design | Custom Tailwind design tokens (`src/app/globals.css`), Bricolage Grotesque / Inter / JetBrains Mono, inline SVG brand system |
 | Testing | Playwright (desktop + mobile projects, including a no-horizontal-overflow check) |
-| Hosting | Vercel (frontend) + Convex Cloud (backend) |
+| Hosting | Vercel Hobby (static pages, no server functions) |
 
-Catalog content lives in `convex/data/*.ts` and is loaded with `npm run seed`. Public pages read it through cached server functions in `src/lib/catalog.ts`; admin edits invalidate that cache through `src/app/admin/actions.ts`.
+Catalog content lives in `convex/data/*.ts`; `src/lib/catalog.ts` compiles it in memory and every page is prerendered. A free GitHub Actions workflow (`.github/workflows/refresh-repos.yml`) refreshes `src/data/repos.snapshot.json` weekly. There is no database, auth service, cron server or storage to pay for, and no runtime query that can hit a quota. See `docs/migration-static.md` for the full architecture and trade-offs.
 
 ## Local development
 
 ```bash
 npm install
-npx convex dev            # first run: log in or choose a local deployment; writes .env.local
-npm run seed              # loads categories and tools
-npx convex env set ADMIN_USERNAMES "your-username"
-npm run dev               # Convex + Next.js together
+npm run dev               # Next.js only; no backend or Docker required
 ```
 
-Open http://localhost:3000. To create the administrator account, run the sign-up mutation once, then add the same username to `ADMIN_USERNAMES`:
+Open http://localhost:3000. No environment variables are needed for the public site. To refresh GitHub stars and releases locally, use the GitHub CLI (the token stays in its keyring):
 
 ```bash
-npx convex run auth:signUpWithUsernamePassword '{"username":"your-username","password":"choose-a-strong-password"}'
+npm run sync:repos
 ```
 
-The public site has no sign-up or sign-in pages. The only sign-in form is inside `/admin`.
+The public site has no sign-up or sign-in pages. `/admin` explains the repository-based content workflow.
 
 ## Quality checks
 
@@ -101,35 +98,31 @@ The public site has no sign-up or sign-in pages. The only sign-in form is inside
 npm run typecheck
 npm run lint
 npm run verify:catalog    # schema checks + live check of every official/docs/GitHub link
-npm run test:e2e          # Playwright; set E2E_ADMIN_PASSWORD to include the admin flow
+npm run test:e2e          # Playwright against a local server
 npm run build
 ```
 
 ## Deploying
 
-Production runs on **Vercel** (`developer-ai-stack`, team Hask) with the **Convex** production deployment `fearless-curlew-82`.
+Production runs on **Vercel Hobby** (`developer-ai-stack`, team Hask) and is entirely static.
 
-- **Backend changes** (anything in `convex/`): `npx convex deploy`.
-- **Frontend**: Vercel builds with the default `npm run build`. `NEXT_PUBLIC_CONVEX_URL` and `NEXT_PUBLIC_SITE_URL` are set in the Vercel project. Deploy with `vercel deploy --prod`, or push to `main` once the GitHub repository is connected to the Vercel project.
-- **One-time production setup** (already done):
-  ```bash
-  npx convex run seed:run --prod
-  npx convex env set ADMIN_USERNAMES "your-username" --prod
-  ```
-  No auth key setup is needed: Convex Auth 2 signs tokens with the deployment's built-in key.
-
-To have Vercel deploy Convex too, add a Convex production deploy key as `CONVEX_DEPLOY_KEY` and set the build command to `npm run build:vercel`.
+- Vercel builds with the default `npm run build`; no Convex deploy step, deploy key or backend env var is involved.
+- Only `NEXT_PUBLIC_SITE_URL` is used (canonical links, sitemap, Open Graph). It is optional locally because the default is the production URL.
+- Deploy with `vercel deploy --prod`, or push to `main` once the GitHub repository is connected to the Vercel project. The weekly snapshot workflow also triggers a deploy when it commits fresh data.
+- To refresh GitHub statistics without waiting for the schedule, run `npm run sync:repos` locally and commit `src/data/repos.snapshot.json`.
 
 On networks with broken IPv6, Node-based CLIs can time out. Run `set NODE_OPTIONS=--dns-result-order=ipv4first` first.
+
+The old Convex backend code remains in `convex/` for reference and possible future reactivation, but nothing in the running site imports or calls it.
 
 ## Project structure
 
 ```
 src/app/            routes, metadata, redirects and global styles
 src/components/     header, brand mark, explorer, cards and feature UI
-src/data/           features, workflows, stacks, category palettes and licence data
-src/lib/            catalog reads, verification helpers and intelligence logic
-convex/             schema, queries, mutations, auth and seed data
+src/data/           features, workflows, stacks, GitHub snapshot and category palettes
+src/lib/            catalog compiler, verification helpers and intelligence logic
+convex/             versioned catalog source + the retired Convex backend (not used at runtime)
 docs/screenshots/   README images
 ```
 

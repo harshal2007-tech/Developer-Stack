@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { OssExplorer } from "@/components/oss-explorer";
 import { PageHero } from "@/components/page-hero";
-import { getCategories, getRepositories } from "@/lib/catalog";
+import { getCategories, getRepoStatus, getRepositories } from "@/lib/catalog";
 
 export const metadata: Metadata = {
   title: "Open Source Explorer",
@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 };
 
 export default async function OpenSourcePage() {
-  const [rows, categories] = await Promise.all([getRepositories(), getCategories()]);
+  const [rows, categories, status] = await Promise.all([getRepositories(), getCategories(), getRepoStatus()]);
 
   return (
     <div>
@@ -28,7 +28,11 @@ export default async function OpenSourcePage() {
       />
 
       <div className="mx-auto max-w-[1440px] px-4 py-10 sm:px-8 xl:px-12">
-        <OssExplorer initial={rows} categories={categories.map((c) => ({ slug: c.slug, name: c.name }))} />
+        <OssExplorer
+          initial={rows}
+          categories={categories.map((c) => ({ slug: c.slug, name: c.name }))}
+          snapshotAt={status.newestFetchedAt}
+        />
         <p className="mt-10 max-w-3xl text-sm text-muted">
           Health is a maintenance heuristic, not a quality score.{" "}
           <Link href="/trust#health" className="underline underline-offset-2 hover:text-text">
