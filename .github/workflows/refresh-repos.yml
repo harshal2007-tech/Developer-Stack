@@ -3,6 +3,11 @@ name: Refresh GitHub snapshot
 # Keeps src/data/repos.snapshot.json current without any server or database.
 # The workflow uses the repository's built-in GITHUB_TOKEN (no extra secret,
 # no personal access token) and commits only when statistics changed.
+#
+# The Vercel project is not connected to this GitHub repository yet, so this
+# commit does not deploy on its own. Publish it with `vercel deploy --prod`, or
+# connect the repo under Vercel → Project Settings → Git (requires the user's
+# GitHub authorization) to deploy every push automatically.
 
 on:
   schedule:

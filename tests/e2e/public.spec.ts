@@ -1,4 +1,10 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
+
+/** The result summary is immune to the explorer's 24-card page cap. */
+async function resultTotal(page: Page) {
+  const text = await page.getByTestId("result-count").innerText();
+  return Number(text.match(/\d+/)?.[0] ?? "0");
+}
 
 test.describe("public discovery", () => {
   test("homepage shows hero, categories and tool sections", async ({ page }) => {
@@ -42,27 +48,26 @@ test.describe("public discovery", () => {
   test("category search and filters narrow results", async ({ page }) => {
     await page.goto("/category/backend");
     await expect(page.getByTestId("result-count")).toBeVisible();
-    const total = await page.getByTestId("tool-card").count();
+    const total = await resultTotal(page);
     await page.getByTestId("tool-search").fill("postgres");
     await expect(page.getByTestId("result-count")).toContainText("matching");
     const searched = await page.getByTestId("tool-card").count();
     expect(searched).toBeGreaterThan(0);
-    expect(searched).toBeLessThan(total);
+    expect(await resultTotal(page)).toBeLessThan(total);
     await expect(page.getByRole("heading", { name: "Supabase" })).toBeVisible();
     await expect(page).toHaveURL(/q=postgres/);
 
     await page.getByTestId("tool-search").fill("");
     await page.getByRole("checkbox", { name: "Self-hosted" }).check();
     await expect(page).toHaveURL(/host=self/);
-    const selfHosted = await page.getByTestId("tool-card").count();
-    expect(selfHosted).toBeLessThan(total);
+    await expect.poll(() => resultTotal(page)).toBeLessThan(total);
     await expect(page.getByRole("heading", { name: "Firebase" })).toHaveCount(0);
   });
 
   test("free, paid and open source segments split the catalog", async ({ page }) => {
     await page.goto("/category/database");
     await expect(page.getByTestId("result-count")).toBeVisible();
-    const total = await page.getByTestId("tool-card").count();
+    const total = await resultTotal(page);
     await page.getByTestId("segment-free").click();
     await expect(page).toHaveURL(/view=free/);
     await expect(page.getByTestId("segment-free")).toHaveAttribute("aria-pressed", "true");
@@ -76,7 +81,7 @@ test.describe("public discovery", () => {
     await page.getByTestId("segment-oss").click();
     await expect(page).toHaveURL(/oss=1/);
     await expect(page.getByTestId("license-chip").filter({ hasText: "Commercial license" })).toHaveCount(0);
-    expect(await page.getByTestId("tool-card").count()).toBeLessThan(total);
+    await expect.poll(() => resultTotal(page)).toBeLessThan(total);
   });
 
   test("legacy filter URLs still work", async ({ page }) => {

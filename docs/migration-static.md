@@ -48,7 +48,7 @@ convex/data/*.ts  ──┐
                     ├─► src/lib/catalog.ts ─► Next.js prerender ─► Vercel CDN
 src/data/repos.snapshot.json ─┘   (in-memory compile)              (static HTML)
 
-GitHub Actions (weekly) ─► scripts/github-sync.mts ─► commit snapshot ─► redeploy
+GitHub Actions (weekly) ─► scripts/github-sync.mts ─► commit snapshot ─► next deploy
 ```
 
 - `convex/data/*.ts` is the source of truth for the catalog (unchanged).
@@ -59,7 +59,11 @@ GitHub Actions (weekly) ─► scripts/github-sync.mts ─► commit snapshot �
   the GitHub CLI (`npm run sync:repos`). It is committed.
 - `.github/workflows/refresh-repos.yml` regenerates the snapshot every Monday
   with the repository's built-in `GITHUB_TOKEN` and commits only when stars,
-  releases or activity changed. That commit triggers a normal Vercel redeploy.
+  releases or activity changed. The commit is published by the next deploy.
+  Automatic deploys on push require the Vercel GitHub App, which is not installed
+  on this project; until it is, run `vercel deploy --prod` after a snapshot commit
+  (or connect the repo under Project Settings → Git, which needs the user's
+  GitHub authorization).
 - All 486 pages (400 tool pages, 18 category pages, static features) are
   prerendered. The build makes zero network requests to any backend.
 
@@ -148,8 +152,10 @@ workflow. Protect `main` and require review if the repository becomes shared.
 - Runtime env: `NEXT_PUBLIC_SITE_URL` only. `NEXT_PUBLIC_CONVEX_URL` is unused.
 - No server functions, no cron jobs, no Vercel storage.
 
-Deploy manually with `vercel deploy --prod`, or push to `main` / let the weekly
-workflow commit trigger a deploy.
+Deploy manually with `vercel deploy --prod`. The weekly workflow updates the
+repository but does not deploy by itself: the Vercel project is not connected to
+GitHub yet (connecting it installs the Vercel GitHub App, which needs the user's
+authorization).
 
 ### Recovery / backup
 

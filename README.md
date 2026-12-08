@@ -108,7 +108,7 @@ Production runs on **Vercel Hobby** (`developer-ai-stack`, team Hask) and is ent
 
 - Vercel builds with the default `npm run build`; no Convex deploy step, deploy key or backend env var is involved.
 - Only `NEXT_PUBLIC_SITE_URL` is used (canonical links, sitemap, Open Graph). It is optional locally because the default is the production URL.
-- Deploy with `vercel deploy --prod`, or push to `main` once the GitHub repository is connected to the Vercel project. The weekly snapshot workflow also triggers a deploy when it commits fresh data.
+- Deploy with `vercel deploy --prod`. The weekly snapshot workflow commits fresh data to `main`; publish it with the next deploy. Automatic deploys on push need the Vercel GitHub App (Project Settings → Git), which is not installed yet.
 - To refresh GitHub statistics without waiting for the schedule, run `npm run sync:repos` locally and commit `src/data/repos.snapshot.json`.
 
 On networks with broken IPv6, Node-based CLIs can time out. Run `set NODE_OPTIONS=--dns-result-order=ipv4first` first.
