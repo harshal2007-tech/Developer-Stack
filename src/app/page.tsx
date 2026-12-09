@@ -15,7 +15,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { CircleStamp, Starburst } from "@/components/decor";
+import { Starburst } from "@/components/decor";
 import { CategoryIcon } from "@/components/icons";
 import { SectionHeader } from "@/components/section-header";
 import { Box3D } from "@/components/box-3d";
@@ -59,7 +59,7 @@ export default async function HomePage() {
         >
           Stack
         </span>
-        <Starburst size={54} className="pointer-events-none absolute left-[43%] top-12 hidden rotate-12 text-[var(--pop-orange)] xl:block" />
+        <Starburst size={54} className="pointer-events-none absolute right-6 top-8 hidden rotate-12 text-[var(--pop-orange)] xl:block" />
         <Starburst size={30} className="pointer-events-none absolute right-8 top-40 hidden -rotate-6 text-[var(--pop-violet)] xl:block" />
 
         <div className="relative mx-auto max-w-[1440px] px-4 pb-16 pt-12 sm:px-8 lg:pb-20 lg:pt-16 xl:px-12">
@@ -216,14 +216,6 @@ export default async function HomePage() {
                   </span>
                 </div>
               </Link>
-
-              <CircleStamp
-                id="hero-stamp"
-                text="400+ VERIFIED TOOLS · INDEPENDENT INDEX · "
-                label="Build better"
-                size={92}
-                className="absolute -right-3 -top-14 z-20 rounded-full border-2 border-text bg-surface text-text shadow-[4px_4px_0_var(--text)] sm:-right-5"
-              />
               </div>
               <p className="mt-10 text-center text-[0.6875rem] text-muted">A real starting stack — every layer explained.</p>
             </div>
