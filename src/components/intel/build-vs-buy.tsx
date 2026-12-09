@@ -25,11 +25,11 @@ export function BuildVsBuy({ tools }: { tools: Record<string, SlimTool> }) {
   const list = (slugs: string[]) => slugs.map((s) => tools[s]).filter((t) => t !== undefined);
 
   return (
-    <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
+    <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
       <div className="space-y-8">
         <fieldset>
           <legend className="label mb-3 text-muted">1 — What capability?</legend>
-          <div className="grid gap-2 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
             {CAPABILITIES.map((c) => (
               <button
                 key={c.id}
@@ -80,7 +80,7 @@ export function BuildVsBuy({ tools }: { tools: Record<string, SlimTool> }) {
           </ul>
         </div>
 
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <Options title="Buy (managed)" tools={list(cap.buy)} empty="No managed option in the catalog yet." highlight={verdict.pick === "buy"} />
           <Options title="Self-host (open source)" tools={list(cap.selfHost)} empty="No self-hosted option in the catalog." highlight={verdict.pick === "self-host"} />
         </div>

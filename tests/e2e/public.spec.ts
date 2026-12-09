@@ -99,6 +99,16 @@ test.describe("public discovery", () => {
 
   test("explore sorting A–Z orders cards alphabetically", async ({ page }) => {
     await page.goto("/explore?sort=az");
+    // URL filters are applied after hydration (the full index is prerendered),
+    // so wait for the explorer to reflect the deep link before sampling cards.
+    await expect(page.getByLabel("Sort tools")).toHaveValue("az");
+    await expect
+      .poll(async () => {
+        const current = await page.getByTestId("tool-card").locator("h3").allTextContents();
+        if (current.length === 0) return false;
+        return current.slice(0, 10).join("|") === [...current].sort((a, b) => a.localeCompare(b)).slice(0, 10).join("|");
+      })
+      .toBe(true);
     const names = await page.getByTestId("tool-card").locator("h3").allTextContents();
     const sorted = [...names].sort((a, b) => a.localeCompare(b));
     expect(names.slice(0, 10)).toEqual(sorted.slice(0, 10));

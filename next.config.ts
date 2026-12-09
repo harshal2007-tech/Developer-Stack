@@ -42,6 +42,17 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   cacheComponents: true,
+  // Cache lifetimes for `use cache` scopes (the Cache Components model that
+  // replaced the route-segment `revalidate` option in this Next.js version).
+  // Short revalidate keeps HTML entry points from lingering stale in the CDN
+  // after a deploy; versioned /_next/static assets stay immutable.
+  cacheLife: {
+    default: {
+      stale: 30,
+      revalidate: 60,
+      expire: 86400,
+    },
+  },
   // Every category and tool URL is prerendered via generateStaticParams, so
   // per-link prefetching (which knows each URL's params) suits this site better
   // than URL-independent App Shells.
@@ -52,6 +63,10 @@ const nextConfig: NextConfig = {
     // boundary in its prefetch pass, so only validate segments that opt in
     // with an explicit `instant` export.
     instantInsights: { validationLevel: "manual-warning" },
+    // Prerendered pages are content, not immutable files. Keep client-side
+    // navigations instant, but only for 30s so a fresh deployment is picked up
+    // quickly instead of lingering for the 5-minute default on every device.
+    staleTimes: { static: 30 },
   },
   turbopack: {
     rules: {

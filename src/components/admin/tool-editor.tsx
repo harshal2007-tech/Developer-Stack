@@ -97,7 +97,25 @@ function legacyPricing(model: PricingModel) {
 
 export function ToolEditor({ id }: { id?: string }) {
   const existing = useQuery(api.admin.getTool, id ? { id: id as Id<"tools"> } : "skip");
-  if (id && existing === undefined) return <p className="label animate-pulse text-muted">Loading…</p>;
+  if (id && existing === undefined) {
+    return (
+      <div className="space-y-6" role="status" aria-busy="true" aria-live="polite">
+        <span className="sr-only">Loading tool…</span>
+        <div className="space-y-3" aria-hidden="true">
+          <span className="skeleton block h-3 w-20" />
+          <span className="skeleton block h-9 w-72 max-w-full" />
+        </div>
+        <div className="panel space-y-4 p-6" aria-hidden="true">
+          {[0, 1, 2, 3, 4].map((i) => (
+            <div key={i} className="space-y-2">
+              <span className="skeleton block h-3 w-24" />
+              <span className="skeleton block h-11 w-full" />
+            </div>
+          ))}
+        </div>
+      </div>
+    );
+  }
   if (id && existing === null) return <p className="text-muted">Tool not found.</p>;
   const initial: FormState = existing
     ? {
@@ -349,7 +367,7 @@ function ToolForm({ id, initial, logoUrl }: { id?: string; initial: FormState; l
       <Section title="Classification">
         <fieldset className="sm:col-span-2">
           <legend className="label mb-3 text-muted">Categories (first checked = primary)</legend>
-          <div className="grid gap-2 sm:grid-cols-3">
+          <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
             {categories?.map((c) => (
               <label key={c._id} className="flex items-center gap-2.5 text-sm">
                 <input

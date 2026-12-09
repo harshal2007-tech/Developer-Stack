@@ -100,7 +100,7 @@ export function SiteHeader({ categories }: { categories: NavCategory[] }) {
 
           {menu === "build" ? (
             <MegaPanel>
-              <div className="grid gap-2 sm:grid-cols-3">
+              <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
                 {BUILD_LINKS.map((item) => (
                   <Link
                     key={item.href}
@@ -118,7 +118,7 @@ export function SiteHeader({ categories }: { categories: NavCategory[] }) {
                 ))}
               </div>
 
-              <div className="mt-5 grid gap-6 border-t border-line pt-5 lg:grid-cols-4">
+              <div className="mt-5 grid grid-cols-1 gap-6 border-t border-line pt-5 lg:grid-cols-4">
                 {FEATURE_GROUPS.map((g) => (
                   <div key={g.id}>
                     <p className="label px-3 text-[0.625rem] text-muted">{g.title}</p>

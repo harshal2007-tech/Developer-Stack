@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
+import { socialMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { getAllTools, getCategories } from "@/lib/catalog";
 import { SITE } from "@/lib/utils";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = socialMetadata({
   title: "About",
   description: "Why Developer AI Stack exists, how tools are selected and verified, and how to suggest changes.",
   alternates: { canonical: "/about" },
-};
+});
 
 const STEPS = ["Discover", "Choose", "Build", "Test", "Secure", "Deploy", "Monitor", "Maintain"];
 

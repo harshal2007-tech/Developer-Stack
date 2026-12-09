@@ -1,19 +1,21 @@
 import { ExternalLink } from "lucide-react";
 import type { Metadata } from "next";
+import { socialMetadata } from "@/lib/seo";
 import { Suspense } from "react";
 import { FeaturePage } from "@/components/feature-page";
 import { LicenseChecker } from "@/components/intel/license-checker";
+import { WorkbenchSkeleton } from "@/components/skeletons";
 import { COMMERCIAL_LABEL, FAMILY_HELP, FAMILY_LABEL, LICENSES, type LicenseFamily } from "@/data/licenses";
 import { stackPresets } from "@/data/stacks";
 import { getSlimTools } from "@/lib/catalog";
 import { cn, formatDay, outboundHref } from "@/lib/utils";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = socialMetadata({
   title: "License Awareness",
   description:
     "What MIT, Apache-2.0, GPL, AGPL, BSL, FSL, SSPL and AI model licenses allow — and a checker that scans your stack for copyleft, source-available and non-commercial terms.",
   alternates: { canonical: "/licenses" },
-};
+});
 
 const ORDER: LicenseFamily[] = ["permissive", "weak-copyleft", "strong-copyleft", "network-copyleft", "source-available", "model", "content"];
 
@@ -28,7 +30,7 @@ export default async function LicensesPage() {
         <h2 id="checker" className="sr-only">
           Stack license checker
         </h2>
-        <Suspense fallback={<p className="label text-muted">Loading…</p>}>
+        <Suspense fallback={<WorkbenchSkeleton />}>
           <LicenseChecker tools={tools} presets={stackPresets()} />
         </Suspense>
       </section>

@@ -59,7 +59,7 @@ export function CompatibilityChecker({ tools, presets }: { tools: SlimTool[]; pr
   }, [report.suggestions, known]);
 
   return (
-    <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_320px]">
+    <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1fr)_320px]">
       <div className="min-w-0 space-y-10">
         <ToolPicker tools={tools} value={selected} onChange={setSelected} max={MAX} label="Tools in your stack" />
 

@@ -1,16 +1,17 @@
 import type { Metadata } from "next";
+import { socialMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { FeatureIcon } from "@/components/feature-icon";
 import { PageHero } from "@/components/page-hero";
 import { FEATURE_GROUPS, FEATURES, featuresIn } from "@/data/features";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = socialMetadata({
   title: "Intelligence tools",
   description:
     "Plan, evaluate and maintain a tech stack: stack architect, comparisons, compatibility, costs, licenses, health, migrations and more — all grounded in official sources.",
   alternates: { canonical: "/intelligence" },
-};
+});
 
 const GROUP_ACCENTS = ["#ff5a1f", "#6ea8ff", "#ff5c8a", "#b18cff"];
 

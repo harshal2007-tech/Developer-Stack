@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { socialMetadata } from "@/lib/seo";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { FeaturePage } from "@/components/feature-page";
@@ -11,12 +12,12 @@ import { SETUP } from "@/data/setup";
 import { getAllTools } from "@/lib/catalog";
 import { LICENSE_TYPE_HELP, LICENSE_TYPE_LABEL, PRICING_MODEL_HELP, PRICING_MODEL_LABEL, type LicenseType, type PricingModel } from "@/lib/utils";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = socialMetadata({
   title: "Trust & Verification",
   description:
     "How every listing is sourced and verified: official links, pricing and license classification, GitHub data freshness, health scoring and attribution.",
   alternates: { canonical: "/trust" },
-};
+});
 
 const CATALOG_CHECKED = "December 5, 2026";
 

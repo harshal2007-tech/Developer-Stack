@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { socialMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { FeaturePage } from "@/components/feature-page";
 import { ApiPlayground } from "@/components/intel/api-playground";
@@ -7,11 +8,11 @@ import { API_GROUPS } from "@/data/apis";
 import { getSlimTools } from "@/lib/catalog";
 import { PRICING_MODEL_LABEL } from "@/lib/utils";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = socialMetadata({
   title: "API Discovery",
   description: "API clients, mocking tools, specs and gateways from the catalog — plus a browser-side playground to try public HTTP APIs such as GitHub, npm and OSV.",
   alternates: { canonical: "/apis" },
-};
+});
 
 export default async function ApisPage() {
   const tools = await getSlimTools();
@@ -40,7 +41,7 @@ export default async function ApisPage() {
               <section key={g.title} aria-label={g.title}>
                 <h3 className="font-display text-lg font-bold">{g.title}</h3>
                 <p className="text-sm text-muted">{g.blurb}</p>
-                <ul className="mt-3 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+                <ul className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
                   {list.map((t) => (
                     <li key={t.slug}>
                       <Link href={`/tools/${t.slug}`} className="panel flex items-center gap-3 p-4 transition hover:border-line-strong">

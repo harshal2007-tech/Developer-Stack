@@ -2,7 +2,7 @@
 
 import { Boxes, Check, CreditCard, GitBranch, Gift, LayoutGrid, RotateCcw, Search, Server, SlidersHorizontal, Sparkles, X } from "lucide-react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { useDeferredValue, useEffect, useMemo, useState, type CSSProperties, type ReactNode } from "react";
+import { Suspense, useCallback, useDeferredValue, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import type { ToolCardData } from "@/lib/catalog";
 import type { ToolFacts } from "@/lib/facts";
 import { useNow } from "@/lib/use-now";
@@ -144,29 +144,51 @@ export function ToolExplorer({
 }) {
   const router = useRouter();
   const pathname = usePathname();
-  const params = useSearchParams();
   const now = useNow();
   const ctx = useMemo<TraitCtx>(
     () => ({ now, commercial: new Set(facts?.commercial ?? []), noCard: new Set(facts?.noCard ?? []) }),
     [now, facts],
   );
 
-  const [init] = useState(() => initialState(new URLSearchParams(params.toString())));
-  const [query, setQuery] = useState(init.query);
-  const [view, setView] = useState<View>(init.view);
-  const [oss, setOss] = useState(init.oss);
-  const [price, setPrice] = useState(init.price);
-  const [kind, setKind] = useState(init.kind);
-  const [host, setHost] = useState(init.host);
-  const [traits, setTraits] = useState(init.traits);
-  const [category, setCategory] = useState(init.category);
-  const [sort, setSort] = useState<SortKey>(init.sort);
+  // The first render is the full, server-rendered index. URL filters are applied
+  // after hydration so crawlers and slow devices get cards immediately instead
+  // of an empty Suspense fallback (and the footer no longer jumps once it
+  // resolves). URL state stays shareable: the effect below writes it back.
+  const [query, setQuery] = useState("");
+  const [view, setView] = useState<View>("");
+  const [oss, setOss] = useState(false);
+  const [price, setPrice] = useState<Set<PricingModel>>(() => new Set());
+  const [kind, setKind] = useState<Set<string>>(() => new Set());
+  const [host, setHost] = useState<Set<string>>(() => new Set());
+  const [traits, setTraits] = useState<Set<string>>(() => new Set());
+  const [category, setCategory] = useState("");
+  const [sort, setSort] = useState<SortKey>("relevant");
   const [visible, setVisible] = useState(PAGE_SIZE);
   const [showFilters, setShowFilters] = useState(false);
+  const [urlReady, setUrlReady] = useState(false);
   const deferredQuery = useDeferredValue(query);
 
+  // Deep links are read by a tiny client boundary under its own Suspense. The
+  // explorer itself never calls `useSearchParams`, so the full index is still
+  // prerendered — crawlers and slow devices see cards, not a loading message.
+  const applyParams = useCallback((params: URLSearchParams) => {
+    const init = initialState(params);
+    if (init.query) setQuery(init.query);
+    if (init.view) setView(init.view);
+    if (init.oss) setOss(true);
+    if (init.price.size) setPrice(init.price);
+    if (init.kind.size) setKind(init.kind);
+    if (init.host.size) setHost(init.host);
+    if (init.traits.size) setTraits(init.traits);
+    if (init.category) setCategory(init.category);
+    if (init.sort !== "relevant") setSort(init.sort);
+    setUrlReady(true);
+  }, []);
+
   // Keep the URL in sync so filtered views are shareable and survive reloads.
+  // Wait until the deep-link read above is done so it cannot be overwritten.
   useEffect(() => {
+    if (!urlReady) return;
     const next = new URLSearchParams();
     if (deferredQuery.trim()) next.set("q", deferredQuery.trim());
     if (view) next.set("view", view);
@@ -178,9 +200,10 @@ export function ToolExplorer({
     if (category) next.set("category", category);
     if (sort !== "relevant") next.set("sort", sort);
     const qs = next.toString();
-    if (qs !== params.toString()) router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false });
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- params is read only for comparison
-  }, [deferredQuery, view, oss, price, kind, host, traits, category, sort, pathname, router]);
+    if (qs !== window.location.search.replace(/^\?/, "")) {
+      router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false });
+    }
+  }, [urlReady, deferredQuery, view, oss, price, kind, host, traits, category, sort, pathname, router]);
 
   const filterKey = [deferredQuery, view, oss, [...price], [...kind], [...host], [...traits], category, sort].join("|");
   // Start from the first page whenever the result set changes (adjusting state
@@ -332,6 +355,9 @@ export function ToolExplorer({
 
   return (
     <div>
+      <Suspense fallback={null}>
+        <UrlParamsSync onChange={applyParams} />
+      </Suspense>
       {/* The three primary options: open source and pricing stay visible above the results. */}
       <div role="group" aria-label={`Filter ${label} by open source and pricing`} className="grid grid-cols-1 gap-3 sm:grid-cols-3" data-testid="segment-filters">
         <SegmentButton
@@ -502,6 +528,21 @@ export function ToolExplorer({
       </div>
     </div>
   );
+}
+
+/** Isolated so `useSearchParams` only opts this boundary into client rendering. */
+function UrlParamsSync({ onChange }: { onChange: (params: URLSearchParams) => void }) {
+  const params = useSearchParams();
+  // Apply the deep link exactly once. Listening to every params identity change
+  // would re-apply stale filters right after the user's own action (e.g. Reset)
+  // calls router.replace, so the two URL writers would fight each other.
+  const applied = useRef(false);
+  useEffect(() => {
+    if (applied.current) return;
+    applied.current = true;
+    onChange(new URLSearchParams(params.toString()));
+  }, [params, onChange]);
+  return null;
 }
 
 function SegmentButton({

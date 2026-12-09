@@ -6,6 +6,7 @@ import { Checklist } from "@/components/checklist";
 import { CopyButton } from "@/components/copy-button";
 import { EFFORT_LABEL, MIGRATIONS, SOURCE_LABEL, type Migration } from "@/data/migrations";
 import { getSlimTools } from "@/lib/catalog";
+import { socialMetadata } from "@/lib/seo";
 import { displayHost, formatDay, outboundHref } from "@/lib/utils";
 
 const slugOf = (m: Migration) => `${m.from}-to-${m.to}`;
@@ -19,13 +20,13 @@ export async function generateMetadata({ params }: PageProps<"/migrate/[path]">)
   const { path } = await params;
   const m = find(path);
   if (!m) return { title: "Migration not found" };
-  return {
+  return socialMetadata({
     title: `Migrate: ${m.title}`,
     description: m.official
       ? `A checklist for migrating ${m.title}, with the commands and caveats from the official guide.`
       : `We checked for an official ${m.title} migration guide and found none. Here's what we looked at.`,
     alternates: { canonical: `/migrate/${path}` },
-  };
+  });
 }
 
 export default async function MigrationPage({ params }: PageProps<"/migrate/[path]">) {

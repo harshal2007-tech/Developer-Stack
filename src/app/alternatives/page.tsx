@@ -1,24 +1,26 @@
 import type { Metadata } from "next";
+import { socialMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { Suspense } from "react";
 import { FeaturePage } from "@/components/feature-page";
 import { AlternativesResults } from "@/components/intel/alternatives-results";
 import { UrlToolPicker } from "@/components/intel/url-tool-picker";
+import { WorkbenchSkeleton } from "@/components/skeletons";
 import { categoryMeta } from "@/components/tool-card";
 import { getCategories, getSlimTools, getTool } from "@/lib/catalog";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = socialMetadata({
   title: "Alternatives Finder",
   description: "Find alternatives to any developer tool, filtered by open source, free plans, self-hosting, beginner friendliness and recent activity.",
   alternates: { canonical: "/alternatives" },
-};
+});
 
 const START = ["firebase", "auth0", "vercel", "jest", "heroku-free", "datadog", "github-copilot", "postman"];
 
 export default function AlternativesPage({ searchParams }: PageProps<"/alternatives">) {
   return (
     <FeaturePage href="/alternatives">
-      <Suspense fallback={<p className="label text-muted">Loading…</p>}>
+      <Suspense fallback={<WorkbenchSkeleton />}>
         <Finder searchParams={searchParams} />
       </Suspense>
     </FeaturePage>

@@ -1,17 +1,18 @@
 import { ArrowRight } from "lucide-react";
 import type { Metadata } from "next";
+import { socialMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { FeaturePage } from "@/components/feature-page";
 import { EFFORT_LABEL, MIGRATIONS, SOURCE_LABEL } from "@/data/migrations";
 import { getSlimTools } from "@/lib/catalog";
 import { cn } from "@/lib/utils";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = socialMetadata({
   title: "Migration Assistant",
   description:
     "Step-by-step migration checklists — Jest to Vitest, Heroku to Render, Auth0 to Clerk, Firebase to Supabase and more — built from each project's official guide.",
   alternates: { canonical: "/migrate" },
-};
+});
 
 const migrationSlug = (from: string, to: string) => `${from}-to-${to}`;
 
@@ -30,7 +31,7 @@ export default async function MigratePage() {
         </>
       }
     >
-      <ul className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+      <ul className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
         {official.map((m) => (
           <li key={migrationSlug(m.from, m.to)}>
             <Link href={`/migrate/${migrationSlug(m.from, m.to)}`} className="panel flex h-full flex-col gap-3 p-5 transition hover:border-line-strong hover:shadow-[var(--shadow-md)]" data-testid="migration-card">
@@ -54,7 +55,7 @@ export default async function MigratePage() {
           We looked for an official guide from either project and didn&apos;t find one. Third-party tutorials exist for some of these, but we don&apos;t turn
           them into checklists.
         </p>
-        <ul className="mt-5 grid gap-3 md:grid-cols-2">
+        <ul className="mt-5 grid grid-cols-1 gap-3 md:grid-cols-2">
           {missing.map((m) => (
             <li key={migrationSlug(m.from, m.to)}>
               <Link href={`/migrate/${migrationSlug(m.from, m.to)}`} className="flex items-center justify-between gap-3 rounded-lg border border-dashed border-line-strong p-4 hover:bg-surface-2">

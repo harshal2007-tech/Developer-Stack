@@ -1,16 +1,17 @@
 import { ArrowRight } from "lucide-react";
 import type { Metadata } from "next";
+import { socialMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { FeaturePage } from "@/components/feature-page";
 import { ToolLogo } from "@/components/tool-logo";
 import { WORKFLOWS } from "@/data/workflows";
 import { getSlimTools } from "@/lib/catalog";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = socialMetadata({
   title: "Developer Workflows",
   description: "Step-by-step workflows for SaaS apps, AI chatbots, e-commerce, portfolios, authentication, databases, admin dashboards and deployment.",
   alternates: { canonical: "/workflows" },
-};
+});
 
 const LEVEL_TONE: Record<string, string> = {
   Beginner: "#7ee787",
@@ -35,7 +36,7 @@ export default async function WorkflowsPage() {
         { label: "Levels", value: "Beginner → Intermediate" },
       ]}
     >
-      <ul className="grid gap-5 md:grid-cols-2 xl:grid-cols-3" data-testid="workflow-list">
+      <ul className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3" data-testid="workflow-list">
         {WORKFLOWS.map((w) => {
           const tone = LEVEL_TONE[w.level] ?? "#9aa2ac";
           return (

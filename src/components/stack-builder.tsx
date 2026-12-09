@@ -77,7 +77,7 @@ export function StackBuilder({ stacks, tools }: { stacks: StackRecipe[]; tools: 
           </span>
           <span className="label text-muted">What are you building?</span>
         </legend>
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4" role="radiogroup">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4" role="radiogroup">
           {stacks.map((s) => {
             const Icon = ICONS[s.icon];
             const active = s.id === stack?.id;

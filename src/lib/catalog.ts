@@ -258,7 +258,7 @@ export type Category = {
 export async function getCategories(): Promise<Category[]> {
   "use cache";
   cacheTag(CATALOG_TAG);
-  cacheLife("hours");
+  cacheLife("minutes");
   const counts = new Map<string, number>();
   for (const tool of publishedTools()) {
     for (const slug of tool.categories) counts.set(slug, (counts.get(slug) ?? 0) + 1);
@@ -284,7 +284,7 @@ export async function getCategory(slug: string) {
 export async function getAllTools(): Promise<ToolCard[]> {
   "use cache";
   cacheTag(CATALOG_TAG);
-  cacheLife("hours");
+  cacheLife("minutes");
   return [...publishedTools()]
     .sort((a, b) => a.name.localeCompare(b.name))
     .map(toCard);
@@ -317,7 +317,7 @@ export type ToolDetail = ToolCard & {
 export async function getTool(slug: string): Promise<ToolDetail | null> {
   "use cache";
   cacheTag(CATALOG_TAG);
-  cacheLife("hours");
+  cacheLife("minutes");
   const tool = TOOLS_BY_SLUG.get(slug);
   if (!tool || tool.status !== "published") return null;
 
@@ -403,7 +403,7 @@ export async function getSlugs(): Promise<{
 }> {
   "use cache";
   cacheTag(CATALOG_TAG);
-  cacheLife("hours");
+  cacheLife("minutes");
   return {
     tools: publishedTools().map((tool) => ({ slug: tool.slug, updatedAt: tool.updatedAt })),
     categories: CATEGORY_SEEDS.map((category) => category.slug),
@@ -439,7 +439,7 @@ export type RepoRow = {
 export async function getRepositories(): Promise<RepoRow[]> {
   "use cache";
   cacheTag(CATALOG_TAG);
-  cacheLife("hours");
+  cacheLife("minutes");
   const rows: RepoRow[] = [];
   for (const tool of publishedTools()) {
     if (!tool.repo) continue;
@@ -546,7 +546,7 @@ function mergeRestDetail(base: RepoDetail | null, api: GitHubApiRepository): Rep
 export async function getExplorerRepositories(): Promise<RepoRow[]> {
   "use cache";
   cacheTag(CATALOG_TAG);
-  cacheLife("hours");
+  cacheLife("minutes");
 
   const base = await getRepositories();
   const overlay = getGitHubApiSnapshot();

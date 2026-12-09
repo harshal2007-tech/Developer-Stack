@@ -1,16 +1,18 @@
 import type { Metadata } from "next";
+import { socialMetadata } from "@/lib/seo";
 import { Suspense } from "react";
 import { FeaturePage } from "@/components/feature-page";
+import { WorkbenchSkeleton } from "@/components/skeletons";
 import { StackBuilder } from "@/components/stack-builder";
 import { STACKS } from "@/data/stacks";
 import { getSlimTools } from "@/lib/catalog";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = socialMetadata({
   title: "Stack Architect — build my tech stack",
   description:
     "Pick the type of app you're building and your requirements — open source, self-hosted, free, beginner friendly — and get a tool for every layer with reasons, alternatives and documented integrations.",
   alternates: { canonical: "/stack-builder" },
-};
+});
 
 export default async function StackBuilderPage() {
   const tools = await getSlimTools();
@@ -26,7 +28,7 @@ export default async function StackBuilderPage() {
         { label: "Constraint aware", value: "OSS · Self-host · Budget" },
       ]}
     >
-      <Suspense fallback={<p className="label text-muted">Loading…</p>}>
+      <Suspense fallback={<WorkbenchSkeleton panels={3} />}>
         <StackBuilder stacks={STACKS} tools={bySlug} />
       </Suspense>
     </FeaturePage>

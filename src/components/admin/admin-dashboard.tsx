@@ -7,6 +7,7 @@ import { useMemo, useState } from "react";
 import { api } from "../../../convex/_generated/api";
 import type { Id } from "../../../convex/_generated/dataModel";
 import { refreshCatalog } from "@/app/admin/actions";
+import { TableSkeleton } from "@/components/skeletons";
 import { LICENSE_TYPE_LABEL, PRICING_LABEL, PRICING_MODEL_LABEL, cn, formatDate } from "@/lib/utils";
 
 export function AdminDashboard() {
@@ -39,7 +40,34 @@ export function AdminDashboard() {
     setTimeout(() => setNotice(null), 2500);
   }
 
-  if (tools === undefined) return <p className="label animate-pulse text-muted">Loading tools…</p>;
+  if (tools === undefined) {
+    return (
+      <div>
+        <div className="flex flex-wrap items-end justify-between gap-4" aria-hidden="true">
+          <div className="space-y-2">
+            <span className="skeleton block h-3 w-14" />
+            <span className="skeleton block h-9 w-64 max-w-full" />
+          </div>
+          <div className="flex gap-3">
+            <span className="skeleton h-11 w-28" />
+            <span className="skeleton h-11 w-28" />
+          </div>
+        </div>
+        <ul className="mt-8 grid grid-cols-2 gap-4 lg:grid-cols-4" aria-hidden="true">
+          {[0, 1, 2, 3].map((i) => (
+            <li key={i} className="panel h-16" />
+          ))}
+        </ul>
+        <div className="mt-8 flex flex-col gap-3 sm:flex-row" aria-hidden="true">
+          <span className="skeleton h-11 flex-1" />
+          <span className="skeleton h-11 sm:w-56" />
+        </div>
+        <div className="mt-8">
+          <TableSkeleton rows={8} columns={5} />
+        </div>
+      </div>
+    );
+  }
 
   const stats = {
     total: tools.length,

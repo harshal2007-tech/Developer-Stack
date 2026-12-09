@@ -10,9 +10,18 @@ export function AdminGate({ children }: { children: ReactNode }) {
   const { isAuthenticated, isLoading } = useConvexAuth();
   const isAdmin = useQuery(api.admin.isAdmin, isAuthenticated ? {} : "skip");
 
-  if (isLoading) return <p className="label animate-pulse text-muted">Checking access…</p>;
+  if (isLoading || (isAuthenticated && isAdmin === undefined)) {
+    return (
+      <div className="panel max-w-xl space-y-4 p-8" role="status" aria-busy="true" aria-live="polite">
+        <span className="sr-only">Checking access…</span>
+        <span className="skeleton block h-3 w-20" aria-hidden="true" />
+        <span className="skeleton block h-8 w-2/3" aria-hidden="true" />
+        <span className="skeleton block h-3 w-full" aria-hidden="true" />
+        <span className="skeleton block h-3 w-4/5" aria-hidden="true" />
+      </div>
+    );
+  }
   if (!isAuthenticated) return <AdminSignIn />;
-  if (isAdmin === undefined) return <p className="label animate-pulse text-muted">Checking access…</p>;
   if (!isAdmin) {
     return (
       <div className="panel max-w-xl p-8" data-testid="admin-denied">

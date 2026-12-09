@@ -1,16 +1,17 @@
 import { Bookmark } from "lucide-react";
 import type { Metadata } from "next";
+import { socialMetadata } from "@/lib/seo";
 import { BookmarksView } from "@/components/bookmarks-view";
 import { PageHero } from "@/components/page-hero";
 import { categoryMeta } from "@/components/tool-card";
 import { getAllTools, getCategories } from "@/lib/catalog";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = socialMetadata({
   title: "Bookmarks",
   description: "Tools you saved while exploring the Developer AI Stack catalog, kept in your browser.",
   robots: { index: false, follow: true },
   alternates: { canonical: "/bookmarks" },
-};
+});
 
 export default async function BookmarksPage() {
   const [categories, tools] = await Promise.all([getCategories(), getAllTools()]);

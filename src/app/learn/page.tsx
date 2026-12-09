@@ -1,5 +1,6 @@
 import { ArrowUpRight, BookOpen } from "lucide-react";
 import type { Metadata } from "next";
+import { socialMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { FeaturePage } from "@/components/feature-page";
 import { ToolLogo } from "@/components/tool-logo";
@@ -7,12 +8,12 @@ import { LEARNING_PATHS } from "@/data/learning";
 import { getSlimTools } from "@/lib/catalog";
 import { PRICING_MODEL_LABEL, displayHost, outboundHref } from "@/lib/utils";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = socialMetadata({
   title: "Groundwork",
   description:
     "Free learning paths for web development, frontend, backend, AI engineering, DevOps and security, linking free courses with each tool's official docs.",
   alternates: { canonical: "/learn" },
-};
+});
 
 export default async function LearnPage() {
   const tools = await getSlimTools();
@@ -50,7 +51,7 @@ export default async function LearnPage() {
               <span className="chip">{path.level}</span>
             </div>
             <p className="mt-1 text-muted">{path.blurb}</p>
-            <ol className="mt-5 grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+            <ol className="mt-5 grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">
               {path.steps.map((step, i) => {
                 const tool = bySlug.get(step.slug);
                 if (!tool) return null;
@@ -91,7 +92,7 @@ export default async function LearnPage() {
           All groundwork resources
         </h2>
         <p className="mt-1 text-muted">{learning.length} free and freemium courses, references and programs in the catalog.</p>
-        <ul className="mt-5 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+        <ul className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
           {learning.map((t) => (
             <li key={t.slug}>
               <Link href={`/tools/${t.slug}`} className="panel flex h-full flex-col gap-1 p-4 transition hover:border-line-strong">

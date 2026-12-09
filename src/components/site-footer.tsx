@@ -44,7 +44,7 @@ export function SiteFooter({ categories }: { categories: FooterCategory[] }) {
           </div>
         </div>
 
-        <div className="grid gap-10 py-12 md:grid-cols-2 lg:grid-cols-6">
+        <div className="grid grid-cols-1 gap-10 py-12 md:grid-cols-2 lg:grid-cols-6">
           <div className="lg:col-span-2">
             <Link href="/" aria-label="Developer AI Stack home">
               <BrandLockup size={40} nameClassName="text-xl" />

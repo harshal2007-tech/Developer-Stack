@@ -63,8 +63,8 @@ export default async function HomePage() {
         <Starburst size={30} className="pointer-events-none absolute right-8 top-40 hidden -rotate-6 text-[var(--pop-violet)] xl:block" />
 
         <div className="relative mx-auto max-w-[1440px] px-4 pb-16 pt-12 sm:px-8 lg:pb-20 lg:pt-16 xl:px-12">
-          <div className="grid items-center gap-14 lg:grid-cols-[minmax(0,1fr)_400px] lg:gap-12 xl:grid-cols-[minmax(0,680px)_minmax(0,1fr)]">
-            <div>
+          <div className="grid min-w-0 items-center gap-14 lg:grid-cols-[minmax(0,1fr)_400px] lg:gap-12 xl:grid-cols-[minmax(0,680px)_minmax(0,1fr)]">
+            <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
                 <span className="sticker -rotate-1 px-3.5 py-1.5">
                   <span className="relative flex h-2 w-2" aria-hidden="true">
@@ -155,7 +155,7 @@ export default async function HomePage() {
             </div>
 
             {/* Stack preview — a tilted stack of printed cards. */}
-            <div className="mx-auto w-full max-w-[440px] lg:mr-0 xl:max-w-[450px]">
+            <div className="mx-auto w-full max-w-[440px] min-w-0 lg:mr-0 xl:max-w-[450px]">
               <div className="relative">
               <div
                 aria-hidden="true"
@@ -172,7 +172,6 @@ export default async function HomePage() {
               <Link
                 href="/stack-builder?type=saas"
                 className="group relative block overflow-hidden rounded-md border-2 border-text bg-surface shadow-[9px_9px_0_var(--text)] transition duration-300 hover:-translate-y-1.5 hover:-rotate-[1.2deg] hover:shadow-[12px_12px_0_var(--text)]"
-                aria-label="View the recommended SaaS stack"
               >
                 <div className="flex h-12 items-center justify-between gap-2 border-b-2 border-text bg-text px-4 text-surface">
                   <span className="flex items-center gap-1.5" aria-hidden="true">
@@ -269,7 +268,7 @@ export default async function HomePage() {
         {/* ── Categories ──────────────────────────────────── */}
         <section className="py-14" aria-label="Browse by category">
           <SectionHeader icon={<LayoutGrid size={13} aria-hidden="true" />} eyebrow="Browse by layer" title="Find your category" href="/explore" linkLabel="All tools" />
-          <ul className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          <ul className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {categories.map((c, index) => {
               const palette = meta[c.slug];
               const accent = palette?.accent ?? c.accent;
@@ -341,7 +340,7 @@ export default async function HomePage() {
                   {STACKS.length} app types / {stackLayers} layers covered
                 </p>
               </div>
-              <ul className="grid gap-2 sm:grid-cols-2">
+              <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                 {STACKS.map((s, i) => {
                   const color = STACK_COLORS[i % STACK_COLORS.length];
                   const Icon = STACK_ICONS[s.icon];

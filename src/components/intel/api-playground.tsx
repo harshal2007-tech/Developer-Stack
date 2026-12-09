@@ -5,6 +5,7 @@ import { useState } from "react";
 import { API_HOSTS, API_PRESETS } from "@/data/apis";
 import { cn, outboundHref } from "@/lib/utils";
 import { CopyButton } from "../copy-button";
+import { ApiResponseSkeleton } from "../skeletons";
 
 type Result =
   | { kind: "ok"; status: number; statusText: string; ms: number; size: number; contentType: string; headers: [string, string][]; body: string; truncated: boolean }
@@ -99,7 +100,7 @@ export function ApiPlayground() {
       : `const res = await fetch(${JSON.stringify(url)});\nconst data = await res.json();`;
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[280px_minmax(0,1fr)]">
+    <div className="grid grid-cols-1 gap-6 lg:grid-cols-[280px_minmax(0,1fr)]">
       <div>
         <p className="label mb-2 text-muted">Examples</p>
         <ul className="space-y-1" role="list">
@@ -171,6 +172,7 @@ export function ApiPlayground() {
         </form>
 
         <div aria-live="polite">
+          {busy ? <ApiResponseSkeleton /> : null}
           {result?.kind === "error" ? <p className="rounded-lg border note-bad p-4 text-sm">{result.message}</p> : null}
           {result?.kind === "ok" ? (
             <div className="rounded-lg border border-line" data-testid="api-response">
@@ -198,7 +200,7 @@ export function ApiPlayground() {
           ) : null}
         </div>
 
-        <div className="grid gap-4 xl:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 xl:grid-cols-2">
           <Snippet title="curl" code={curl} />
           <Snippet title="JavaScript (fetch)" code={js} />
         </div>

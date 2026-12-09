@@ -5,6 +5,7 @@ import { useState, type FormEvent } from "react";
 import { api } from "../../../convex/_generated/api";
 import type { Doc, Id } from "../../../convex/_generated/dataModel";
 import { refreshCatalog } from "@/app/admin/actions";
+import { TableSkeleton } from "../skeletons";
 import { CategoryIcon } from "../icons";
 
 type CategoryForm = Omit<Doc<"categories">, "_id" | "_creationTime">;
@@ -29,7 +30,7 @@ export function CategoryManager() {
     }
   }
 
-  if (categories === undefined) return <p className="label animate-pulse text-muted">Loading…</p>;
+  if (categories === undefined) return <TableSkeleton rows={6} columns={3} />;
 
   const set = (key: keyof CategoryForm, value: string) =>
     setEditing((cur) => (cur ? { ...cur, form: { ...cur.form, [key]: key === "order" ? Number(value) : value } } : cur));

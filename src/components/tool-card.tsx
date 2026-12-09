@@ -128,7 +128,7 @@ export function ToolCard({
             Visit ↗
           </a>
           <Link href={`/tools/${tool.slug}`} className="btn btn-outline h-10 min-w-0 flex-1 px-2 text-[0.625rem]">
-            Learn more
+            Learn more<span className="sr-only"> about {tool.name}</span>
           </Link>
           <ShareButton title={tool.name} path={`/tools/${tool.slug}`} compact />
         </div>

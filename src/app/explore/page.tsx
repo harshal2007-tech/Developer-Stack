@@ -1,17 +1,17 @@
 import type { Metadata } from "next";
-import { Suspense } from "react";
+import { socialMetadata } from "@/lib/seo";
 import { Starburst, Squiggle } from "@/components/decor";
 import { categoryMeta } from "@/components/tool-card";
 import { ToolExplorer } from "@/components/tool-explorer";
 import { getAllTools, getCategories } from "@/lib/catalog";
 import { toolFacts } from "@/lib/facts";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = socialMetadata({
   title: "Explore all developer tools",
   description:
     "Search every verified developer tool, open-source project, AI model and MCP server, then narrow by category, tool type, hosting and pricing.",
   alternates: { canonical: "/explore" },
-};
+});
 
 export default async function ExplorePage() {
   const [categories, tools] = await Promise.all([getCategories(), getAllTools()]);
@@ -61,14 +61,12 @@ export default async function ExplorePage() {
       </div>
 
       <div className="mx-auto max-w-[1440px] px-4 py-10 sm:px-8 xl:px-12">
-        <Suspense fallback={<p className="label text-muted">Loading tools…</p>}>
-          <ToolExplorer
-            tools={tools}
-            categories={categoryMeta(categories)}
-            categoryOptions={categories.map((c) => ({ slug: c.slug, name: c.name }))}
-            facts={toolFacts(tools)}
-          />
-        </Suspense>
+        <ToolExplorer
+          tools={tools}
+          categories={categoryMeta(categories)}
+          categoryOptions={categories.map((c) => ({ slug: c.slug, name: c.name }))}
+          facts={toolFacts(tools)}
+        />
       </div>
     </>
   );

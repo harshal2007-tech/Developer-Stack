@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useMemo, useSyncExternalStore } from "react";
 import type { CategoryMeta } from "@/components/tool-card";
 import { ToolCard } from "@/components/tool-card";
+import { BookmarksSkeleton } from "@/components/skeletons";
 import type { ToolCardData } from "@/lib/catalog";
 import { clearBookmarks, useBookmarkSlugs } from "@/lib/bookmarks";
 
@@ -21,13 +22,7 @@ export function BookmarksView({ tools, categories }: { tools: ToolCardData[]; ca
   const bySlug = useMemo(() => new Map(tools.map((tool) => [tool.slug, tool])), [tools]);
   const saved = slugs.map((slug) => bySlug.get(slug)).filter((tool): tool is ToolCardData => tool !== undefined);
 
-  if (!hydrated) {
-    return (
-      <p className="label text-muted" role="status">
-        Loading bookmarks…
-      </p>
-    );
-  }
+  if (!hydrated) return <BookmarksSkeleton />;
 
   if (saved.length === 0) {
     return (

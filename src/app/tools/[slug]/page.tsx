@@ -24,6 +24,7 @@ import { ToolCard, categoryMeta } from "@/components/tool-card";
 import { ToolLogo } from "@/components/tool-logo";
 import { getCategories, getSlugs, getTool, type ToolDetail } from "@/lib/catalog";
 import { HEALTH_HELP, HEALTH_LABEL, HEALTH_TONE, repoHealth } from "@/lib/intel/health";
+import { socialMetadata } from "@/lib/seo";
 import { TrustBadge } from "@/lib/trust";
 import { RelativeTime } from "@/lib/use-now";
 import {
@@ -53,12 +54,12 @@ export async function generateMetadata({ params }: PageProps<"/tools/[slug]">): 
   const tool = await getTool(slug);
   if (!tool) return { title: "Tool not found" };
   const title = `${tool.name} — ${tool.tagline}`;
-  return {
+  return socialMetadata({
     title,
     description: tool.description.slice(0, 300),
     alternates: { canonical: `/tools/${slug}` },
     openGraph: { title, description: tool.tagline, url: `/tools/${slug}`, type: "article" },
-  };
+  });
 }
 
 const HOSTING_STEP: Record<string, string> = {
@@ -225,7 +226,7 @@ export default async function ToolPage({ params }: PageProps<"/tools/[slug]">) {
 
           <BeginnerGuide tool={tool} />
 
-          <div className="grid gap-10 md:grid-cols-2">
+          <div className="grid grid-cols-1 gap-10 md:grid-cols-2">
             <ListBlock eyebrow="[ Features ]" title="Main features" items={tool.features} color="var(--terminal)" />
             <ListBlock eyebrow="[ Use cases ]" title="What it's used for" items={tool.useCases} color="var(--ring)" />
             <ListBlock eyebrow="[ + ]" title="Advantages" items={tool.pros} color="var(--terminal)" icon="check" />
@@ -245,7 +246,7 @@ export default async function ToolPage({ params }: PageProps<"/tools/[slug]">) {
               </Link>
             </div>
             {tool.alternatives.length ? (
-              <ul className="mt-6 grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
+              <ul className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-3">
                 {tool.alternatives.map((t) => (
                   <li key={t.id}>
                     <ToolCard tool={t} categories={meta} />
@@ -303,7 +304,7 @@ export default async function ToolPage({ params }: PageProps<"/tools/[slug]">) {
           <h2 id="related-heading" className="mt-2 font-display text-3xl font-bold">
             Related tools
           </h2>
-          <ul className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <ul className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {tool.related.map((t) => (
               <li key={t.id}>
                 <ToolCard tool={t} categories={meta} />
@@ -428,7 +429,7 @@ function RepositorySection({ repo }: { repo: NonNullable<ToolDetail["repoDetail"
         ))}
       </dl>
 
-      <div className="mt-6 grid gap-6 md:grid-cols-2">
+      <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2">
         <div className="panel p-5">
           <p className="label text-[0.625rem] text-muted">Maintenance health</p>
           <p className="mt-2 flex items-center gap-3">

@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { ToolLogo } from "@/components/tool-logo";
 import { WORKFLOWS, workflowById } from "@/data/workflows";
 import { getSlimTools } from "@/lib/catalog";
+import { socialMetadata } from "@/lib/seo";
 import type { SlimTool } from "@/lib/slim";
 import { PRICING_MODEL_LABEL, displayHost, outboundHref } from "@/lib/utils";
 
@@ -16,7 +17,7 @@ export async function generateMetadata({ params }: PageProps<"/workflows/[id]">)
   const { id } = await params;
   const w = workflowById(id);
   if (!w) return { title: "Workflow not found" };
-  return { title: w.title, description: w.summary, alternates: { canonical: `/workflows/${w.id}` } };
+  return socialMetadata({ title: w.title, description: w.summary, alternates: { canonical: `/workflows/${w.id}` } });
 }
 
 export default async function WorkflowPage({ params }: PageProps<"/workflows/[id]">) {
@@ -62,7 +63,7 @@ export default async function WorkflowPage({ params }: PageProps<"/workflows/[id
       <div className="mx-auto max-w-[1100px] px-4 py-10 sm:px-8">
 
       <Section n="01" title="What you need">
-        <ul className="grid gap-2 sm:grid-cols-2">
+        <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2">
           {w.needs.map((n) => (
             <li key={n} className="panel px-4 py-3 text-sm">
               {n}
@@ -72,7 +73,7 @@ export default async function WorkflowPage({ params }: PageProps<"/workflows/[id
       </Section>
 
       <Section n="02" title="Recommended tools">
-        <ul className="grid gap-3 md:grid-cols-2" data-testid="workflow-tools">
+        <ul className="grid grid-cols-1 gap-3 md:grid-cols-2" data-testid="workflow-tools">
           {w.tools.map((t) => {
             const tool = bySlug.get(t.slug);
             if (!tool) return null;

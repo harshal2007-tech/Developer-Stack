@@ -32,7 +32,7 @@ export function BlueprintGenerator({ tools, presets }: { tools: SlimTool[]; pres
 
   return (
     <div className="space-y-10">
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_300px]">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_300px]">
         <div className="space-y-5">
           <label className="block max-w-sm">
             <span className="label mb-2 block text-muted">Project name</span>
@@ -123,7 +123,7 @@ export function BlueprintGenerator({ tools, presets }: { tools: SlimTool[]; pres
             </ol>
           </section>
 
-          <div className="grid gap-6 lg:grid-cols-2">
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
             <section aria-labelledby="env" className="min-w-0">
               <div className="flex items-center justify-between gap-3">
                 <h2 id="env" className="font-display text-xl font-bold">

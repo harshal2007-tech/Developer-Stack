@@ -112,7 +112,7 @@ export function ArchitectureVisualizer({ tools, presets }: { tools: SlimTool[]; 
 
   return (
     <div className="space-y-8">
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_300px]">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_300px]">
         <ToolPicker tools={tools} value={selected} onChange={setSelected} max={20} label="Tools in your stack" />
         <div className="panel p-4">
           <p className="label text-[0.625rem] text-muted">Load a stack</p>

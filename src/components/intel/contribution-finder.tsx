@@ -90,7 +90,7 @@ export function ContributionFinder({ repos, categories }: { repos: RepoRow[]; ca
           Has a CONTRIBUTING guide
         </label>
       </div>
-      <ul className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+      <ul className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
         {filtered.slice(0, 60).map(({ row, repo }) => (
           <li key={row.slug} className="panel flex flex-col gap-3 p-5" data-testid="contribute-card">
             <div>

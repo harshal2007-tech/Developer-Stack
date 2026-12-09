@@ -114,7 +114,7 @@ export function AlternativesResults({
         {filtered.length} {filtered.length === 1 ? "alternative" : "alternatives"} to {base.name}
       </p>
       {filtered.length ? (
-        <ul className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
+        <ul className="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-3">
           {filtered.slice(0, 24).map((r) => (
             <li key={r.tool.slug} className="flex flex-col gap-2">
               <ToolCard tool={r.tool} categories={categories} />

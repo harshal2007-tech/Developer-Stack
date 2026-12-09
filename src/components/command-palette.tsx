@@ -6,6 +6,7 @@ import { useEffect, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboa
 import { FEATURES } from "@/data/features";
 import { PRICING_MODEL_LABEL, cn, type PricingModel } from "@/lib/utils";
 import { FeatureIcon } from "./feature-icon";
+import { PaletteResultsSkeleton } from "./skeletons";
 
 type IndexTool = {
   slug: string;
@@ -297,15 +298,17 @@ function PaletteDialog({ onClose }: { onClose: () => void }) {
         </div>
         <ul ref={listRef} id="palette-results" role="listbox" aria-label="Results" className="max-h-[min(60vh,460px)] overflow-y-auto p-2">
           {items.length === 0 ? (
-            <li className="px-3 py-8 text-center text-sm text-muted" role="presentation">
-              {failed
-                ? "Search is unavailable right now. Try the Explore page."
-                : index
-                  ? query.trim()
-                    ? "No matches."
-                    : "Type to search tools, categories and features."
-                  : "Loading…"}
-            </li>
+            failed ? (
+              <li className="px-3 py-8 text-center text-sm text-muted" role="presentation">
+                Search is unavailable right now. Try the Explore page.
+              </li>
+            ) : index ? (
+              <li className="px-3 py-8 text-center text-sm text-muted" role="presentation">
+                {query.trim() ? "No matches." : "Type to search tools, categories and features."}
+              </li>
+            ) : (
+              <PaletteResultsSkeleton />
+            )
           ) : (
             items.map((item, i) => (
               <PaletteRow

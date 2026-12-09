@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
+import { socialMetadata } from "@/lib/seo";
 import { FeaturePage } from "@/components/feature-page";
 import { ContributionFinder } from "@/components/intel/contribution-finder";
 import { getCategories, getRepositories } from "@/lib/catalog";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = socialMetadata({
   title: "Contribution Finder",
   description: "Find open-source developer tools with open good-first-issue and help-wanted work, filtered by language and category.",
   alternates: { canonical: "/contribute" },
-};
+});
 
 export default async function ContributePage() {
   const [repos, categories] = await Promise.all([getRepositories(), getCategories()]);

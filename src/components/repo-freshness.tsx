@@ -11,7 +11,7 @@ export async function RepoFreshness() {
     return <p className="text-sm text-muted">No repository snapshots yet.</p>;
   }
   return (
-    <dl className="grid gap-3 sm:grid-cols-4" aria-live="polite">
+    <dl className="grid grid-cols-1 gap-3 sm:grid-cols-4" aria-live="polite">
       <div className="panel px-4 py-3">
         <dt className="label text-[0.625rem] text-muted">Repositories tracked</dt>
         <dd className="mt-1 font-display text-2xl font-bold">{status.total}</dd>

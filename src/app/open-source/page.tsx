@@ -1,16 +1,17 @@
 import { GitBranch } from "lucide-react";
 import type { Metadata } from "next";
+import { socialMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { OssExplorer } from "@/components/oss-explorer";
 import { PageHero } from "@/components/page-hero";
 import { getCategories, getExplorerRepositories, getRepoStatus } from "@/lib/catalog";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = socialMetadata({
   title: "Open Source Explorer",
   description:
     "Browse the open-source projects in the catalog with live GitHub stars, forks, commit activity, releases, licenses and archive warnings, plus verified free-domain offers.",
   alternates: { canonical: "/open-source" },
-};
+});
 
 export default async function OpenSourcePage() {
   const [rows, categories, status] = await Promise.all([getExplorerRepositories(), getCategories(), getRepoStatus()]);

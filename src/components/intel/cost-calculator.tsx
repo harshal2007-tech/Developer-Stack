@@ -76,7 +76,7 @@ export function CostCalculator({ tools, presets }: { tools: SlimTool[]; presets:
   ].join("\n");
 
   return (
-    <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_340px]">
+    <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1fr)_340px]">
       <div className="min-w-0 space-y-8">
         <ToolPicker tools={tools} value={selected} onChange={setSelected} max={15} label="Tools in your stack" />
         <p className="text-sm text-muted">

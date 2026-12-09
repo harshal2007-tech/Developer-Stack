@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Suspense } from "react";
 import { HeaderSquiggle, Starburst } from "@/components/decor";
 import { CategoryIcon } from "@/components/icons";
 import { ToolCard, categoryMeta, type CategoryMeta } from "@/components/tool-card";
@@ -10,6 +9,7 @@ import { Box3D } from "@/components/box-3d";
 import { STACKS } from "@/data/stacks";
 import { getAllTools, getCategories, getCategory, getSlugs, type ToolCardData } from "@/lib/catalog";
 import { toolFacts } from "@/lib/facts";
+import { socialMetadata } from "@/lib/seo";
 
 export async function generateStaticParams() {
   const { categories } = await getSlugs();
@@ -23,12 +23,12 @@ export async function generateMetadata({ params }: PageProps<"/category/[slug]">
   if (!category) return { title: "Category not found" };
   const title = `${category.name} tools`;
   const description = `${category.intro} Compare ${category.toolCount} verified ${category.name.toLowerCase()} tools by pricing, license and use case.`;
-  return {
+  return socialMetadata({
     title,
     description,
     alternates: { canonical: `/category/${slug}` },
     openGraph: { title, description, url: `/category/${slug}` },
-  };
+  });
 }
 
 const stars = (t: ToolCardData) => t.repo?.stars ?? 0;
@@ -102,27 +102,25 @@ export default async function CategoryPage({ params }: PageProps<"/category/[slu
       </section>
 
       <div className="mx-auto max-w-[1440px] px-4 py-10 sm:px-8 xl:px-12">
-        <Suspense fallback={<p className="label text-muted">Loading tools…</p>}>
-          <ToolExplorer
-            tools={inCategory}
-            categories={meta}
-            focusCategory={slug}
-            facts={toolFacts(inCategory)}
-            placeholder={`Search ${category.name.toLowerCase()} tools...`}
-            label={`${category.name} tools`}
-            highlights={
-              <>
-                <Rail title={slug === "ai-cli" ? "Terminal agents" : "Popular"} eyebrow="Most used" tools={popular} meta={meta} slug={slug} />
-                {slug === "ai-cli" && desktop.length ? (
-                  <div className="mt-12">
-                    <Rail title="Desktop workspaces" eyebrow="Windows, not prompts" tools={desktop} meta={meta} slug={slug} />
-                  </div>
-                ) : null}
-                <h2 className="border-t border-line pt-10 font-display text-2xl font-bold">All {category.name.toLowerCase()} tools</h2>
-              </>
-            }
-          />
-        </Suspense>
+        <ToolExplorer
+          tools={inCategory}
+          categories={meta}
+          focusCategory={slug}
+          facts={toolFacts(inCategory)}
+          placeholder={`Search ${category.name.toLowerCase()} tools...`}
+          label={`${category.name} tools`}
+          highlights={
+            <>
+              <Rail title={slug === "ai-cli" ? "Terminal agents" : "Popular"} eyebrow="Most used" tools={popular} meta={meta} slug={slug} />
+              {slug === "ai-cli" && desktop.length ? (
+                <div className="mt-12">
+                  <Rail title="Desktop workspaces" eyebrow="Windows, not prompts" tools={desktop} meta={meta} slug={slug} />
+                </div>
+              ) : null}
+              <h2 className="border-t border-line pt-10 font-display text-2xl font-bold">All {category.name.toLowerCase()} tools</h2>
+            </>
+          }
+        />
 
         {alternatives.length ? (
           <div className="mt-16">
@@ -156,7 +154,7 @@ function Rail({ title, eyebrow, tools, meta, slug }: { title: string; eyebrow: s
     <section aria-label={title}>
       <p className="label text-muted">{eyebrow}</p>
       <h2 className="display-title mt-2 text-3xl">{title}</h2>
-      <ul className="mt-5 grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
+      <ul className="mt-5 grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-4">
         {tools.map((t) => (
           <li key={t.slug}>
             <ToolCard tool={t} categories={meta} focusCategory={slug} />

@@ -1,10 +1,12 @@
 import { ArrowUpRight, Check, Minus, Puzzle } from "lucide-react";
 import type { Metadata } from "next";
+import { socialMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { Suspense, type ReactNode } from "react";
 import { FeaturePage } from "@/components/feature-page";
 import { CompatibilityChecker } from "@/components/intel/compatibility-checker";
 import { UrlToolPicker } from "@/components/intel/url-tool-picker";
+import { ComparisonSkeleton, WorkbenchSkeleton } from "@/components/skeletons";
 import { ToolLogo } from "@/components/tool-logo";
 import { integrationBetween } from "@/data/integrations";
 import { FAMILY_LABEL, licensesIn } from "@/data/licenses";
@@ -24,11 +26,11 @@ import {
   outboundHref,
 } from "@/lib/utils";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = socialMetadata({
   title: "Comparison Lab",
   description: "Compare up to four developer tools side by side: pricing, license, hosting, GitHub activity, maintenance health, features and trade-offs.",
   alternates: { canonical: "/compare" },
-};
+});
 
 const MAX = 4;
 
@@ -49,7 +51,7 @@ export default function ComparePage({ searchParams }: PageProps<"/compare">) {
       href="/compare"
       intro="Put tools side by side on pricing, license, hosting, GitHub activity and trade-offs — then check which integrations are officially documented."
     >
-      <Suspense fallback={<p className="label text-muted">Loading…</p>}>
+      <Suspense fallback={<ComparisonSkeleton />}>
         <CompareViews searchParams={searchParams} />
       </Suspense>
     </FeaturePage>
@@ -66,11 +68,11 @@ async function CompareViews({ searchParams }: { searchParams: PageProps<"/compar
     <div className="space-y-6">
       <CompareTabs mode={mode} slugs={slugs} />
       {mode === "compatibility" ? (
-        <Suspense fallback={<p className="label text-muted">Loading compatibility…</p>}>
+        <Suspense fallback={<WorkbenchSkeleton panels={1} />}>
           <CompatibilityView />
         </Suspense>
       ) : (
-        <Suspense fallback={<p className="label text-muted">Loading comparison…</p>}>
+        <Suspense fallback={<ComparisonSkeleton />}>
           <Comparison searchParams={searchParams} />
         </Suspense>
       )}

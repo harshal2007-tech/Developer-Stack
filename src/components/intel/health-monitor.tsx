@@ -32,7 +32,7 @@ export function HealthMonitor({ repos, tools, presets }: { repos: RepoRow[]; too
 
   return (
     <div className="space-y-12">
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_300px]">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_300px]">
         <ToolPicker tools={tools} value={selected} onChange={setSelected} max={20} label="Projects you depend on" placeholder="Add a tool, e.g. Next.js" />
         <div className="panel p-4">
           <p className="label text-[0.625rem] text-muted">Load a stack</p>

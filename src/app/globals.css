@@ -153,6 +153,44 @@ body {
   outline: none;
 }
 
+/* Skeleton placeholders: the same footprint as the content they replace, so
+   nothing below them shifts when real data arrives. The sweep is decorative;
+   reduced-motion users get a static tint instead. */
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--line) 62%, var(--surface-2));
+}
+
+.skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--surface) 82%, transparent), transparent);
+  animation: skeleton-sweep 1.5s ease-in-out infinite;
+}
+
+/* A card-shaped skeleton keeps the catalogue's printed-paper silhouette. */
+.skeleton-card {
+  background: var(--paper);
+  border: 2px solid var(--line-strong);
+}
+
+@keyframes skeleton-sweep {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton::after {
+    animation: none;
+    opacity: 0.4;
+  }
+}
+
 @layer components {
   /* Mono uppercase label used for eyebrows, chips and buttons. */
   .label {
