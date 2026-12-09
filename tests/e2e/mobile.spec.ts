@@ -45,6 +45,11 @@ test.describe("mobile", () => {
       "/learn",
     ]) {
       await page.goto(path);
+      // Web fonts can land after load and shift intrinsic widths by a pixel or two.
+      await page.evaluate(async () => {
+        await document.fonts.ready;
+        await new Promise((resolve) => requestAnimationFrame(() => resolve(null)));
+      });
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
       expect(overflow, path).toBeLessThanOrEqual(1);
     }
@@ -54,6 +59,11 @@ test.describe("mobile", () => {
     await page.setViewportSize({ width: 320, height: 720 });
     for (const path of ["/", "/explore", "/bookmarks", "/tools/lm-studio", "/category/ai-cli", "/stack-builder?type=saas", "/open-source"]) {
       await page.goto(path);
+      // Web fonts can land after load and shift intrinsic widths by a pixel or two.
+      await page.evaluate(async () => {
+        await document.fonts.ready;
+        await new Promise((resolve) => requestAnimationFrame(() => resolve(null)));
+      });
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
       expect(overflow, path).toBeLessThanOrEqual(1);
     }
