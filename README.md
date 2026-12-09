@@ -96,6 +96,14 @@ npm run sync:repos
 
 The public site has no sign-up or sign-in pages. `/admin` explains the repository-based content workflow.
 
+The Open Source Explorer also reads an optional, separate GitHub REST overlay. It is generated category by category, keyed by numeric GitHub repository id, and merged only into the explorer data; the original 318-repo snapshot and every other page stay untouched:
+
+```bash
+GITHUB_TOKEN=... npm run sync:github-api   # optional token; anonymous works too
+```
+
+The token is read from the process environment only, is used only for `api.github.com`, and is never stored in the overlay. `src/data/github-api.snapshot.json` is committed so the explorer remains static and fast; if it is missing or invalid, the explorer falls back to the original snapshot. `--enrich-existing` refreshes REST fields for all 318 existing repositories, and `GITHUB_API_SNAPSHOT=off` disables the overlay for fallback testing.
+
 ## Quality checks
 
 ```bash

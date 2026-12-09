@@ -11,6 +11,7 @@
         "lint": "eslint",
         "typecheck": "next typegen && tsc --noEmit && tsc -p convex --noEmit",
         "sync:repos": "tsx scripts/github-sync.mts --out src/data/repos.snapshot.json",
+        "sync:github-api": "tsx scripts/github-rest-sync.mts",
         "seed": "convex run seed:run",
         "verify:catalog": "tsx scripts/verify-catalog.mts",
         "verify:knowledge": "tsx scripts/verify-knowledge.mts",

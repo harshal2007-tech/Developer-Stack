@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { OssExplorer } from "@/components/oss-explorer";
 import { PageHero } from "@/components/page-hero";
-import { getCategories, getRepoStatus, getRepositories } from "@/lib/catalog";
+import { getCategories, getExplorerRepositories, getRepoStatus } from "@/lib/catalog";
 
 export const metadata: Metadata = {
   title: "Open Source Explorer",
@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 };
 
 export default async function OpenSourcePage() {
-  const [rows, categories, status] = await Promise.all([getRepositories(), getCategories(), getRepoStatus()]);
+  const [rows, categories, status] = await Promise.all([getExplorerRepositories(), getCategories(), getRepoStatus()]);
 
   return (
     <div>

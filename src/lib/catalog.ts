@@ -2,6 +2,8 @@ import { cacheLife, cacheTag } from "next/cache";
 import { CATALOG_VERIFIED_AT, CATEGORIES as CATEGORY_SEEDS, TOOLS as CATALOG_TOOLS } from "../../convex/data";
 import type { CatalogTool, LicenseType, PricingModel } from "../../convex/data";
 import rawSnapshot from "../data/repos.snapshot.json";
+import { getGitHubApiSnapshot } from "./github-api-data";
+import type { GitHubApiRepository } from "./github-api-types";
 import { slimTools } from "./slim";
 
 /**
@@ -57,6 +59,12 @@ export type RepoDetail = {
   latestRelease: Release | null;
   fetchedAt: number;
   source: "graphql" | "rest";
+  /** Numeric GitHub id when the REST overlay supplied or confirmed it. */
+  githubId?: number;
+  /** Last metadata update reported by REST, distinct from the last push. */
+  updatedAt?: number | null;
+  /** REST's open-issue count includes pull requests; kept explicit. */
+  openIssuesIncludesPullRequests?: boolean;
 };
 
 type Snapshot = {
@@ -418,6 +426,9 @@ export type RepoRow = {
   statusNote: string | null;
   repoName: string;
   repo: RepoDetail | null;
+  /** Set for REST-only repositories, which have no local `/tools/[slug]` page. */
+  externalUrl?: string | null;
+  githubId?: number;
 };
 
 /**
@@ -474,6 +485,134 @@ export async function getRepositories(): Promise<RepoRow[]> {
           : null,
     });
   }
+  return rows.sort((a, b) => (b.repo?.stars ?? -1) - (a.repo?.stars ?? -1) || a.name.localeCompare(b.name));
+}
+
+function normalizeRepoName(value: string) {
+  return value.trim().toLowerCase();
+}
+
+/**
+ * Merges verified REST fields into a snapshot detail. Detail fields (release,
+ * commits, starter issues) are used only when the sync actually fetched them;
+ * otherwise the snapshot value survives. This is what keeps "not fetched" from
+ * turning into "none" in the table.
+ */
+function mergeRestDetail(base: RepoDetail | null, api: GitHubApiRepository): RepoDetail | null {
+  // The snapshot's GraphQL issue count excludes pull requests; REST's
+  // open_issues_count includes them. Keep each source's semantics rather than
+  // silently changing an existing number. New rows only have the REST count,
+  // which is recorded with its meaning.
+  const openIssues = base?.openIssues ?? api.openIssues;
+  if (openIssues === null || openIssues === undefined) return base;
+  const hasDetails = api.detailsFetchedAt !== null;
+  return {
+    fullName: api.fullName,
+    description: api.description ?? base?.description ?? null,
+    homepage: api.homepage ?? base?.homepage ?? null,
+    stars: api.stars,
+    forks: api.forks,
+    openIssues,
+    goodFirstIssues: hasDetails ? api.goodFirstIssues : (base?.goodFirstIssues ?? null),
+    helpWantedIssues: hasDetails ? api.helpWantedIssues : (base?.helpWantedIssues ?? null),
+    hasContributing: api.hasContributing ?? base?.hasContributing ?? null,
+    language: api.language ?? base?.language ?? null,
+    topics: api.topics.length ? api.topics : (base?.topics ?? []),
+    licenseSpdx: api.licenseSpdx ?? base?.licenseSpdx ?? null,
+    licenseName: api.licenseName ?? base?.licenseName ?? null,
+    archived: api.archived,
+    pushedAt: api.pushedAt ?? base?.pushedAt ?? null,
+    commitsLast30d: hasDetails ? api.commitsLast30d : (base?.commitsLast30d ?? null),
+    latestRelease: hasDetails ? api.latestRelease : (base?.latestRelease ?? null),
+    fetchedAt: Math.max(base?.fetchedAt ?? 0, api.fetchedAt, api.detailsFetchedAt ?? 0),
+    source: "rest",
+    githubId: api.id,
+    updatedAt: api.updatedAt,
+    openIssuesIncludesPullRequests: base ? base.openIssuesIncludesPullRequests : api.openIssuesIncludesPullRequests,
+  };
+}
+
+/**
+ * The Open Source Explorer dataset: the committed 318-repo snapshot plus the
+ * optional GitHub REST overlay. It is the only public read that consumes the
+ * overlay; `/health`, `/contribute` and the release feed keep using
+ * `getRepositories()` unchanged.
+ *
+ * Merge order is by GitHub id (when known) and canonical/requested full name.
+ * Existing rows win their local slug and tool page; genuinely new repositories
+ * get a stable `github-<id>` slug and an external GitHub link. If the overlay is
+ * absent or invalid, this is exactly `getRepositories()`.
+ */
+export async function getExplorerRepositories(): Promise<RepoRow[]> {
+  "use cache";
+  cacheTag(CATALOG_TAG);
+  cacheLife("hours");
+
+  const base = await getRepositories();
+  const overlay = getGitHubApiSnapshot();
+  if (!overlay) return base;
+
+  const rows = base.map((row) => ({ ...row }));
+  const byName = new Map<string, number>();
+  const usedSlugs = new Set<string>();
+  for (let index = 0; index < rows.length; index++) {
+    const row = rows[index];
+    usedSlugs.add(row.slug);
+    byName.set(normalizeRepoName(row.repoName), index);
+    if (row.repo?.fullName) byName.set(normalizeRepoName(row.repo.fullName), index);
+  }
+
+  for (const record of Object.values(overlay.repositories)) {
+    const names = [record.requestedFullName, record.fullName].filter((name): name is string => Boolean(name));
+    let index: number | undefined;
+    for (const name of names) {
+      index = byName.get(normalizeRepoName(name));
+      if (index !== undefined) break;
+    }
+
+    if (index !== undefined) {
+      const row = rows[index];
+      const repo = mergeRestDetail(row.repo, record);
+      if (!repo) continue;
+      rows[index] = { ...row, repo, githubId: record.id };
+      continue;
+    }
+
+    // A catalog repository that has disappeared from the current tool data
+    // must not reappear as a new row. It stays in the committed snapshot.
+    if (record.existingCatalogRepo) continue;
+    if (record.detailsFetchedAt === null) continue;
+
+    const categories = record.categories.filter((slug) => CATEGORIES_BY_SLUG.has(slug));
+    if (categories.length === 0) continue;
+    const repo = mergeRestDetail(null, record);
+    if (!repo) continue;
+
+    const slug = `github-${record.id}`;
+    if (usedSlugs.has(slug)) continue;
+    rows.push({
+      slug,
+      name: record.name,
+      tagline: record.description ?? record.fullName,
+      categories,
+      pricingModel: "unknown",
+      licenseType: "unknown",
+      license: record.licenseSpdx ?? record.licenseName,
+      kind: null,
+      hosting: null,
+      beginnerFriendly: false,
+      docsUrl: null,
+      officialUrl: record.htmlUrl,
+      statusNote: record.archived ? "This repository is archived on GitHub." : null,
+      repoName: record.fullName,
+      repo,
+      externalUrl: record.htmlUrl,
+      githubId: record.id,
+    });
+    usedSlugs.add(slug);
+    byName.set(normalizeRepoName(record.fullName), rows.length - 1);
+  }
+
   return rows.sort((a, b) => (b.repo?.stars ?? -1) - (a.repo?.stars ?? -1) || a.name.localeCompare(b.name));
 }
 

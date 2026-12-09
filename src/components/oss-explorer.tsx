@@ -277,9 +277,20 @@ function RepoTableRow({ row, categoryNames }: { row: Row; categoryNames: Map<str
   return (
     <tr className={cn("border-b border-line align-top transition last:border-0 hover:bg-surface-2/60", warn && "bg-bad/5")} data-testid="oss-row">
       <td className="max-w-[360px] px-4 py-3">
-        <Link href={`/tools/${row.slug}`} className="font-semibold hover:text-terminal hover:underline">
-          {row.name}
-        </Link>
+        {row.externalUrl ? (
+          <a
+            href={outboundHref(row.externalUrl)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-semibold hover:text-terminal hover:underline"
+          >
+            {row.name}
+          </a>
+        ) : (
+          <Link href={`/tools/${row.slug}`} className="font-semibold hover:text-terminal hover:underline">
+            {row.name}
+          </Link>
+        )}
         <a
           href={outboundHref(`https://github.com/${repo.fullName}`)}
           target="_blank"
