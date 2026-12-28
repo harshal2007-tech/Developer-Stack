@@ -819,8 +819,8 @@ button:hover .brand-mark {
   transition: transform 240ms var(--bounce);
 }
 
-/* The "AI" in the wordmark as a tilted highlighter sticker. */
-.brand-ai {
+/* The "Stack" in the wordmark as a tilted highlighter sticker. */
+.brand-stack {
   display: inline-block;
   padding: 0 0.22em;
   border-radius: 0.35em;

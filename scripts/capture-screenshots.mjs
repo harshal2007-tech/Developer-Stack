@@ -1,8 +1,9 @@
-// Captures the README screenshots from a running app on :3000.
+// Captures the README screenshots from a running app on :3000, or from any
+// deployed URL by setting E2E_BASE_URL.
 // Usage: npm run dev:web, then npm run screenshots.
 import { chromium } from "@playwright/test";
 
-const base = "http://localhost:3000";
+const base = process.env.E2E_BASE_URL ?? "http://localhost:3000";
 
 for (let i = 0; i < 60; i++) {
   try {

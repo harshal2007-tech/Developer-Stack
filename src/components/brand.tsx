@@ -27,7 +27,7 @@ export function BrandMark({ size = 34, className }: { size?: number; className?:
 export function BrandName({ className }: { className?: string }) {
   return (
     <span className={cn("font-display font-bold tracking-[-0.015em]", className)}>
-      Developer <span className="brand-ai">AI</span> Stack
+      Developer <span className="brand-stack">Stack</span>
     </span>
   );
 }
