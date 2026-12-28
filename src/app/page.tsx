@@ -63,7 +63,7 @@ export default async function HomePage() {
         <Starburst size={30} className="pointer-events-none absolute right-8 top-40 hidden -rotate-6 text-[var(--pop-violet)] xl:block" />
 
         <div className="relative mx-auto max-w-[1440px] px-4 pb-16 pt-12 sm:px-8 lg:pb-20 lg:pt-16 xl:px-12">
-          <div className="grid min-w-0 items-center gap-14 lg:grid-cols-[minmax(0,1fr)_400px] lg:gap-12 xl:grid-cols-[minmax(0,680px)_minmax(0,1fr)]">
+          <div className="grid min-w-0 items-center gap-14 lg:grid-cols-[minmax(0,1fr)_400px] lg:items-start lg:gap-12 xl:grid-cols-[minmax(0,680px)_minmax(0,1fr)]">
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
                 <span className="sticker -rotate-1 px-3.5 py-1.5">
@@ -157,7 +157,7 @@ export default async function HomePage() {
             </div>
 
             {/* Stack preview — a tilted stack of printed cards. */}
-            <div className="mx-auto w-full max-w-[440px] min-w-0 lg:mr-0 xl:max-w-[450px]">
+            <div className="mx-auto w-full max-w-[440px] min-w-0 lg:mr-0 lg:mt-20 xl:max-w-[450px]">
               <div className="relative">
               <div
                 aria-hidden="true"
