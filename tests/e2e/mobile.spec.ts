@@ -43,6 +43,10 @@ test.describe("mobile", () => {
       "/compare?tools=supabase,firebase",
       "/intelligence",
       "/learn",
+      "/terms",
+      "/privacy",
+      "/cookies",
+      "/contact",
     ]) {
       await page.goto(path);
       // Web fonts can land after load and shift intrinsic widths by a pixel or two.

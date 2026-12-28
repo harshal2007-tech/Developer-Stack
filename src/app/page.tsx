@@ -117,10 +117,12 @@ export default async function HomePage() {
               </form>
 
               <div className="mt-5 flex flex-col gap-2.5 sm:flex-row">
-                <Link href="/explore" className="btn btn-outline h-11 w-full justify-center px-5 sm:w-auto">
+                {/* Above-the-fold routes prefetch in the viewport; their RSC
+                    payloads embed the full catalog, so load them on click only. */}
+                <Link href="/explore" prefetch={false} className="btn btn-outline h-11 w-full justify-center px-5 sm:w-auto">
                   Explore the index <ArrowRight size={16} aria-hidden="true" />
                 </Link>
-                <Link href="/stack-builder" className="btn btn-primary h-11 w-full justify-center px-5 sm:w-auto">
+                <Link href="/stack-builder" prefetch={false} className="btn btn-primary h-11 w-full justify-center px-5 sm:w-auto">
                   <Layers size={16} aria-hidden="true" /> Build my stack
                 </Link>
               </div>
@@ -171,6 +173,7 @@ export default async function HomePage() {
 
               <Link
                 href="/stack-builder?type=saas"
+                prefetch={false}
                 className="group relative block overflow-hidden rounded-md border-2 border-text bg-surface shadow-[9px_9px_0_var(--text)] transition duration-300 hover:-translate-y-1.5 hover:-rotate-[1.2deg] hover:shadow-[12px_12px_0_var(--text)]"
               >
                 <div className="flex h-12 items-center justify-between gap-2 border-b-2 border-text bg-text px-4 text-surface">

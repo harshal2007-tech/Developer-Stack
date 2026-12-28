@@ -16,7 +16,9 @@
     }
   ],
   "observability": {
-    "enabled": true
+    "enabled": true,
+    // Search terms live in query strings; keep them out of stored Worker logs.
+    "redact_query_string": true
   },
   "workers_dev": true,
   "preview_urls": false

@@ -59,6 +59,11 @@ const PAGES = [
   { href: "/explore?view=paid", label: "Paid tools" },
   { href: "/intelligence", label: "All intelligence tools" },
   { href: "/about", label: "About" },
+  { href: "/contact", label: "Contact" },
+  { href: "/trust", label: "Trust & verification" },
+  { href: "/terms", label: "Terms of Service" },
+  { href: "/privacy", label: "Privacy Policy" },
+  { href: "/cookies", label: "Cookie Policy" },
 ];
 
 function isTypingTarget(target: EventTarget | null) {

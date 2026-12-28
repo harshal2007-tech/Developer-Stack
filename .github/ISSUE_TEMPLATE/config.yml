@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security vulnerability
+    url: https://github.com/harshal2007-tech/Developer-Stack/security/advisories/new
+    about: Report vulnerabilities privately. Do not open a public issue with exploit details.
+  - name: Privacy or legal request
+    url: https://github.com/harshal2007-tech/Developer-Stack/issues/new
+    about: Open a minimal issue titled "Privacy request" or "Legal notice" without sensitive personal data.
+  - name: Live site
+    url: https://developer-stack.harshal2007.workers.dev
+    about: Visit Developer Stack.

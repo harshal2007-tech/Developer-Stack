@@ -22,5 +22,5 @@ export default defineConfig({
   // Reuses a running `npm run dev`; starts one otherwise. Skipped when testing a deployed URL.
   webServer: process.env.E2E_BASE_URL
     ? undefined
-    : { command: "npm run dev:web", url: baseURL, reuseExistingServer: true, timeout: 180_000 },
+    : { command: process.env.CI ? "npm run start" : "npm run dev:web", url: baseURL, reuseExistingServer: !process.env.CI, timeout: 180_000 },
 });

@@ -85,6 +85,13 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
       name: SITE.name,
       url: SITE.url,
       logo: `${SITE.url}/brand/logo.svg`,
+      sameAs: ["https://github.com/harshal2007-tech/Developer-Stack"],
+      contactPoint: {
+        "@type": "ContactPoint",
+        contactType: "customer support",
+        url: `${SITE.url}/contact`,
+        availableLanguage: ["English"],
+      },
     },
   ]).replace(/</g, "\\u003c");
 

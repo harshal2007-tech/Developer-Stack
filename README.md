@@ -104,11 +104,19 @@ GITHUB_TOKEN=... npm run sync:github-api   # optional token; anonymous works too
 
 The token is read from the process environment only, is used only for `api.github.com`, and is never stored in the overlay. `src/data/github-api.snapshot.json` is committed so the explorer remains static and fast; if it is missing or invalid, the explorer falls back to the original snapshot. `--enrich-existing` refreshes REST fields for all 318 existing repositories, and `GITHUB_API_SNAPSHOT=off` disables the overlay for fallback testing.
 
+## Security, privacy and legal
+
+- [SECURITY.md](SECURITY.md) explains how to report vulnerabilities privately through GitHub's security advisories.
+- Policies: [Privacy Policy](https://developer-stack.harshal2007.workers.dev/privacy), [Terms of Service](https://developer-stack.harshal2007.workers.dev/terms), [Cookie Policy](https://developer-stack.harshal2007.workers.dev/cookies) and [Contact](https://developer-stack.harshal2007.workers.dev/contact).
+- The site has no accounts, runtime database or analytics/advertising scripts. Bookmarks and checklist ticks stay in `localStorage`; see the Cookie Policy for the keys used.
+- The full assessment — architecture, findings, fixes, tests, residual risks and rollback steps — is in [docs/security-audit.md](docs/security-audit.md).
+
 ## Quality checks
 
 ```bash
 npm run typecheck
 npm run lint
+npm run security:scan     # secret patterns, header policy and build-output checks
 npm run verify:catalog    # schema checks + live check of every official/docs/GitHub link
 npm run test:e2e          # Playwright against a local server
 npm run build
@@ -121,6 +129,7 @@ Production runs on **Cloudflare Workers** (`developer-stack`) via the OpenNext a
 - Build for Workers with `npm run cf:build` (runs `next build` + `opennextjs-cloudflare build`). Local preview: `npm run cf:preview`. Deploy: `npm run deploy`.
 - Only `NEXT_PUBLIC_SITE_URL` is used at build time (canonical links, sitemap, Open Graph). It is set to the production URL by the deploy workflow; locally it falls back to `http://localhost:3000`.
 - Pushes to `main` auto-deploy through `.github/workflows/deploy-cloudflare.yml`. Repository secrets: `CLOUDFLARE_API_TOKEN` (Workers Scripts:Edit + Account Settings:Read) and `CLOUDFLARE_ACCOUNT_ID`; repository variable: `NEXT_PUBLIC_SITE_URL`.
+- A separate CI workflow (`.github/workflows/ci.yml`) runs the security scan, typecheck, lint, dependency audit, production build and Playwright suite on pushes and pull requests to `main`/`security/**`. GitHub Actions are pinned to full commit SHAs; Dependabot monitors npm and Actions with a 7-day cooldown.
 - The weekly snapshot workflow commits fresh data to `main`, which triggers the Cloudflare deploy automatically.
 - Wrangler configuration lives in `wrangler.jsonc`; the OpenNext build config is in `open-next.config.ts`. Prerendered pages are stored in Worker static assets and served with cache interception, so the Worker never has to render pages on demand under the free-plan CPU limits. Cache Components is intentionally disabled because OpenNext's Cloudflare runtime does not support it reliably yet; everything is prerendered at build time instead.
 - To refresh GitHub statistics without waiting for the schedule, run `npm run sync:repos` locally and commit `src/data/repos.snapshot.json`.
@@ -135,8 +144,8 @@ src/components/     header, brand mark, explorer, cards and feature UI
 src/data/           catalog source, features, workflows, stacks, GitHub snapshots and palettes
 src/lib/            catalog compiler, verification helpers and intelligence logic
 scripts/            catalog/GitHub snapshot verification and sync scripts
-.github/workflows/  Cloudflare deploy + weekly snapshot refresh
-docs/screenshots/   README images
+.github/workflows/  Cloudflare deploy, weekly snapshot refresh and CI security gate
+docs/               architecture, security audit and README images
 ```
 
 ## Content accuracy

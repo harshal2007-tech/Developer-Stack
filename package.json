@@ -9,6 +9,7 @@
         "start": "next start",
         "lint": "eslint",
         "typecheck": "next typegen && tsc --noEmit",
+        "security:scan": "node scripts/security-scan.mjs",
         "sync:repos": "tsx scripts/github-sync.mts --out src/data/repos.snapshot.json",
         "sync:github-api": "tsx scripts/github-rest-sync.mts",
         "verify:catalog": "tsx scripts/verify-catalog.mts",
@@ -47,6 +48,7 @@
         "workerd@1.20261217.1": true
     },
     "overrides": {
-        "ws": "^8.23.1"
+        "ws": "^8.23.1",
+        "terser": "^5.51.3"
     }
 }

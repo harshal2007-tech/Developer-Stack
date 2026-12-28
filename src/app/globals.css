@@ -886,3 +886,38 @@ input[type="checkbox"].playful-check:active {
     rotate: 0deg;
   }
 }
+
+/* Long-form legal and policy prose. */
+.legal-prose a {
+  color: var(--text);
+  font-weight: 500;
+  text-decoration-line: underline;
+  text-underline-offset: 2px;
+  text-decoration-color: var(--line-strong);
+  overflow-wrap: anywhere;
+}
+.legal-prose a:hover {
+  color: var(--terminal);
+  text-decoration-color: currentColor;
+}
+.legal-prose ul {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  list-style: disc;
+  padding-left: 1.25rem;
+}
+.legal-prose strong {
+  color: var(--text);
+  font-weight: 600;
+}
+.legal-prose code {
+  border: 1px solid var(--line);
+  border-radius: 0.3rem;
+  background: var(--surface-2);
+  padding: 0.05rem 0.3rem;
+  font-family: var(--font-jetbrains), ui-monospace, monospace;
+  font-size: 0.85em;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}

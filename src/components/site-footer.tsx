@@ -104,10 +104,24 @@ export function SiteFooter({ categories }: { categories: FooterCategory[] }) {
       </div>
       <div className="border-t border-[#faf6ee]/15">
         <div className="mx-auto flex max-w-[1440px] flex-col gap-2 px-4 py-6 text-xs text-[#8f8774] sm:flex-row sm:items-center sm:justify-between sm:px-8 xl:px-12">
-          <p>© Developer Stack. Product names and trademarks belong to their respective owners.</p>
-          <Link href="/trust" className="label text-[0.625rem] transition hover:text-[#faf6ee]">
-            Links verified against official sources
-          </Link>
+          <p>
+            &copy; {new Date().getFullYear()} Developer Stack. Product names and trademarks belong to their respective
+            owners.
+          </p>
+          <nav aria-label="Legal and company" className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
+            {[
+              { href: "/about", label: "About" },
+              { href: "/trust", label: "Trust" },
+              { href: "/terms", label: "Terms" },
+              { href: "/privacy", label: "Privacy" },
+              { href: "/cookies", label: "Cookies" },
+              { href: "/contact", label: "Contact" },
+            ].map((link) => (
+              <Link key={link.href} href={link.href} className="label text-[0.625rem] transition hover:text-[#faf6ee]">
+                {link.label}
+              </Link>
+            ))}
+          </nav>
         </div>
         <div className="h-1.5 bg-primary" aria-hidden="true" />
       </div>

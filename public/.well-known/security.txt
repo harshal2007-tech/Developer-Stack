@@ -1,0 +1,5 @@
+Contact: https://github.com/harshal2007-tech/Developer-Stack/security/advisories/new
+Expires: 2027-12-28T00:00:00.000Z
+Preferred-Languages: en
+Canonical: https://developer-stack.harshal2007.workers.dev/.well-known/security.txt
+Policy: https://github.com/harshal2007-tech/Developer-Stack/blob/main/SECURITY.md

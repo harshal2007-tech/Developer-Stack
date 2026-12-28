@@ -151,6 +151,7 @@ export function SiteHeader({ categories }: { categories: NavCategory[] }) {
         <div className="flex items-center gap-2">
           <Link
             href="/bookmarks"
+            prefetch={false}
             aria-current={isActive("/bookmarks") ? "page" : undefined}
             aria-label={bookmarks.length ? `Bookmarks, ${bookmarks.length} saved` : "Bookmarks"}
             title={bookmarks.length ? `${bookmarks.length} saved tools` : "Bookmarks"}

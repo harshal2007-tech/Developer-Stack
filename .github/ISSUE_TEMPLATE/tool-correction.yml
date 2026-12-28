@@ -1,0 +1,40 @@
+name: Tool data correction
+description: Suggest a correction to a tool listing, price, licence, link or category.
+title: "[Correction] "
+labels: ["content", "correction"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please cite an official source so the change can be verified. Do not include personal data or security vulnerability details.
+  - type: input
+    id: tool
+    attributes:
+      label: Tool or page
+      placeholder: Supabase
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Official source URL
+      description: A link to the vendor's official page that supports the correction.
+      placeholder: https://supabase.com/pricing
+    validations:
+      required: true
+  - type: textarea
+    id: correction
+    attributes:
+      label: What should be changed?
+      description: Tell us the current text and the corrected information.
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I verified this against the official source and it is not a temporary price change or unverified claim.
+          required: true
+        - label: This report contains no secrets or personal data.
+          required: true

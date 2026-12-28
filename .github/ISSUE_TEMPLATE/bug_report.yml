@@ -1,0 +1,59 @@
+name: Bug report or site issue
+description: Report a broken page, layout issue, unclear content or accessibility problem.
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping improve Developer Stack. Please do not include passwords, tokens, personal data or security vulnerability details in a public issue. Report vulnerabilities privately via the Security tab.
+  - type: input
+    id: url
+    attributes:
+      label: Page URL
+      description: The live URL where the issue appears.
+      placeholder: https://developer-stack.harshal2007.workers.dev/explore
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe the issue and what you expected to happen instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open ...
+        2. Click ...
+        3. See ...
+  - type: input
+    id: environment
+    attributes:
+      label: Browser and device
+      placeholder: Chrome 140 on Windows 11; iPhone 15 Safari
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Catalog or tool data
+        - Navigation or layout
+        - Stack Builder, Compare or other tool
+        - Open Source Explorer or GitHub data
+        - Legal or privacy page
+        - Accessibility
+        - Performance
+        - Other
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I searched existing issues and this is not a duplicate.
+          required: true
+        - label: This report contains no secrets or personal data.
+          required: true

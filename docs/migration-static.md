@@ -68,6 +68,10 @@ GitHub REST (manual)     ─► scripts/github-rest-sync.mts ─► commit overl
   Source Explorer only; `getRepositories()`, `/health`, `/contribute` and the
   release feed keep reading the original snapshot. Missing or invalid overlay
   data falls back to that snapshot, and `GITHUB_API_SNAPSHOT=off` forces it.
+- `.github/workflows/ci.yml` runs the security scan, typecheck, lint, full
+  dependency audit, production build and Playwright suite on pushes and pull
+  requests to `main`/`security/**`. `.github/workflows/deploy-cloudflare.yml`
+  runs the same pre-deploy gates before building and deploying.
 - `.github/workflows/refresh-repos.yml` regenerates the snapshot every Monday
   with the repository's built-in `GITHUB_TOKEN` and commits only when stars,
   releases or activity changed. The commit triggers the Cloudflare deploy.
@@ -85,6 +89,7 @@ GitHub REST (manual)     ─► scripts/github-rest-sync.mts ─► commit overl
 | `open-next.config.ts` | Uses `staticAssetsIncrementalCache` + `enableCacheInterception`: prerendered pages are bundled into Worker static assets and served directly from the routing layer without a runtime Next.js render. No R2/KV bindings needed. |
 | `wrangler.jsonc` | Worker `developer-stack`, assets binding `ASSETS`, self-reference service binding, `nodejs_compat` + `global_fetch_strictly_public`, observability on. |
 | `public/_headers` | Edge-level copy of the CSP and security headers for static asset responses, plus immutable caching for `/_next/static/*`. |
+| Legal/contact routes | `/terms`, `/privacy`, `/cookies` and `/contact` are statically prerendered via a shared `LegalPage` layout and linked from the footer, palette, sitemap and JSON-LD. |
 | `.github/workflows/deploy-cloudflare.yml` | Builds with OpenNext and deploys on every push to `main` using repository secrets. |
 | `package.json` | Removed `convex` and `@convex-dev/auth`; added `@opennextjs/cloudflare`, `wrangler`, and `cf:build` / `cf:preview` / `cf:deploy` / `deploy` scripts. Renamed package to `developer-stack`. |
 | Removed | Retired `convex/` backend code, admin components/actions, `src/lib/convexAuth.tsx`, `src/lib/serverAuth.ts`, Convex env vars and scripts. |
@@ -128,28 +133,49 @@ plan.
 
 ## 5. Security
 
+The full assessment, findings, tests and residual risks are in
+[`docs/security-audit.md`](security-audit.md). Summary of controls:
+
 - **No runtime backend, no database, no auth secrets.** There is no server-side
   data to authorize and no credential in the deployed app.
 - **No secrets in the repository.** The snapshot is public GitHub metadata. The
   refresh workflow uses the ephemeral `GITHUB_TOKEN`; local refreshes use the
   GitHub CLI keyring. `.env.example` contains placeholders only.
+  `npm run security:scan` and full-history Gitleaks review are part of the
+  hardening pass; the only historical finding was a removed dummy test
+  passphrase with no live credential.
 - **CSP and headers** (verified in production and by Playwright, set both in
   `next.config.ts` and `public/_headers`): `default-src 'self'`,
-  `frame-ancestors 'none'`, `object-src 'none'`, `nosniff`, `DENY` framing,
-  strict referrer policy, HSTS (2 years, preload), restrictive
-  `Permissions-Policy`, COOP/CORP, `X-DNS-Prefetch-Control: off`.
+  `script-src 'self' 'unsafe-inline'` (required for Next.js inline bootstrap),
+  `script-src-attr 'none'`, `frame-src 'none'`, `frame-ancestors 'none'`,
+  `object-src 'none'`, `base-uri 'self'`, `form-action 'self'`,
+  `worker-src 'self'`, `manifest-src 'self'`, `nosniff`, `DENY` framing, strict
+  referrer policy, HSTS (2 years, preload), restrictive `Permissions-Policy`,
+  COOP/CORP, `X-Permitted-Cross-Domain-Policies: none`,
+  `X-DNS-Prefetch-Control: off`.
 - **Output escaping.** React escapes all catalog content; JSON-LD escapes `<`.
 - **Input handling.** The only browser-side inputs are search/filter state and
-  the API playground, which calls a fixed allow-listed set of public origins.
-  Search text is never sent to a server.
+  the API playground, which calls a fixed allow-listed set of public origins
+  with credentials omitted. Search text is never sent to a server.
+- **Observability.** Worker observability logs are enabled for operations with
+  query strings redacted (`redact_query_string: true`); preview URLs are
+  disabled.
+- **Legal and disclosure.** `/terms`, `/privacy`, `/cookies` and `/contact` are
+  published and linked in the footer/sitemap; `SECURITY.md` and
+  `/.well-known/security.txt` describe private vulnerability reporting through
+  GitHub advisories. Legal drafts still need professional review (see the audit
+  report).
 - **Supply chain.** `convex` and `@convex-dev/auth` removed; `npm ci` is used in
-  CI; `workerd` postinstall is explicitly approved in `package.json`.
+  CI; `workerd` postinstall is explicitly approved in `package.json`; GitHub
+  Actions are pinned to commit SHAs; Dependabot and CI security checks are
+  configured; `terser` override clears dev-only advisories.
 - **Deployment credentials.** `CLOUDFLARE_API_TOKEN` lives only in GitHub
   Actions secrets; it needs Workers Scripts:Edit (plus Account Settings:Read) and
   no broader account access.
 
 Residual risk: a compromised GitHub account could change catalog content or the
-workflow. Protect `main` and require review if the repository becomes shared.
+workflow. Repository security features are enabled; enable branch protection
+and require review if the repository becomes shared.
 
 ---
 
@@ -199,8 +225,12 @@ npm run deploy
   smoke tests — home, explore, tool, category, compare, migrate, workflow,
   admin, API index, RSS, sitemap, robots, redirect and 404 all return expected
   statuses; CSP/HSTS/framing headers present on HTML/static responses.
-- `npx playwright test` against the live Cloudflare deployment — **29/29 pass**
-  (desktop + mobile), covering:
+- Post-hardening suite (see `docs/security-audit.md`): security scan, typecheck,
+  lint, `npm audit` (0 vulnerabilities), OSV-Scanner (0 issues) and **41/41
+  Playwright tests** passing locally, including the new legal/contact routes,
+  refresh/direct load, footer links, sitemap/robots and `security.txt`.
+- Earlier baseline `npx playwright test` against the live Cloudflare deployment
+  — **29/29 pass** (desktop + mobile), covering:
   - homepage, hero search, category pages, filters, segments, sorting, empty state
   - tool detail links, repository panel, trust panel, share/bookmark actions
   - bookmarks persistence, stack builder, stack architect, header/category menu
@@ -238,4 +268,11 @@ npm run deploy
    another static/edge host is a configuration change, not a rewrite.
 8. **workers.dev URL.** The site uses Cloudflare's free `*.workers.dev`
    subdomain; attaching a custom domain later only requires a zone and a Worker
-   route/custom domain binding in `wrangler.jsonc`.
+   route/custom domain binding in `wrangler.jsonc`. Because the account has no
+   zone, zone-level WAF, custom rate-limiting and bot-fight rules are not
+   available yet; see `docs/security-audit.md` section 5.
+9. **Legal drafts need review.** `/terms`, `/privacy`, `/cookies` and
+   `/contact` describe the actual implementation honestly, but they are
+   plain-language drafts flagged on-page and in the audit report for review by a
+   qualified lawyer. No private email, postal address or legal entity is
+   invented; the verified contact channel is GitHub Issues.

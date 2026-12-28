@@ -291,8 +291,26 @@ test.describe("public discovery", () => {
     const res = await request.get("/");
     const headers = res.headers();
     expect(headers["content-security-policy"]).toContain("frame-ancestors 'none'");
+    expect(headers["content-security-policy"]).toContain("frame-src 'none'");
+    expect(headers["content-security-policy"]).toContain("script-src-attr 'none'");
+    expect(headers["content-security-policy"]).toContain("object-src 'none'");
+    expect(headers["content-security-policy"]).toContain("upgrade-insecure-requests");
     expect(headers["x-content-type-options"]).toBe("nosniff");
     expect(headers["x-frame-options"]).toBe("DENY");
+    expect(headers["x-permitted-cross-domain-policies"]).toBe("none");
+    expect(headers["referrer-policy"]).toBe("strict-origin-when-cross-origin");
+    expect(headers["permissions-policy"]).toContain("camera=()");
+    expect(headers["cross-origin-opener-policy"]).toBe("same-origin");
+    expect(headers["cross-origin-resource-policy"]).toBe("same-origin");
     expect(headers["x-powered-by"]).toBeUndefined();
+    expect(headers["set-cookie"]).toBeUndefined();
+  });
+
+  test("security.txt is published", async ({ request }) => {
+    const res = await request.get("/.well-known/security.txt");
+    expect(res.ok()).toBeTruthy();
+    const text = await res.text();
+    expect(text).toContain("Contact: https://github.com/harshal2007-tech/Developer-Stack/security/advisories/new");
+    expect(text).toContain("Policy:");
   });
 });

@@ -8,10 +8,24 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const { tools, categories } = await getSlugs();
   const base = SITE.url.replace(/\/$/, "");
   const features = FEATURES.map((f) => f.href);
-  const staticPages = ["", "/explore", "/intelligence", "/about", ...features].map((path) => ({
+  const paths = [
+    ...new Set([
+      "",
+      "/explore",
+      "/intelligence",
+      "/about",
+      "/trust",
+      "/terms",
+      "/privacy",
+      "/cookies",
+      "/contact",
+      ...features,
+    ]),
+  ];
+  const staticPages = paths.map((path) => ({
     url: `${base}${path}`,
     changeFrequency: "weekly" as const,
-    priority: path === "" ? 1 : 0.8,
+    priority: path === "" ? 1 : ["/terms", "/privacy", "/cookies", "/contact"].includes(path) ? 0.5 : 0.8,
   }));
   return [
     ...staticPages,
