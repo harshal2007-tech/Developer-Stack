@@ -122,7 +122,7 @@ Production runs on **Cloudflare Workers** (`developer-stack`) via the OpenNext a
 - Only `NEXT_PUBLIC_SITE_URL` is used at build time (canonical links, sitemap, Open Graph). It is set to the production URL by the deploy workflow; locally it falls back to `http://localhost:3000`.
 - Pushes to `main` auto-deploy through `.github/workflows/deploy-cloudflare.yml`. Repository secrets: `CLOUDFLARE_API_TOKEN` (Workers Scripts:Edit + Account Settings:Read) and `CLOUDFLARE_ACCOUNT_ID`; repository variable: `NEXT_PUBLIC_SITE_URL`.
 - The weekly snapshot workflow commits fresh data to `main`, which triggers the Cloudflare deploy automatically.
-- Wrangler configuration lives in `wrangler.jsonc`; the OpenNext build config is in `open-next.config.ts`. Cache Components is intentionally disabled because OpenNext's Cloudflare runtime does not support it reliably yet; everything is prerendered at build time instead.
+- Wrangler configuration lives in `wrangler.jsonc`; the OpenNext build config is in `open-next.config.ts`. Prerendered pages are stored in Worker static assets and served with cache interception, so the Worker never has to render pages on demand under the free-plan CPU limits. Cache Components is intentionally disabled because OpenNext's Cloudflare runtime does not support it reliably yet; everything is prerendered at build time instead.
 - To refresh GitHub statistics without waiting for the schedule, run `npm run sync:repos` locally and commit `src/data/repos.snapshot.json`.
 
 On networks with broken IPv6, Node-based CLIs can time out. Run `set NODE_OPTIONS=--dns-result-order=ipv4first` first.

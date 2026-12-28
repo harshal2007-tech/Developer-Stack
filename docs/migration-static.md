@@ -82,9 +82,9 @@ GitHub REST (manual)     ─► scripts/github-rest-sync.mts ─► commit overl
 | `src/lib/catalog.ts`, route pages | Removed `"use cache"`, `cacheTag` and `cacheLife` because Next.js 16 Cache Components is not yet reliably supported by OpenNext on Workers. |
 | `next.config.ts` | Removed `cacheComponents`/`cacheLife`; kept redirects, security headers and CSP. Added `Cross-Origin-Resource-Policy` and `X-DNS-Prefetch-Control`. |
 | `src/app/api/search-index/route.ts`, `src/app/releases/rss.xml/route.ts` | Marked `dynamic = "force-static"` so both are prerendered as static output. |
-| `open-next.config.ts` | Default stateless Cloudflare config; no R2/KV bindings needed. |
+| `open-next.config.ts` | Uses `staticAssetsIncrementalCache` + `enableCacheInterception`: prerendered pages are bundled into Worker static assets and served directly from the routing layer without a runtime Next.js render. No R2/KV bindings needed. |
 | `wrangler.jsonc` | Worker `developer-stack`, assets binding `ASSETS`, self-reference service binding, `nodejs_compat` + `global_fetch_strictly_public`, observability on. |
-| `public/_headers` | Edge-level copy of the CSP and security headers for static asset responses. |
+| `public/_headers` | Edge-level copy of the CSP and security headers for static asset responses, plus immutable caching for `/_next/static/*`. |
 | `.github/workflows/deploy-cloudflare.yml` | Builds with OpenNext and deploys on every push to `main` using repository secrets. |
 | `package.json` | Removed `convex` and `@convex-dev/auth`; added `@opennextjs/cloudflare`, `wrangler`, and `cf:build` / `cf:preview` / `cf:deploy` / `deploy` scripts. Renamed package to `developer-stack`. |
 | Removed | Retired `convex/` backend code, admin components/actions, `src/lib/convexAuth.tsx`, `src/lib/serverAuth.ts`, Convex env vars and scripts. |
@@ -195,11 +195,11 @@ npm run deploy
 - `npm run lint` — pass.
 - `npm run build` — pass.
 - `npx opennextjs-cloudflare build` — pass; Worker and assets bundle created in `.open-next/`.
-- `npx wrangler dev` preview smoke test — home, explore, tool, category, compare,
-  migrate, workflow, admin, API index, RSS, sitemap, robots, redirect and 404
-  all return expected statuses; CSP/HSTS/framing headers present on HTML/static
-  responses.
-- `npx playwright test` against the local Worker preview — **29/29 pass**
+- Local Worker preview (`opennextjs-cloudflare preview`) and live production
+  smoke tests — home, explore, tool, category, compare, migrate, workflow,
+  admin, API index, RSS, sitemap, robots, redirect and 404 all return expected
+  statuses; CSP/HSTS/framing headers present on HTML/static responses.
+- `npx playwright test` against the live Cloudflare deployment — **29/29 pass**
   (desktop + mobile), covering:
   - homepage, hero search, category pages, filters, segments, sorting, empty state
   - tool detail links, repository panel, trust panel, share/bookmark actions
@@ -209,6 +209,12 @@ npm run deploy
   - no account controls, no theme toggle, `/admin` explains the content workflow
   - no horizontal overflow at 390px and 320px
 - Snapshot integrity: 318/318 repositories found; 400 tool pages generated.
+- GitHub Actions deploy workflow (`.github/workflows/deploy-cloudflare.yml`) —
+  run `52347884447` succeeded on `main`; the first deploy exposed Cloudflare
+  error 1102 on some pages because prerendered pages were rendered on demand
+  under the Workers free-plan limits. Serving prerendered output from Worker
+  static assets via cache interception removed the on-demand render and cleared
+  the error across repeated requests and the full E2E run.
 
 ---
 
