@@ -37,22 +37,16 @@ const securityHeaders = [
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
   { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=()" },
   { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
+  { key: "Cross-Origin-Resource-Policy", value: "same-origin" },
+  { key: "X-DNS-Prefetch-Control", value: "off" },
   ...(isDev ? [] : [{ key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains; preload" }]),
 ];
 
 const nextConfig: NextConfig = {
-  cacheComponents: true,
-  // Cache lifetimes for `use cache` scopes (the Cache Components model that
-  // replaced the route-segment `revalidate` option in this Next.js version).
-  // Short revalidate keeps HTML entry points from lingering stale in the CDN
-  // after a deploy; versioned /_next/static assets stay immutable.
-  cacheLife: {
-    default: {
-      stale: 30,
-      revalidate: 60,
-      expire: 86400,
-    },
-  },
+  // Every page is fully prerendered at build time from the versioned catalog
+  // and committed snapshots. Cache Components / PPR is intentionally disabled
+  // because OpenNext on Cloudflare Workers does not support it reliably yet;
+  // removing the runtime cache boundary also keeps the Worker stateless.
   // Every category and tool URL is prerendered via generateStaticParams, so
   // per-link prefetching (which knows each URL's params) suits this site better
   // than URL-independent App Shells.

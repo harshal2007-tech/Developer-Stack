@@ -22,7 +22,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { mkdir, rename, writeFile } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { CATEGORIES, TOOLS } from "../convex/data/index.ts";
+import { CATEGORIES, TOOLS } from "../src/data/catalog/index.ts";
 import type { GitHubApiRelease, GitHubApiRepository, GitHubApiSnapshot } from "../src/lib/github-api-types.ts";
 import {
   GitHubAuthError,
@@ -346,7 +346,7 @@ const client = new GitHubRestClient({
   cacheDir,
   refresh,
   maxWaitMs,
-  userAgent: "developer-ai-stack-rest-sync (+https://github.com/harshal2007-tech/DeveloperAI-Stack)",
+  userAgent: "developer-stack-rest-sync (+https://github.com/harshal2007-tech/Developer-Stack)",
 });
 
 const discovered = new Map<number, Discovered>();

@@ -7,7 +7,7 @@
  *   npx tsx scripts/github-sync.mts --repos a/b,c/d    # ad-hoc lookup
  *   npx tsx scripts/github-sync.mts --repos-file f.txt # one owner/name per line
  *   npx tsx scripts/github-sync.mts --print            # also print a summary table
- *   npx tsx scripts/github-sync.mts --push [--prod]    # also upsert into Convex
+ *   npx tsx scripts/github-sync.mts --out file.json    # write to a custom path
  *
  * Statistics are stored with the time they were fetched; nothing is invented.
  */
@@ -55,7 +55,7 @@ const opt = (flag: string) => {
 };
 
 async function catalogRepos(): Promise<string[]> {
-  const data = await import("../convex/data/index.ts");
+  const data = await import("../src/data/catalog/index.ts");
   const names = new Set<string>();
   for (const tool of data.TOOLS) if (tool.repo) names.add(tool.repo);
   for (const project of data.OSS_PROJECTS ?? []) names.add(project.repo);
@@ -266,22 +266,6 @@ function printTable(rows: RepoSnapshot[]) {
   }
 }
 
-function pushToConvex(rows: RepoSnapshot[], prod: boolean) {
-  const convexBin = join(ROOT, "node_modules", "convex", "bin", "main.js");
-  const found = rows.filter((r) => r.found);
-  const missing = rows.filter((r) => !r.found).map((r) => r.fullName);
-  for (let i = 0; i < found.length; i += 15) {
-    const payload = JSON.stringify({ repos: found.slice(i, i + 15), missing: i === 0 ? missing : [] });
-    // Invoked without a shell, so the JSON payload is passed as a single argument.
-    execFileSync(process.execPath, [convexBin, "run", "repos:upsertSnapshots", payload, ...(prod ? ["--prod"] : [])], {
-      cwd: ROOT,
-      stdio: ["ignore", "ignore", "inherit"],
-    });
-    process.stdout.write(`Pushed ${Math.min(i + 15, found.length)}/${found.length}\r`);
-  }
-  process.stdout.write("\n");
-}
-
 async function main() {
   let names: string[];
   const list = opt("--repos");
@@ -302,7 +286,6 @@ async function main() {
   console.log(`${rows.length - missing.length} found, ${missing.length} missing → ${out}`);
   if (has("--print")) printTable(rows);
   else if (missing.length) console.log(`Missing: ${missing.map((r) => r.fullName).join(", ")}`);
-  if (has("--push")) pushToConvex(rows, has("--prod"));
 }
 
 await main();

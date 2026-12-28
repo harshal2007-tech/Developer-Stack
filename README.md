@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="public/brand/logo.svg" width="72" height="72" alt="Developer AI Stack logo" />
+  <img src="public/brand/logo.svg" width="72" height="72" alt="Developer Stack logo" />
 </p>
 
-<h1 align="center">Developer AI Stack</h1>
+<h1 align="center">Developer Stack</h1>
 
 <p align="center"><strong>Use smarter Build better</strong></p>
 
@@ -11,18 +11,18 @@
 </p>
 
 <p align="center">
-  <a href="https://developer-ai-stack.vercel.app"><strong>Live site →</strong></a>
+  <a href="https://developer-stack.harshal2007.workers.dev"><strong>Live site →</strong></a>
   &nbsp;·&nbsp;
-  <a href="https://github.com/harshal2007-tech/DeveloperAI-Stack">GitHub</a>
+  <a href="https://github.com/harshal2007-tech/Developer-Stack">GitHub</a>
   &nbsp;·&nbsp;
-  <a href="https://developer-ai-stack.vercel.app/explore">Explore the catalog</a>
+  <a href="https://developer-stack.harshal2007.workers.dev/explore">Explore the catalog</a>
 </p>
 
-![Developer AI Stack homepage](docs/screenshots/home.png)
+![Developer Stack homepage](docs/screenshots/home.png)
 
 ## What it is
 
-Developer AI Stack is a working directory for people choosing a modern stack. It combines a **400-tool catalog** with comparison, compatibility, cost, licence and maintenance tools, so a shortlist can be checked against official sources before it becomes architecture.
+Developer Stack is a working directory for people choosing a modern stack. It combines a **400-tool catalog** with comparison, compatibility, cost, licence and maintenance tools, so a shortlist can be checked against official sources before it becomes architecture.
 
 The interface is **light-only**: warm paper surfaces, oversized Bricolage Grotesque headlines and a category colour system built from fresh, saturated paired category colours (light fills for card blocks and category tiles, deep companion tones for numerals and small markers). Every category has a primary colour and a companion tone; tool cards, category headers and navigation markers reuse the same pair, and each card is closed by one solid category rule rather than a split colour. A slow spectrum rule is reserved for the Dashboard, Stack Architect and category pages. There is no dark mode and no public account layer; bookmarks are stored in the browser instead. The navigation is **circular pill** style: Dashboard, Explore, Categories, Open Source, Build, About, with Bookmarks one click away in the header and the Categories / Build clusters opening circular mega panels.
 
@@ -40,7 +40,7 @@ The **hero headline** now uses a condensed poster face with a safely-set leading
 | **Open Source Explorer** | Every project with a public GitHub repository: stars, freshness, releases, licence, health and a clear **Used for** label, with archived code flagged first. Statistics come from a committed snapshot that a free GitHub Actions workflow refreshes weekly. A **Domains** view collects verified free-domain offers, including one-year student registrations and community subdomains. |
 | **Intelligence** | Cost calculator, migration assistant, stack health monitor, licence awareness, production readiness and the other evaluation tools in one place. The cost calculator adds a lazy-drawn Apache ECharts “where the money goes” split of a stack's paid lines, with an accessible HTML legend beside it. |
 | **Groundwork** | The learning section: free courses, official documentation, open curricula, roadmaps, practice platforms and student developer benefits, organised into paths. |
-| **Editing** | The catalog is versioned content: add, edit or feature tools in `convex/data/*.ts`, refresh GitHub statistics with `npm run sync:repos`, then commit. There is no runtime admin database, so the site has no server to breach, bill or suspend. |
+| **Editing** | The catalog is versioned content: add, edit or feature tools in `src/data/catalog/*.ts`, refresh GitHub statistics with `npm run sync:repos`, then commit. There is no runtime admin database, so the site has no server to breach, bill or suspend. |
 
 ## Design
 
@@ -65,21 +65,21 @@ The AI CLI & Desktop Agents category keeps terminal agents and desktop apps in o
 ![AI CLI and desktop agents](docs/screenshots/ai-cli.png)
 
 <p align="center">
-  <img src="docs/screenshots/home-mobile.png" width="340" alt="Developer AI Stack on mobile" />
+  <img src="docs/screenshots/home-mobile.png" width="340" alt="Developer Stack on mobile" />
 </p>
 
 ## Stack
 
 | Layer | Choice |
 | --- | --- |
-| Frontend | Next.js 16 (App Router, Cache Components), React 19, TypeScript, Tailwind CSS 4 |
+| Frontend | Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4 |
 | Backend / database | None at runtime. The catalog is compiled from versioned data; GitHub statistics are a committed JSON snapshot. |
 | Auth | None. The public site has no accounts; bookmarks stay in the browser. |
 | Design | Custom Tailwind design tokens (`src/app/globals.css`), Anton / Bricolage Grotesque / Instrument Serif / Inter / JetBrains Mono, inline SVG brand system |
 | Testing | Playwright (desktop + mobile projects, including a no-horizontal-overflow check) |
-| Hosting | Vercel Hobby (static pages, no server functions) |
+| Hosting | Cloudflare Workers via `@opennextjs/cloudflare` (prerendered pages and API output served from Workers assets) |
 
-Catalog content lives in `convex/data/*.ts`; `src/lib/catalog.ts` compiles it in memory and every page is prerendered. A free GitHub Actions workflow (`.github/workflows/refresh-repos.yml`) refreshes `src/data/repos.snapshot.json` weekly. There is no database, auth service, cron server or storage to pay for, and no runtime query that can hit a quota. See `docs/migration-static.md` for the full architecture and trade-offs.
+Catalog content lives in `src/data/catalog/*.ts`; `src/lib/catalog.ts` compiles it in memory and every page is prerendered. A free GitHub Actions workflow (`.github/workflows/refresh-repos.yml`) refreshes `src/data/repos.snapshot.json` weekly. There is no database, auth service, cron server or storage to pay for, and no runtime query that can hit a quota. See `docs/migration-static.md` for the full architecture and trade-offs.
 
 ## Local development
 
@@ -116,25 +116,26 @@ npm run build
 
 ## Deploying
 
-Production runs on **Vercel Hobby** (`developer-ai-stack`, team Hask) and is entirely static.
+Production runs on **Cloudflare Workers** (`developer-stack`) via the OpenNext adapter at <https://developer-stack.harshal2007.workers.dev>. Every page and the two API routes are prerendered or static, so the Worker serves them from Cloudflare's edge cache and static assets.
 
-- Vercel builds with the default `npm run build`; no Convex deploy step, deploy key or backend env var is involved.
-- Only `NEXT_PUBLIC_SITE_URL` is used (canonical links, sitemap, Open Graph). It is optional locally because the default is the production URL.
-- Deploy with `vercel deploy --prod`. The weekly snapshot workflow commits fresh data to `main`; publish it with the next deploy. Automatic deploys on push need the Vercel GitHub App (Project Settings → Git), which is not installed yet.
+- Build for Workers with `npm run cf:build` (runs `next build` + `opennextjs-cloudflare build`). Local preview: `npm run cf:preview`. Deploy: `npm run deploy`.
+- Only `NEXT_PUBLIC_SITE_URL` is used at build time (canonical links, sitemap, Open Graph). It is set to the production URL by the deploy workflow; locally it falls back to `http://localhost:3000`.
+- Pushes to `main` auto-deploy through `.github/workflows/deploy-cloudflare.yml`. Repository secrets: `CLOUDFLARE_API_TOKEN` (Workers Scripts:Edit + Account Settings:Read) and `CLOUDFLARE_ACCOUNT_ID`; repository variable: `NEXT_PUBLIC_SITE_URL`.
+- The weekly snapshot workflow commits fresh data to `main`, which triggers the Cloudflare deploy automatically.
+- Wrangler configuration lives in `wrangler.jsonc`; the OpenNext build config is in `open-next.config.ts`. Cache Components is intentionally disabled because OpenNext's Cloudflare runtime does not support it reliably yet; everything is prerendered at build time instead.
 - To refresh GitHub statistics without waiting for the schedule, run `npm run sync:repos` locally and commit `src/data/repos.snapshot.json`.
 
 On networks with broken IPv6, Node-based CLIs can time out. Run `set NODE_OPTIONS=--dns-result-order=ipv4first` first.
-
-The old Convex backend code remains in `convex/` for reference and possible future reactivation, but nothing in the running site imports or calls it.
 
 ## Project structure
 
 ```
 src/app/            routes, metadata, redirects and global styles
 src/components/     header, brand mark, explorer, cards and feature UI
-src/data/           features, workflows, stacks, GitHub snapshot and category palettes
+src/data/           catalog source, features, workflows, stacks, GitHub snapshots and palettes
 src/lib/            catalog compiler, verification helpers and intelligence logic
-convex/             versioned catalog source + the retired Convex backend (not used at runtime)
+scripts/            catalog/GitHub snapshot verification and sync scripts
+.github/workflows/  Cloudflare deploy + weekly snapshot refresh
 docs/screenshots/   README images
 ```
 

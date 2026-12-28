@@ -1,47 +1,50 @@
 {
-    "name": "developer-ai-stack",
+    "name": "developer-stack",
     "version": "0.1.0",
     "private": true,
     "scripts": {
         "dev": "next dev",
         "dev:web": "next dev",
         "build": "next build",
-        "build:vercel": "next build",
         "start": "next start",
         "lint": "eslint",
-        "typecheck": "next typegen && tsc --noEmit && tsc -p convex --noEmit",
+        "typecheck": "next typegen && tsc --noEmit",
         "sync:repos": "tsx scripts/github-sync.mts --out src/data/repos.snapshot.json",
         "sync:github-api": "tsx scripts/github-rest-sync.mts",
-        "seed": "convex run seed:run",
         "verify:catalog": "tsx scripts/verify-catalog.mts",
         "verify:knowledge": "tsx scripts/verify-knowledge.mts",
         "test:e2e": "playwright test",
-        "screenshots": "node scripts/capture-screenshots.mjs"
+        "screenshots": "node scripts/capture-screenshots.mjs",
+        "cf:build": "opennextjs-cloudflare build",
+        "cf:preview": "opennextjs-cloudflare preview",
+        "cf:deploy": "opennextjs-cloudflare deploy",
+        "deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy"
     },
     "dependencies": {
-        "@convex-dev/auth": "^2.1.0",
-        "convex": "^1.51.1",
         "echarts": "^6.1.0",
         "lucide-react": "^1.87.0",
-        "next": "16.5.0",
+        "next": "^16.5.3",
         "react": "19.3.1",
         "react-dom": "19.3.1"
     },
     "devDependencies": {
+        "@opennextjs/cloudflare": "^1.21.2",
         "@playwright/test": "^1.65.2",
         "@tailwindcss/turbopack": "4.3.3",
         "@types/node": "^20",
         "@types/react": "^19",
         "@types/react-dom": "^19",
         "eslint": "^10",
-        "eslint-config-next": "16.5.0",
+        "eslint-config-next": "^16.5.3",
         "tailwindcss": "4.3.3",
         "tsx": "^4.23.15",
-        "typescript": "^5"
+        "typescript": "^5",
+        "wrangler": "^4.177.0"
     },
     "allowScripts": {
         "esbuild@0.27.0": true,
-        "esbuild@0.28.2": true
+        "esbuild@0.28.2": true,
+        "workerd@1.20261217.1": true
     },
     "overrides": {
         "ws": "^8.23.1"

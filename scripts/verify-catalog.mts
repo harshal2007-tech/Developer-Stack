@@ -1,5 +1,5 @@
 /**
- * Verifies the seed catalog before it is loaded into Convex:
+ * Verifies the versioned catalog before it is built into the site:
  *   - structural integrity (unique slugs, known categories, valid alternatives)
  *   - minimum tools per category
  *   - every official / docs / GitHub URL responds and doesn't redirect to an
@@ -11,7 +11,7 @@
  */
 import { spawnSync } from "node:child_process";
 import { mkdirSync, writeFileSync } from "node:fs";
-import { ADDED_SLUGS, CATEGORIES, TOOLS } from "../convex/data/index.ts";
+import { ADDED_SLUGS, CATEGORIES, TOOLS } from "../src/data/catalog/index.ts";
 import { STACKS } from "../src/data/stacks.ts";
 
 const MIN_PER_CATEGORY = 10;
@@ -74,7 +74,7 @@ function registrable(host: string): string {
 async function check(url: string): Promise<{ status: number; finalUrl: string }> {
   const headers = {
     "user-agent":
-      "Mozilla/5.0 (compatible; DeveloperAIStack-LinkCheck/1.0; +https://github.com/harshal2007-tech/DeveloperAI-Stack)",
+      "Mozilla/5.0 (compatible; DeveloperStack-LinkCheck/1.0; +https://github.com/harshal2007-tech/Developer-Stack)",
     accept: "text/html,application/xhtml+xml,*/*",
   };
   // Retry transient network errors; a dead host fails all attempts.

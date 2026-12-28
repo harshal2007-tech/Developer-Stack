@@ -8,7 +8,7 @@ import { getAllTools, getCategories } from "@/lib/catalog";
 
 export const metadata: Metadata = socialMetadata({
   title: "Bookmarks",
-  description: "Tools you saved while exploring the Developer AI Stack catalog, kept in your browser.",
+  description: "Tools you saved while exploring the Developer Stack catalog, kept in your browser.",
   robots: { index: false, follow: true },
   alternates: { canonical: "/bookmarks" },
 });

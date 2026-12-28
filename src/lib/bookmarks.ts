@@ -7,7 +7,8 @@ import { useSyncExternalStore } from "react";
  * button/page reads the same in-memory snapshot, so saves appear immediately.
  * Cross-tab changes are picked up through the storage event.
  */
-const STORAGE_KEY = "developer-ai-stack.bookmarks.v1";
+const STORAGE_KEY = "developer-stack.bookmarks.v1";
+const LEGACY_STORAGE_KEY = "developer-ai-stack.bookmarks.v1";
 const MAX_BOOKMARKS = 200;
 const EMPTY: string[] = [];
 
@@ -23,7 +24,7 @@ function normalize(value: unknown): string[] {
 function read(): string[] {
   if (typeof window === "undefined") return EMPTY;
   try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
+    const raw = window.localStorage.getItem(STORAGE_KEY) ?? window.localStorage.getItem(LEGACY_STORAGE_KEY);
     return raw ? normalize(JSON.parse(raw)) : EMPTY;
   } catch {
     return EMPTY;
@@ -42,7 +43,7 @@ function emit() {
 function subscribe(listener: () => void) {
   listeners.add(listener);
   const onStorage = (event: StorageEvent) => {
-    if (event.key !== STORAGE_KEY) return;
+    if (event.key !== null && event.key !== STORAGE_KEY && event.key !== LEGACY_STORAGE_KEY) return;
     cached = read();
     listener();
   };
@@ -77,6 +78,7 @@ export function clearBookmarks() {
   cached = EMPTY;
   try {
     window.localStorage.removeItem(STORAGE_KEY);
+    window.localStorage.removeItem(LEGACY_STORAGE_KEY);
   } catch {
     // Nothing to clean up when storage is unavailable.
   }

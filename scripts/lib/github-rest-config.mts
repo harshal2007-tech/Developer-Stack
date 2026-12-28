@@ -8,7 +8,7 @@
  * highly: every new repository must come from a category search, be active,
  * licensed, non-fork and non-archived, and pass the review list or the gate.
  *
- * The preferred names are deliberately separate from `convex/data/*.ts`: they
+ * The preferred names are deliberately separate from `src/data/catalog/*.ts`: they
  * are new repositories, not edits to the existing catalog.
  */
 export type CategorySyncConfig = {

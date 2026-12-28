@@ -2,9 +2,10 @@
 
 > **Superseded on 2026-12-08.** Railway's trial expired and its Hobby plan costs
 > $5/month, so the $0 requirement ruled it out. The shipped architecture is the
-> backend-free static deployment described in `migration-static.md`. This document
-> is kept as the Phase 1 audit and as a fallback runbook if Convex is ever
-> self-hosted.
+> backend-free build described in `migration-static.md`; it was later moved from
+> Vercel to Cloudflare Workers and the remaining Convex code was removed. This
+> document is kept only as the Phase 1 audit of the original Convex surface (old
+> project and brand names are historical).
 
 Status: **Phase 1 complete · Phase 2 BLOCKED on Railway billing** — project creation
 returned "Your trial has expired. Please select a plan to continue using Railway."

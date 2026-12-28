@@ -39,7 +39,7 @@ const problems: string[] = [];
 for (const j of jobs) if (!j.url.startsWith("https://")) problems.push(`${j.source}: non-https ${j.url}`);
 
 const unique = [...new Map(jobs.map((j) => [j.url, j])).values()];
-const UA = "Mozilla/5.0 (compatible; DeveloperAIStack-LinkCheck/1.0)";
+const UA = "Mozilla/5.0 (compatible; DeveloperStack-LinkCheck/1.0)";
 
 function registrable(host: string) {
   return host.replace(/^www\./, "").split(".").slice(-2).join(".");

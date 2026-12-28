@@ -1,7 +1,10 @@
 import { getAllTools, getCategories } from "@/lib/catalog";
 
-// A compact index for the Ctrl+K command palette. Built from the cached
-// catalog, so it is served statically and refreshed when the catalog changes.
+// A compact index for the Ctrl+K command palette. Prerendered at build time
+// from the versioned catalog, so it is served as a static asset.
+
+export const dynamic = "force-static";
+
 export async function GET() {
   const [tools, categories] = await Promise.all([getAllTools(), getCategories()]);
   const categoryName = new Map(categories.map((c) => [c.slug, c.name]));

@@ -13,7 +13,8 @@ const eslintConfig = defineConfig([
     "build/**",
     "next-env.d.ts",
     // Generated output and local caches.
-    "convex/_generated/**",
+    ".open-next/**",
+    ".wrangler/**",
     "playwright-report/**",
     "test-results/**",
     ".cache/**",

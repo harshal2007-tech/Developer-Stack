@@ -15,7 +15,7 @@ export default function AdminPage() {
         <h1 className="mt-2 font-display text-3xl font-bold">Content is versioned in the repository</h1>
         <p className="mt-4 text-muted">
           This site runs without a backend or a database, which is what keeps it permanently free. Catalog entries and
-          categories live in <code className="font-mono text-sm">convex/data/</code>, and GitHub statistics live in{" "}
+          categories live in <code className="font-mono text-sm">src/data/catalog/</code>, and GitHub statistics live in{" "}
           <code className="font-mono text-sm">src/data/repos.snapshot.json</code>.
         </p>
         <p className="mt-3 text-muted">

@@ -43,9 +43,12 @@ dev-preview.log
 # vercel
 .vercel
 
-# convex local state
-.convex/
-.convex-tmp/
+# cloudflare / opennext
+.open-next/
+.wrangler/
+.dev.vars
+.env.local
+
 
 # MCP / tool artifacts
 .playwright-mcp/

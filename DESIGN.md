@@ -1,4 +1,4 @@
-# Developer AI Stack — Design System
+# Developer Stack — Design System
 
 The single source of truth for how this product looks and moves. Inspired by
 GradientDeck's DESIGN.md discipline, fresh freestack-style colour pairs, and

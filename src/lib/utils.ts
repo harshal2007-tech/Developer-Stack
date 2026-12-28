@@ -89,17 +89,13 @@ export const HOSTING_LABEL: Record<Hosting, string> = {
   library: "Install as a dependency",
 };
 
-// Prefer an explicit site URL. On Vercel, fall back to the project's stable
-// production domain (available in previews too) so preview builds never emit
-// localhost canonicals, then to the deployment URL for other hosts.
-const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL ??
-  (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : undefined) ??
-  (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : undefined) ??
-  "http://localhost:3000";
+// The canonical site URL is set at build time from NEXT_PUBLIC_SITE_URL so
+// canonical links, sitemap entries and Open Graph tags always point at the
+// Cloudflare deployment. Local development falls back to localhost.
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
 
 export const SITE = {
-  name: "Developer AI Stack",
+  name: "Developer Stack",
   tagline: "Use smarter Build better",
   description:
     "Discover, compare and verify the tools, open-source projects, AI models and MCP servers you need to build, launch and scale professional applications.",

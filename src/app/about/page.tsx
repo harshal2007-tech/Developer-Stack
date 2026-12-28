@@ -6,7 +6,7 @@ import { SITE } from "@/lib/utils";
 
 export const metadata: Metadata = socialMetadata({
   title: "About",
-  description: "Why Developer AI Stack exists, how tools are selected and verified, and how to suggest changes.",
+  description: "Why Developer Stack exists, how tools are selected and verified, and how to suggest changes.",
   alternates: { canonical: "/about" },
 });
 
@@ -19,7 +19,7 @@ export default async function AboutPage() {
       <p className="label text-terminal">About</p>
       <h1 className="display-title mt-3 text-[2.8rem] leading-[0.9] sm:text-6xl">{SITE.tagline}</h1>
       <p className="mt-6 text-lg leading-relaxed text-muted">
-        AI coding tools make it easy to generate a frontend. Knowing which backend, database, auth provider, test runner, security scanner and host to pair it with is harder. Developer AI Stack is a curated, organized map of that ecosystem, so you spend less time researching and more time building.
+        AI coding tools make it easy to generate a frontend. Knowing which backend, database, auth provider, test runner, security scanner and host to pair it with is harder. Developer Stack is a curated, organized map of that ecosystem, so you spend less time researching and more time building.
       </p>
 
       <ol className="mt-10 flex flex-wrap gap-2" aria-label="Product philosophy">

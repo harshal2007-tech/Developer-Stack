@@ -46,7 +46,7 @@ export function SiteFooter({ categories }: { categories: FooterCategory[] }) {
 
         <div className="grid grid-cols-1 gap-10 py-12 md:grid-cols-2 lg:grid-cols-6">
           <div className="lg:col-span-2">
-            <Link href="/" aria-label="Developer AI Stack home">
+            <Link href="/" aria-label="Developer Stack home">
               <BrandLockup size={40} nameClassName="text-xl" />
             </Link>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-[#b3ab97]">
@@ -104,7 +104,7 @@ export function SiteFooter({ categories }: { categories: FooterCategory[] }) {
       </div>
       <div className="border-t border-[#faf6ee]/15">
         <div className="mx-auto flex max-w-[1440px] flex-col gap-2 px-4 py-6 text-xs text-[#8f8774] sm:flex-row sm:items-center sm:justify-between sm:px-8 xl:px-12">
-          <p>© Developer AI Stack. Product names and trademarks belong to their respective owners.</p>
+          <p>© Developer Stack. Product names and trademarks belong to their respective owners.</p>
           <Link href="/trust" className="label text-[0.625rem] transition hover:text-[#faf6ee]">
             Links verified against official sources
           </Link>

@@ -76,7 +76,7 @@ export function readme(bp: Blueprint) {
   const out: string[] = [];
   out.push(`# ${bp.name}`, "");
   out.push(
-    `Starter blueprint generated with Developer AI Stack. Commands and environment variable names are copied from each tool's official documentation (checked ${KB_CHECKED}); review them before running.`,
+    `Starter blueprint generated with Developer Stack. Commands and environment variable names are copied from each tool's official documentation (checked ${KB_CHECKED}); review them before running.`,
     "",
   );
   out.push("## Stack", "", "| Layer | Tool | License | Pricing | Docs |", "| --- | --- | --- | --- | --- |");

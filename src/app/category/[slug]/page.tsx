@@ -17,7 +17,6 @@ export async function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: PageProps<"/category/[slug]">): Promise<Metadata> {
-  "use cache";
   const { slug } = await params;
   const category = await getCategory(slug);
   if (!category) return { title: "Category not found" };

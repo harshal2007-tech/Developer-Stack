@@ -1,6 +1,5 @@
-import { cacheLife, cacheTag } from "next/cache";
-import { CATALOG_VERIFIED_AT, CATEGORIES as CATEGORY_SEEDS, TOOLS as CATALOG_TOOLS } from "../../convex/data";
-import type { CatalogTool, LicenseType, PricingModel } from "../../convex/data";
+import { CATALOG_VERIFIED_AT, CATEGORIES as CATEGORY_SEEDS, TOOLS as CATALOG_TOOLS } from "../data/catalog";
+import type { CatalogTool, LicenseType, PricingModel } from "../data/catalog";
 import rawSnapshot from "../data/repos.snapshot.json";
 import { getGitHubApiSnapshot } from "./github-api-data";
 import type { GitHubApiRepository } from "./github-api-types";
@@ -9,7 +8,7 @@ import { slimTools } from "./slim";
 /**
  * Public catalog reads for Server Components.
  *
- * The catalog is versioned in this repository (`convex/data/*.ts`) and the
+ * The catalog is versioned in this repository (`src/data/catalog/*.ts`) and the
  * GitHub statistics are a committed snapshot (`src/data/repos.snapshot.json`,
  * refreshed by `npm run sync:repos` or the weekly GitHub Actions workflow).
  * Every function below answers from that data in memory, so the public site
@@ -19,8 +18,6 @@ import { slimTools } from "./slim";
  * The shapes deliberately match the old Convex queries so pages and client
  * components needed no changes when the backend was removed.
  */
-
-export const CATALOG_TAG = "catalog";
 
 /** Date the catalog links and facts were last checked (from the seed data). */
 const VERIFIED_AT = Date.parse(`${CATALOG_VERIFIED_AT}T00:00:00.000Z`);
@@ -256,9 +253,6 @@ export type Category = {
 };
 
 export async function getCategories(): Promise<Category[]> {
-  "use cache";
-  cacheTag(CATALOG_TAG);
-  cacheLife("minutes");
   const counts = new Map<string, number>();
   for (const tool of publishedTools()) {
     for (const slug of tool.categories) counts.set(slug, (counts.get(slug) ?? 0) + 1);
@@ -282,9 +276,6 @@ export async function getCategory(slug: string) {
 }
 
 export async function getAllTools(): Promise<ToolCard[]> {
-  "use cache";
-  cacheTag(CATALOG_TAG);
-  cacheLife("minutes");
   return [...publishedTools()]
     .sort((a, b) => a.name.localeCompare(b.name))
     .map(toCard);
@@ -315,9 +306,6 @@ export type ToolDetail = ToolCard & {
 };
 
 export async function getTool(slug: string): Promise<ToolDetail | null> {
-  "use cache";
-  cacheTag(CATALOG_TAG);
-  cacheLife("minutes");
   const tool = TOOLS_BY_SLUG.get(slug);
   if (!tool || tool.status !== "published") return null;
 
@@ -401,9 +389,6 @@ export async function getSlugs(): Promise<{
   tools: { slug: string; updatedAt: number }[];
   categories: string[];
 }> {
-  "use cache";
-  cacheTag(CATALOG_TAG);
-  cacheLife("minutes");
   return {
     tools: publishedTools().map((tool) => ({ slug: tool.slug, updatedAt: tool.updatedAt })),
     categories: CATEGORY_SEEDS.map((category) => category.slug),
@@ -437,9 +422,6 @@ export type RepoRow = {
  * stack health monitor.
  */
 export async function getRepositories(): Promise<RepoRow[]> {
-  "use cache";
-  cacheTag(CATALOG_TAG);
-  cacheLife("minutes");
   const rows: RepoRow[] = [];
   for (const tool of publishedTools()) {
     if (!tool.repo) continue;
@@ -544,9 +526,6 @@ function mergeRestDetail(base: RepoDetail | null, api: GitHubApiRepository): Rep
  * absent or invalid, this is exactly `getRepositories()`.
  */
 export async function getExplorerRepositories(): Promise<RepoRow[]> {
-  "use cache";
-  cacheTag(CATALOG_TAG);
-  cacheLife("minutes");
 
   const base = await getRepositories();
   const overlay = getGitHubApiSnapshot();

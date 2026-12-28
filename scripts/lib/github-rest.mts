@@ -128,7 +128,7 @@ export class GitHubRateLimitError extends GitHubRestError {
 }
 
 const DEFAULT_BASE = "https://api.github.com";
-const DEFAULT_UA = "developer-ai-stack-rest-sync (+https://github.com/harshal2007-tech/DeveloperAI-Stack)";
+const DEFAULT_UA = "developer-stack-rest-sync (+https://github.com/harshal2007-tech/Developer-Stack)";
 const DEFAULT_CACHE_MS = 6 * 60 * 60 * 1000;
 
 const sleepDefault = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));

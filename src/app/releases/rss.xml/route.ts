@@ -1,8 +1,10 @@
 import { getRepositories } from "@/lib/catalog";
 import { SITE } from "@/lib/utils";
 
-// RSS 2.0 feed of the latest releases. Built from the cached catalog, so it is
-// served statically and refreshed when the snapshots change.
+// RSS 2.0 feed of the latest releases. Prerendered at build time from the
+// versioned catalog and snapshots, so it is served as a static asset.
+
+export const dynamic = "force-static";
 
 const escape = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 

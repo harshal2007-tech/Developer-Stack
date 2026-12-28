@@ -49,7 +49,6 @@ export async function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: PageProps<"/tools/[slug]">): Promise<Metadata> {
-  "use cache";
   const { slug } = await params;
   const tool = await getTool(slug);
   if (!tool) return { title: "Tool not found" };

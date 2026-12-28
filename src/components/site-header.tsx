@@ -59,7 +59,7 @@ export function SiteHeader({ categories }: { categories: NavCategory[] }) {
         Skip to content
       </a>
       <div className="mx-auto flex h-[76px] max-w-[1440px] items-center justify-between gap-4 px-4 sm:px-8 xl:px-12">
-        <Link href="/" className="group flex items-center gap-2.5" aria-label="Developer AI Stack home">
+        <Link href="/" className="group flex items-center gap-2.5" aria-label="Developer Stack home">
           <BrandLockup size={36} nameClassName="hidden min-[360px]:inline text-[17px]" />
         </Link>
 
