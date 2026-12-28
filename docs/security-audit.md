@@ -180,11 +180,25 @@ Verified through the Cloudflare API for account `8f1932fd8f87be8f3cbbb92c404a2a4
 | Local HTTP smoke checks | `/`, `/terms`, `/privacy`, `/cookies`, `/contact`, `/admin`, `/api/search-index`, `/robots.txt`, `/sitemap.xml`, `/.well-known/security.txt` return 200 with new headers; `/signin` returns 404 |
 | Lighthouse mobile (`next start`, `localhost:3100`) | Performance **93**, Accessibility **100**, Best Practices **100**, SEO **100**; FCP ~0.91s, LCP simulated ~3.26s (TTFB 454ms + render delay 2.8s), TBT 22–43ms, CLS 0, SI ~0.91s |
 | Lighthouse desktop (`localhost:3100`) | Performance **100**, Accessibility **100**, Best Practices **100**, SEO **100**; FCP ~0.26s, LCP ~0.69s, TBT 0ms, CLS 0 |
-| `npm run cf:build` (OpenNext Worker build) | Run before deploy; see deployment record below |
+| `npm run cf:build` (OpenNext Worker build) | Passed; `.open-next/worker.js` and static/cache assets generated |
 
 ### Live verification (after Cloudflare deploy)
 
-See section 11 for the deployment record and live checks. Live checks include legal/contact routes, refresh/direct load, footer/security.txt, headers/CSP, sitemap/robots, redirects/404, Playwright against the production URL and Lighthouse against the production URL.
+Verified against <https://developer-stack.harshal2007.workers.dev> after the final code deployment (`c80b641`):
+
+| Check | Result |
+| --- | --- |
+| Route status codes | `/`, `/terms`, `/privacy`, `/cookies`, `/contact`, `/admin`, `/api/search-index`, `/robots.txt`, `/sitemap.xml`, `/releases/rss.xml`, `/.well-known/security.txt` → 200; `/signin` and unknown paths → 404 |
+| Redirects | `/compatibility` → 308 `/compare?mode=compatibility`; `/start` → 308 `/learn`; `/build-vs-buy` → 308 `/compare`; `/releases` → 308 `/open-source` |
+| Headers | New CSP (includes `script-src-attr 'none'`, `frame-src 'none'`, `worker-src 'self'`, `manifest-src 'self'`), `X-Permitted-Cross-Domain-Policies: none`, HSTS preload present on HTML/assets; `x-opennext-cache: HIT` |
+| Canonical/metadata | `/terms` canonical points to `https://developer-stack.harshal2007.workers.dev/terms`; legal routes present in sitemap; footer links to `/terms`, `/privacy`, `/cookies`, `/contact` |
+| `security.txt` | Served at `/.well-known/security.txt` with private advisory Contact, Policy and 2027-12-28 Expires |
+| Cloudflare API | `redact_query_string: true`, observability enabled, logs persisted, logpush false |
+| Playwright live suite | **41 passed** (desktop + mobile), including legal/contact pages, refresh/direct load, footer links, sitemap/robots, security.txt, headers, redirects/404 and mobile overflow checks |
+| Lighthouse live mobile (sequential run) | Performance **94**, Accessibility **100**, Best Practices **100**, SEO **100**; FCP 1.46s, LCP simulated 3.08s (TTFB 860ms + render delay 2.22s), TBT 16ms, CLS 0 |
+| Lighthouse live desktop (sequential run) | Performance **97**, Accessibility **100**, Best Practices **100**, SEO **100**; FCP 0.65s, LCP 0.93s, TBT 0ms, CLS 0 (TTFB 689ms) |
+
+Note: concurrent Lighthouse runs against the live Worker produced noisy results (mobile 77–94, desktop 78–97) because they competed for local bandwidth/CPU, and one early mobile trace failed with a Lighthouse `NO_NAVSTART` trace-recording error (rerun cleanly). The sequential numbers above are the reported ones. Live desktop CLS was initially 0.122 because web-font swapping changed the hero column height under `items-center`; commit `c80b641` anchored the right hero card (`lg:items-start` + `lg:mt-20`), bringing live CLS to 0 without changing the settled layout at desktop width.
 
 ### Tests explicitly not run / skipped
 
@@ -222,8 +236,8 @@ See section 11 for the deployment record and live checks. Live checks include le
 ## 9. Performance and quality notes
 
 - Fonts are self-hosted and preloaded by `next/font`; preloading only Anton was tested and made mobile Lighthouse worse (90 vs 93, LCP ~3.39s vs ~3.26s), so all five latin font files are preloaded again. Hero RSC prefetch for `/explore` and `/stack-builder` was disabled because those payloads embed the full catalog; header `/bookmarks` prefetch disabled. Mobile transfer ~426KB across 33 requests.
-- Desktop Lighthouse is 100 across performance/accessibility/best-practices/SEO. Mobile is 93 performance / 100 in all other categories locally, with CLS 0, TBT <50ms and FCP <1s.
-- **Remaining gap:** Lighthouse mobile *simulated* LCP is ~3.26s, above the 2.5s "good" target, driven by ~2.8s simulated render delay on the H1 (large JS hydration/main-thread cost under 4x CPU throttling on localhost; TTFB is only ~0.45s simulated and real local TTFB is single-digit ms). On the earlier live deployment, real-world TTFB from India was ~0.8–1.0s with edge cache HIT. Getting simulated LCP under 2.5s would require reducing client JS/hydration work on the home page (or moving to RSC-light islands), which is a larger refactor deferred to avoid design/functional regressions. This is reported honestly rather than claimed as met.
+- Desktop Lighthouse is 100 across performance/accessibility/best-practices/SEO locally and 97 live (CLS 0, LCP ~0.93s). Mobile is 93 performance locally and 94 live in the clean sequential run, with 100 in accessibility, best-practices and SEO, CLS 0, TBT 10–43ms and FCP ~0.9–1.5s.
+- **Remaining gap:** Lighthouse mobile *simulated* LCP is ~3.1–3.3s, above the 2.5s "good" target, driven by ~2.2–2.8s simulated render delay on the H1 (large JS hydration/main-thread cost under 4x CPU throttling; TTFB is ~0.45–0.86s simulated). Getting simulated LCP under 2.5s would require reducing client JS/hydration work on the home page (or moving to RSC-light islands), which is a larger refactor deferred to avoid design/functional regressions. This is reported honestly rather than claimed as met.
 - Lighthouse accessibility, best-practices and SEO are 100 desktop and mobile; Playwright checks one `h1` per route, mobile overflow at 320px/390px, header nav contract, and no account/theme controls.
 
 ---
@@ -241,10 +255,13 @@ See section 11 for the deployment record and live checks. Live checks include le
 
 ## 11. Deployment record
 
-- Branch: `security/production-hardening` (pushed to GitHub; CI workflow `.github/workflows/ci.yml` runs security scan, typecheck, lint, full audit, build and 41 Playwright tests).
-- Merge to `main` triggers `.github/workflows/deploy-cloudflare.yml` (OpenNext build + deploy).
+- Hardening commit: `088ae9c` on `main` (merged from `security/production-hardening`; backup branch `backup/pre-security-hardening` remains at `c03fc3f`).
+- Follow-up CLS fix: `c80b641` on `main` (anchors the hero right column so font swaps cannot shift it).
+- CI run `52367003279` on `security/production-hardening`: **success** — security scan, typecheck, lint, full dependency audit, production build, Playwright suite (41 passed) and post-build security scan.
+- Deploy runs `52367450023` (for `088ae9c`) and `52368441225` (for `c80b641`): **success** — security scan, typecheck, lint, dependency audit, OpenNext build and Cloudflare deployment.
 - Live URL: <https://developer-stack.harshal2007.workers.dev>.
-- Live verification results are recorded in the final deployment summary: all legal/contact routes 200, refresh/direct load, footer/security.txt, new CSP/headers visible, sitemap/robots, redirects/404, full Playwright suite against live, and Lighthouse mobile/desktop against live.
+- Live verification after `c80b641`: all routes/redirects/headers/sitemap/security.txt as in section 6; 41/41 Playwright tests passed against the live Worker; Lighthouse live sequential results mobile 94/100/100/100 (CLS 0) and desktop 97/100/100/100 (CLS 0).
+- GitHub state after hardening: open Dependabot alerts = 0; Dependabot opened update PRs (including major-version action/TypeScript bumps) which are intentionally left for owner review rather than auto-merged. Old Vercel deployment and disabled Convex resources were left untouched as rollback fallback.
 
 ---
 
