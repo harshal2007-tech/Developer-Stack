@@ -27,7 +27,16 @@ async function shoot({ path, file, ready, viewport, mobile = false, beforeShot }
     deviceScaleFactor: 1,
   });
   const page = await context.newPage();
-  await page.goto(`${base}${path}`, { waitUntil: "domcontentloaded" });
+  let loaded = false;
+  for (let attempt = 1; attempt <= 3 && !loaded; attempt++) {
+    try {
+      await page.goto(`${base}${path}`, { waitUntil: "domcontentloaded", timeout: 60_000 });
+      loaded = true;
+    } catch (error) {
+      if (attempt === 3) throw error;
+      console.warn(`retrying ${path} (attempt ${attempt + 1})`);
+    }
+  }
   if (ready) await page.waitForSelector(ready, { timeout: 30_000 });
   if (beforeShot) await beforeShot(page);
   await page.evaluate(() => document.fonts.ready);
