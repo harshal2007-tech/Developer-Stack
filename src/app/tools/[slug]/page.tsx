@@ -19,12 +19,13 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import { BookmarkButton } from "@/components/bookmark-button";
+import { JsonLd } from "@/components/json-ld";
 import { ShareButton } from "@/components/share-button";
 import { ToolCard, categoryMeta } from "@/components/tool-card";
 import { ToolLogo } from "@/components/tool-logo";
 import { getCategories, getSlugs, getTool, type ToolDetail } from "@/lib/catalog";
 import { HEALTH_HELP, HEALTH_LABEL, HEALTH_TONE, repoHealth } from "@/lib/intel/health";
-import { socialMetadata } from "@/lib/seo";
+import { breadcrumbJsonLd, socialMetadata } from "@/lib/seo";
 import { TrustBadge } from "@/lib/trust";
 import { RelativeTime } from "@/lib/use-now";
 import {
@@ -81,8 +82,8 @@ export default async function ToolPage({ params }: PageProps<"/tools/[slug]">) {
   const license = tool.license ?? licenseLabel(tool.licenseType, tool.kind);
   const freeToStart = FREE_TO_START.has(tool.pricingModel);
 
-  // Structured data for search engines. "<" is escaped so content can't close the script tag.
-  const jsonLd = JSON.stringify({
+  // Describe the official product without inventing ratings or pricing.
+  const jsonLd = {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     name: tool.name,
@@ -93,7 +94,12 @@ export default async function ToolPage({ params }: PageProps<"/tools/[slug]">) {
     isAccessibleForFree: freeToStart,
     license: tool.licenseType === "open_source" && tool.license ? tool.license : undefined,
     mainEntityOfPage: `${SITE.url}/tools/${tool.slug}`,
-  }).replace(/</g, "\\u003c");
+  };
+  const breadcrumb = breadcrumbJsonLd([
+    { name: "Tools", path: "/explore" },
+    ...(tool.categoryDetails[0] ? [{ name: tool.categoryDetails[0].name, path: `/category/${tool.categoryDetails[0].slug}` }] : []),
+    { name: tool.name, path: `/tools/${tool.slug}` },
+  ]);
 
   const facts: { label: string; value: ReactNode }[] = [
     {
@@ -135,7 +141,8 @@ export default async function ToolPage({ params }: PageProps<"/tools/[slug]">) {
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
+      <JsonLd data={jsonLd} />
+      <JsonLd data={breadcrumb} />
 
       <section
         className="relative border-b border-line"

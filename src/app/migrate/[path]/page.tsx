@@ -2,11 +2,12 @@ import { ArrowRight, ArrowUpRight, BookOpen, TriangleAlert } from "lucide-react"
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { JsonLd } from "@/components/json-ld";
 import { Checklist } from "@/components/checklist";
 import { CopyButton } from "@/components/copy-button";
 import { EFFORT_LABEL, MIGRATIONS, SOURCE_LABEL, type Migration } from "@/data/migrations";
 import { getSlimTools } from "@/lib/catalog";
-import { socialMetadata } from "@/lib/seo";
+import { breadcrumbJsonLd, socialMetadata } from "@/lib/seo";
 import { displayHost, formatDay, outboundHref } from "@/lib/utils";
 
 const slugOf = (m: Migration) => `${m.from}-to-${m.to}`;
@@ -40,6 +41,13 @@ export default async function MigrationPage({ params }: PageProps<"/migrate/[pat
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-12 sm:px-8">
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Migration Assistant", path: "/migrate" },
+          { name: m.title, path: `/migrate/${path}` },
+        ])}
+      />
       <nav aria-label="Breadcrumb" className="label text-muted">
         <Link href="/" className="hover:text-text">Home</Link> / <Link href="/migrate" className="hover:text-text">Migration Assistant</Link> / {m.title}
       </nav>

@@ -6,10 +6,11 @@ import { CategoryIcon } from "@/components/icons";
 import { ToolCard, categoryMeta, type CategoryMeta } from "@/components/tool-card";
 import { ToolExplorer } from "@/components/tool-explorer";
 import { Box3D } from "@/components/box-3d";
+import { JsonLd } from "@/components/json-ld";
 import { STACKS } from "@/data/stacks";
 import { getAllTools, getCategories, getCategory, getSlugs, type ToolCardData } from "@/lib/catalog";
 import { toolFacts } from "@/lib/facts";
-import { socialMetadata } from "@/lib/seo";
+import { breadcrumbJsonLd, socialMetadata } from "@/lib/seo";
 
 export async function generateStaticParams() {
   const { categories } = await getSlugs();
@@ -54,6 +55,13 @@ export default async function CategoryPage({ params }: PageProps<"/category/[slu
 
   return (
     <>
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Categories", path: "/explore" },
+          { name: category.name, path: `/category/${category.slug}` },
+        ])}
+      />
       <section
         className="hero-accent-wash relative overflow-hidden border-b-2 border-line"
         style={{ ["--accent" as string]: accent }}
