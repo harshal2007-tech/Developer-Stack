@@ -61,7 +61,7 @@ test.describe("mobile", () => {
 
   test("no horizontal overflow at 320px", async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 720 });
-    for (const path of ["/", "/explore", "/bookmarks", "/tools/lm-studio", "/category/ai-cli", "/stack-builder?type=saas", "/open-source"]) {
+    for (const path of ["/", "/explore", "/bookmarks", "/tools/lm-studio", "/category/ai-cli", "/stack-builder?type=saas", "/open-source", "/privacy", "/cookies"]) {
       await page.goto(path);
       // Web fonts can land after load and shift intrinsic widths by a pixel or two.
       await page.evaluate(async () => {
@@ -71,5 +71,18 @@ test.describe("mobile", () => {
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
       expect(overflow, path).toBeLessThanOrEqual(1);
     }
+  });
+
+  test("legal contents navigation stays compact until opened", async ({ page }) => {
+    await page.goto("/privacy");
+    const contents = page.locator("main details");
+    await expect(contents.getByText("On this page")).toBeVisible();
+    await expect(contents.locator("ol a")).toHaveCount(await page.locator("main section[id]").count());
+    await expect(contents.locator("ol")).toBeHidden();
+    await contents.locator("summary").click();
+    await expect(contents.locator("ol")).toBeVisible();
+    await contents.getByRole("link", { name: /Cookies and local storage/ }).click();
+    await expect(page).toHaveURL(/#cookies$/);
+    await expect(page.locator("#cookies")).toBeInViewport();
   });
 });

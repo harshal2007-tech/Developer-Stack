@@ -336,6 +336,8 @@ export default function PrivacyPage() {
       title="Privacy Policy"
       summary="A plain-language explanation of what Developer Stack processes, what stays in your browser, and the rights you can exercise."
       updated="December 29, 2026"
+      canonicalPath="/privacy"
+      highlights={["No visitor accounts or ad tracking", "Bookmarks stay in your browser", "Cloudflare handles delivery and security logs"]}
       sections={sections}
     />
   );
