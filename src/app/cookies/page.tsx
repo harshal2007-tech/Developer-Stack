@@ -204,6 +204,8 @@ export default function CookiesPage() {
       title="Cookie Policy"
       summary="What the Site stores in your browser, why there is no tracking, and how to inspect or clear it."
       updated="December 29, 2026"
+      canonicalPath="/cookies"
+      highlights={["No analytics or advertising cookies", "Bookmarks and checklists use local storage", "Cloudflare may set security cookies"]}
       sections={sections}
     />
   );

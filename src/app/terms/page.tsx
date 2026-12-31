@@ -288,6 +288,7 @@ export default function TermsPage() {
       title="Terms of Service"
       summary="The ground rules for using Developer Stack, including acceptable use, third-party content, disclaimers and liability."
       updated="December 29, 2026"
+      canonicalPath="/terms"
       sections={sections}
     />
   );

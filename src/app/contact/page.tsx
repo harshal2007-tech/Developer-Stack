@@ -129,6 +129,7 @@ export default function ContactPage() {
       title="Contact Developer Stack"
       summary="A single, honest place to reach the project for corrections, security reports, privacy requests and feedback."
       updated="December 29, 2026"
+      canonicalPath="/contact"
       sections={sections}
     />
   );
