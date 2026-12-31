@@ -1,6 +1,27 @@
 import type { Metadata } from "next";
 import { SITE } from "./utils";
 
+export type BreadcrumbEntry = Readonly<{ name: string; path: string }>;
+
+export function serializeJsonLd(data: unknown): string {
+  const serialized = JSON.stringify(data);
+  if (serialized === undefined) throw new TypeError("JSON-LD data must be serializable");
+  return serialized.replace(/</g, "\\u003c");
+}
+
+export function breadcrumbJsonLd(items: readonly BreadcrumbEntry[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map(({ name, path }, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name,
+      item: new URL(path, SITE.url).toString(),
+    })),
+  };
+}
+
 /**
  * Fills the social fields Next.js does not derive from `title`/`description`.
  *

@@ -2,10 +2,11 @@ import { ArrowUpRight, BookOpen, ClipboardCheck, Layers, ShieldAlert } from "luc
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { JsonLd } from "@/components/json-ld";
 import { ToolLogo } from "@/components/tool-logo";
 import { WORKFLOWS, workflowById } from "@/data/workflows";
 import { getSlimTools } from "@/lib/catalog";
-import { socialMetadata } from "@/lib/seo";
+import { breadcrumbJsonLd, socialMetadata } from "@/lib/seo";
 import type { SlimTool } from "@/lib/slim";
 import { PRICING_MODEL_LABEL, displayHost, outboundHref } from "@/lib/utils";
 
@@ -30,6 +31,13 @@ export default async function WorkflowPage({ params }: PageProps<"/workflows/[id
 
   return (
     <div>
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Workflows", path: "/workflows" },
+          { name: w.title, path: `/workflows/${w.id}` },
+        ])}
+      />
       <section className="relative overflow-hidden border-b border-line">
         <div className="relative mx-auto max-w-[1100px] px-4 pb-11 pt-10 sm:px-8">
           <nav aria-label="Breadcrumb" className="label text-muted">

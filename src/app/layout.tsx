@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Anton, Bricolage_Grotesque, Instrument_Serif, Inter, JetBrains_Mono } from "next/font/google";
 import type { ReactNode } from "react";
+import { JsonLd } from "@/components/json-ld";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { getCategories } from "@/lib/catalog";
@@ -66,7 +67,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
     toolCount: c.toolCount,
   }));
 
-  const jsonLd = JSON.stringify([
+  const jsonLd = [
     {
       "@context": "https://schema.org",
       "@type": "WebSite",
@@ -93,12 +94,12 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         availableLanguage: ["English"],
       },
     },
-  ]).replace(/</g, "\\u003c");
+  ];
 
   return (
     <html lang="en" className={`${inter.variable} ${bricolage.variable} ${anton.variable} ${instrument.variable} ${jetbrains.variable}`}>
       <body className="flex min-h-dvh flex-col">
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
+        <JsonLd data={jsonLd} />
         <SiteHeader categories={navCategories} />
         <main id="main" className="flex-1">
           {children}

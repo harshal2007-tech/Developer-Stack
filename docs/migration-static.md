@@ -90,6 +90,7 @@ GitHub REST (manual)     ─► scripts/github-rest-sync.mts ─► commit overl
 | `wrangler.jsonc` | Worker `developer-stack`, assets binding `ASSETS`, self-reference service binding, `nodejs_compat` + `global_fetch_strictly_public`, observability on. |
 | `public/_headers` | Edge-level copy of the CSP and security headers for static asset responses, plus immutable caching for `/_next/static/*`. |
 | Legal/contact routes | `/terms`, `/privacy`, `/cookies` and `/contact` are statically prerendered via a shared `LegalPage` layout and linked from the footer, palette, sitemap and JSON-LD. |
+| SEO and structured data | `src/lib/seo.ts` builds canonical social metadata and breadcrumb schemas; `src/components/json-ld.tsx` is the shared HTML-safe JSON-LD renderer used by the layout and detail routes. The Playwright suite checks canonical URLs and breadcrumb output. |
 | `.github/workflows/deploy-cloudflare.yml` | Builds with OpenNext and deploys on every push to `main` using repository secrets. |
 | `package.json` | Removed `convex` and `@convex-dev/auth`; added `@opennextjs/cloudflare`, `wrangler`, and `cf:build` / `cf:preview` / `cf:deploy` / `deploy` scripts. Renamed package to `developer-stack`. |
 | Removed | Retired `convex/` backend code, admin components/actions, `src/lib/convexAuth.tsx`, `src/lib/serverAuth.ts`, Convex env vars and scripts. |
